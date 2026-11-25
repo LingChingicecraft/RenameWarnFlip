@@ -97,7 +97,10 @@ internal static class LocalizationService
         if (available.Count == 0)
             return string.Empty;
 
-        culture ??= CultureInfo.CurrentUICulture.Name;
+        // 空串 = 跟随系统（settings.json 里的默认值就是这个约定）。
+        // 注意不能用 ??=：空串不是 null，会在下一步被当成兜底语言。
+        if (string.IsNullOrWhiteSpace(culture))
+            culture = CultureInfo.CurrentUICulture.Name;
 
         if (string.IsNullOrWhiteSpace(culture))
             return DefaultCulture;

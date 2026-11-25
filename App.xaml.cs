@@ -3,6 +3,7 @@ using WarnFlip.Localization;
 using WarnFlip.Platform;
 using WarnFlip.Storage;
 using WarnFlip.Themes;
+using WarnFlip.Views;
 
 namespace WarnFlip;
 
@@ -43,7 +44,27 @@ public partial class App : Application
         // 建日志目录并清理过期文件；目录不可写时静默跳过
         LogService.Initialize();
 
+        // 程序目录只读时先问用户：设置与日志都存不下来，
+        // 与其让用户以为「保存了」却每次都丢，不如开始就说清楚
+        if (!WritePermission.IsWritable(AppContext.BaseDirectory))
+        {
+            LogService.Error("Startup", "Program directory is not writable.");
+
+            // 默认的 OnLastWindowClose 会把「关闭这个弹窗」当成「最后一个窗口关掉了」，
+            // 于是用户点「仍然使用」反而直接退出。这里临时改成显式退出。
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
+            if (!ReadOnlyModeWindow.Ask())
+            {
+                Shutdown();
+                return;
+            }
+        }
+
         base.OnStartup(e);
+
+        // 主窗口已经建好，恢复成「关掉最后一个窗口就退出」
+        ShutdownMode = ShutdownMode.OnLastWindowClose;
 
         if (MainWindow is MainWindow main)
             _singleInstance.StartListening(main.ActivateFromSecondInstance);

@@ -1,4 +1,4 @@
-{
+﻿{
   "TitleHint": "「名前の変更」または「新規作成」を選んでください",
   "Refresh": "選択項目を更新",
   "RenameLabel": "名前の変更：",
@@ -23,7 +23,10 @@
   "ThemeHint": "システムには従わず、手動で選択します。",
   "ThemeLight": "ライト",
   "ThemeDark": "ダーク",
-  "Confirm": "OK",
+  "ReadOnlyTitle": "プログラムのフォルダーに書き込めません",
+  "ReadOnlyBody": "このプログラムがあるフォルダーには書き込み権限がありません。設定とログは保存されません。\n設定を保存したい場合は、デスクトップや別のドライブなど、書き込み可能な場所にプログラムを移動してください。",
+  "ReadOnlyContinue": "このまま使用",
+  "ReadOnlyExit": "終了",  "Confirm": "OK",
   "HelpTitle": "ヘルプ",
   "AboutTitle": "バージョン情報",
   "HelpPlaceholder": "ヘルプの内容は後日追加します。",

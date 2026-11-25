@@ -1,4 +1,4 @@
-{
+﻿{
   "TitleHint": "Choisissez « Renommer » ou « Nouveau »",
   "Refresh": "Actualiser la sélection",
   "RenameLabel": "Renommer :",
@@ -23,7 +23,10 @@
   "ThemeHint": "Sélection manuelle ; ne suit pas le système.",
   "ThemeLight": "Clair",
   "ThemeDark": "Sombre",
-  "Confirm": "OK",
+  "ReadOnlyTitle": "Le dossier du programme n’est pas accessible en écriture",
+  "ReadOnlyBody": "Le dossier contenant ce programme n’est pas accessible en écriture. Les paramètres et les journaux ne seront pas enregistrés.\nPour conserver vos paramètres, déplacez le programme vers un emplacement accessible en écriture, par exemple le Bureau ou un autre disque.",
+  "ReadOnlyContinue": "Continuer quand même",
+  "ReadOnlyExit": "Quitter",  "Confirm": "OK",
   "HelpTitle": "Aide",
   "AboutTitle": "À propos",
   "HelpPlaceholder": "Le contenu de l’aide sera ajouté ultérieurement.",

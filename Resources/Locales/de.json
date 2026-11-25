@@ -1,4 +1,4 @@
-{
+﻿{
   "TitleHint": "Bitte „Umbenennen“ oder „Neu“ wählen",
   "Refresh": "Auswahl aktualisieren",
   "RenameLabel": "Umbenennen:",
@@ -23,7 +23,10 @@
   "ThemeHint": "Manuelle Auswahl; folgt nicht dem System.",
   "ThemeLight": "Hell",
   "ThemeDark": "Dunkel",
-  "Confirm": "OK",
+  "ReadOnlyTitle": "Der Programmordner ist nicht beschreibbar",
+  "ReadOnlyBody": "Der Ordner, in dem dieses Programm liegt, ist nicht beschreibbar. Einstellungen und Protokolle werden nicht gespeichert.\nWenn Sie Einstellungen behalten möchten, verschieben Sie das Programm an einen beschreibbaren Ort, etwa auf den Desktop oder ein anderes Laufwerk.",
+  "ReadOnlyContinue": "Trotzdem verwenden",
+  "ReadOnlyExit": "Beenden",  "Confirm": "OK",
   "HelpTitle": "Hilfe",
   "AboutTitle": "Info",
   "HelpPlaceholder": "Der Inhalt der Hilfe wird später ergänzt.",
