@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -101,6 +101,24 @@ public partial class MainWindow : Window
     {
         _pollTimer.Stop();
         _hotkey.Dispose();
+    }
+
+    /// <summary>
+    /// 第二个实例请求把本窗口带到前台。
+    /// 由 SingleInstance 的监听线程调用，所以必须切回 UI 线程。
+    /// </summary>
+    public void ActivateFromSecondInstance()
+    {
+        Dispatcher.Invoke(() =>
+        {
+            if (WindowState == WindowState.Minimized)
+                WindowState = WindowState.Normal;
+
+            Show();
+            ShellInterop.ForceForeground(new WindowInteropHelper(this).Handle);
+            Activate();
+            RefreshSelection(announce: false);
+        });
     }
 
     // ============ 轮询 ============
