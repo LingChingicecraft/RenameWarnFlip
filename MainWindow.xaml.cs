@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -53,11 +53,91 @@ public partial class MainWindow : Window
 
         _pollTimer.Tick += OnPollTick;
 
+        // 位置与分栏比例要在窗口显示之前还原，否则会先在中屏闪一下再跳过去
+        var settings = SettingsStore.Load();
+        RestorePlacement(settings);
+        ApplyColumnRatio(settings.RightColumnRatio);
+
         Loaded += OnLoaded;
         Activated += OnActivated;
         Deactivated += OnDeactivated;
         StateChanged += OnStateChanged;
         Closing += OnClosing;
+    }
+
+    // ============ 窗口位置与分栏比例 ============
+
+    /// <summary>
+    /// 还原窗口位置与宽度。位置不可用（多显示器拔插、分辨率变化）时保持居中，
+    /// 不要把一个看不见的窗口丢到屏幕外。
+    /// </summary>
+    private void RestorePlacement(AppSettings settings)
+    {
+        if (settings.WindowWidth <= 0)
+            return; // 首次运行：没有记忆，保持 CenterScreen
+
+        var width = Math.Max(MinWidth, settings.WindowWidth);
+        width = Math.Min(width, SystemParameters.VirtualScreenWidth);
+
+        if (!IsPlacementUsable(settings.WindowX, settings.WindowY, width))
+            return;
+
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        Left = settings.WindowX;
+        Top = settings.WindowY;
+        Width = width;
+    }
+
+    private static bool IsPlacementUsable(double left, double top, double width)
+    {
+        var virtualLeft = SystemParameters.VirtualScreenLeft;
+        var virtualTop = SystemParameters.VirtualScreenTop;
+        var virtualRight = virtualLeft + SystemParameters.VirtualScreenWidth;
+        var virtualBottom = virtualTop + SystemParameters.VirtualScreenHeight;
+
+        // 至少标题栏那一条要落在虚拟屏幕里，否则窗口拖不回来
+        const double titleBarHeight = 30;
+
+        return left + width > virtualLeft
+               && left < virtualRight
+               && top + titleBarHeight > virtualTop
+               && top < virtualBottom;
+    }
+
+    private void ApplyColumnRatio(double rightRatio)
+    {
+        // 损坏或过分的比例直接忽略，保持 XAML 里的默认值
+        if (rightRatio is <= 0.05 or >= 0.95)
+            return;
+
+        LeftColumn.Width = new GridLength(1 - rightRatio, GridUnitType.Star);
+        RightColumn.Width = new GridLength(rightRatio, GridUnitType.Star);
+    }
+
+    private double CurrentRightRatio()
+    {
+        var left = LeftColumn.ActualWidth;
+        var right = RightColumn.ActualWidth;
+        var total = left + right;
+
+        return total <= 0 ? 2.0 / 7.0 : right / total;
+    }
+
+    /// <summary>
+    /// 落盘位置与比例。最小化时 Left/Top 是不可信的值，改用 RestoreBounds。
+    /// </summary>
+    private void SavePlacement()
+    {
+        var bounds = WindowState == WindowState.Normal
+            ? new Rect(Left, Top, ActualWidth, ActualHeight)
+            : RestoreBounds;
+
+        var settings = SettingsStore.Load();
+        settings.WindowX = bounds.Left;
+        settings.WindowY = bounds.Top;
+        settings.WindowWidth = bounds.Width;
+        settings.RightColumnRatio = CurrentRightRatio();
+        SettingsStore.Save(settings);
     }
 
     // ============ 生命周期 ============
@@ -103,6 +183,8 @@ public partial class MainWindow : Window
         _pollTimer.Stop();
         _hotkey.Dispose();
         ThemeService.Changed -= OnThemeChanged;
+
+        SavePlacement();
     }
 
     // ============ 标题栏配色 ============

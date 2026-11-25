@@ -20,6 +20,19 @@ internal sealed class AppSettings
 
     /// <summary>界面语言（如 zh-CN / en）。空串表示跟随系统。</summary>
     public string Language { get; set; } = string.Empty;
+
+    // ---- 窗口位置与分栏比例 ----
+    // 只存 X / Y / 宽度：窗口是 SizeToContent="Height"，高度由内容决定，
+    // 存了也还原不了，索性不存。
+
+    public double WindowX { get; set; }
+
+    public double WindowY { get; set; }
+
+    public double WindowWidth { get; set; }
+
+    /// <summary>右列占「左列 + 右列」的比例。</summary>
+    public double RightColumnRatio { get; set; } = 2.0 / 7.0;
 }
 
 /// <summary>
