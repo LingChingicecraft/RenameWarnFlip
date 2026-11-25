@@ -7,6 +7,7 @@ using System.Windows.Interop;
 using WarnFlip.Core;
 using WarnFlip.Platform;
 using WarnFlip.Sources;
+using WarnFlip.Storage;
 
 namespace WarnFlip;
 
@@ -33,6 +34,8 @@ public partial class MainWindow : Window
         _hotkey = new HotkeyManager(OnHotkeyPressed);
 
         SuffixBar.SuffixClicked += OnSuffixClicked;
+        SuffixBar.SuffixAdded += (_, _) => PersistSuffixes();
+        SuffixBar.SuffixRemoved += (_, _) => PersistSuffixes();
         SuffixBar.Notice += (_, message) => SetError(message);
 
         Loaded += OnLoaded;
@@ -45,10 +48,23 @@ public partial class MainWindow : Window
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
+        SuffixBar.SetItems(SettingsStore.Load().Suffixes);
+
         ApplyResidentMode(TopmostCheck.IsChecked == true);
         UpdateTargetVisuals();
         UpdateTitle();
         RefreshSelection(announce: false);
+    }
+
+    /// <summary>
+    /// 后缀列表的落盘。
+    /// 先 Load 再改单个字段再 Save：以后新增的字段不会被这次写入清空。
+    /// </summary>
+    private void PersistSuffixes()
+    {
+        var settings = SettingsStore.Load();
+        settings.Suffixes = SuffixBar.Items.ToList();
+        SettingsStore.Save(settings);
     }
 
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
