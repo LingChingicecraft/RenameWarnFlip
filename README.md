@@ -52,23 +52,38 @@ RenameWarnFlip 是一个解压即用的 Windows 程序，只做三件很小的�
 
 还没做的：说明与关于窗口的正文（现在是占位文字）、首次运行提示、应用图标、打包好的发布产物与包管理器收录。
 
-平台是 Windows（WPF + Win32 互操作）。**目前只在 Windows 11 上实测过，Windows 10 尚未验证。**
+平台是 Windows（WPF + Win32 互操作）。会发布 **x86 / x64 / ARM64** 三个包，但实测情况很不完整：
+
+| 组合 | 状态 |
+|---|---|
+| x64 + Windows 11 | ✅ 已实测 |
+| x64 + Windows 10 | ❌ 未验证 |
+| x86 + 任意系统 | ❌ 未验证 |
+| ARM64 + 任意系统 | ❌ 未验证 |
+
+也就是说：**三个包我都会构建发布，但只有 x64 在 Windows 11 上真跑过。** 32 位、ARM64、Windows 10 这三条路能不能用，我不知道——如果你试了，欢迎报结果。
 
 ## 体积
 
 发布形态是**自包含单文件夹**：用户不需要预先安装 .NET。代价是体积——
 
-| 项 | 大小 |
+| 架构 | 解压后 | zip 压缩包 |
+|---|---|---|
+| x64 | 约 160 MB | 约 67 MB |
+| x86 | 约 149 MB | 约 62 MB |
+| ARM64 | 约 174 MB | 约 63 MB |
+
+这些体积里，属于这个项目自己的部分很小：
+
+| 构件 | 大小 |
 |---|---|
-| 解压后文件夹 | 约 160 MB |
-| zip 压缩包 | 约 67 MB |
-| 其中：程序自身（`WarnFlip.dll`） | 89 KB |
-| 其中：六种语言文件 | 27 KB |
+| 程序自身（`WarnFlip.dll`） | 89 KB |
+| 六种语言文件 | 27 KB |
 | 其余 | .NET 与 WPF 运行时 |
 
 也就是说，**160 MB 里 99.9% 是运行时，不是代码**。
 
-需要说明的是，这部分体积并不是这个工具额外带来的：依赖框架的版本是「几 MB 的 exe + 系统里一份一百多 MB 的 .NET 桌面运行时」，总量差不多，只是把运行时挪到了程序自己的文件夹里。换来的是可移植——U 盘一拷就能跑，拷到没有 .NET 的机器上也能跑。
+这部分体积也不是这个工具额外带来的：依赖框架的版本是「几 MB 的 exe + 系统里一份一百多 MB 的 .NET 桌面运行时」，总量差不多，只是把运行时挪到了程序自己的文件夹里。换来的是可移植——U 盘一拷就能跑，拷到没装 .NET 的机器上也能跑。
 
 WPF 在 .NET 8 不支持裁剪，所以这个体积基本是地板。
 
@@ -92,10 +107,14 @@ dotnet build
 dotnet run
 
 # 发布为自包含单文件夹（用户不需要安装 .NET）
-dotnet publish -c Release -r win-x64 --self-contained true -o ./publish
+dotnet publish -c Release -r win-x64   --self-contained true -o ./publish/x64
+dotnet publish -c Release -r win-x86   --self-contained true -o ./publish/x86
+dotnet publish -c Release -r win-arm64 --self-contained true -o ./publish/arm64
 ```
 
-`publish/` 整个文件夹就是可分发的产物，压缩后约 67 MB。
+三个目录各自是一个可分发的包，压缩后分别约 67 / 62 / 63 MB。
+
+**注意**：三个包都能构建成功，但**只有 x64 包在 Windows 11 上实际运行验证过**。x86 与 ARM64 只验证了"能产出、结构正确"，没有在真机上跑过——发布前请知悉这一点。
 
 几点说明：
 
