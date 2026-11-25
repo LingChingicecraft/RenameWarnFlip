@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
+using WarnFlip.Core;
+using WarnFlip.Sources;
 
 namespace WarnFlip;
 

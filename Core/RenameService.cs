@@ -1,6 +1,6 @@
 using System.IO;
 
-namespace WarnFlip;
+namespace WarnFlip.Core;
 
 internal static class RenameService
 {
