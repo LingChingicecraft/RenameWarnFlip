@@ -9,6 +9,7 @@ using WarnFlip.Core;
 using WarnFlip.Platform;
 using WarnFlip.Sources;
 using WarnFlip.Storage;
+using WarnFlip.Views;
 
 namespace WarnFlip;
 
@@ -28,12 +29,12 @@ public partial class MainWindow : Window
     private bool _suppressTopmostToggle;
     private readonly HotkeyManager _hotkey;
 
-    /// <summary>选中项轮询周期。四挡可调在下一步接入。</summary>
-    private const int PollIntervalMs = 250;
+    /// <summary>当前轮询周期（毫秒）。启动时从设置载入，高级设置改动后立即生效。</summary>
+    private int _pollIntervalMs = PollTiers.Default;
 
     private readonly DispatcherTimer _pollTimer = new()
     {
-        Interval = TimeSpan.FromMilliseconds(PollIntervalMs)
+        Interval = TimeSpan.FromMilliseconds(PollTiers.Default)
     };
 
     public MainWindow()
@@ -60,7 +61,10 @@ public partial class MainWindow : Window
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        SuffixBar.SetItems(SettingsStore.Load().Suffixes);
+        var settings = SettingsStore.Load();
+
+        SuffixBar.SetItems(settings.Suffixes);
+        ApplyPollInterval(settings.PollIntervalMs);
 
         ApplyResidentMode(TopmostCheck.IsChecked == true);
         UpdateTargetVisuals();
@@ -68,6 +72,26 @@ public partial class MainWindow : Window
         RefreshSelection(announce: false);
 
         _pollTimer.Start();
+    }
+
+    private void ApplyPollInterval(int ms)
+    {
+        // 夹到最近挡位：损坏的配置不只当作默认值草草了事
+        _pollIntervalMs = PollTiers.Normalize(ms);
+        _pollTimer.Interval = TimeSpan.FromMilliseconds(_pollIntervalMs);
+    }
+
+    private void AdvancedSettings_Click(object sender, RoutedEventArgs e)
+    {
+        var window = new AdvancedSettingsWindow(_pollIntervalMs)
+        {
+            Owner = this
+        };
+
+        // 内存即时生效：拖动/勾选时主窗口定时器立刻改周期，不等关闭
+        window.PollIntervalChanged += (_, ms) => ApplyPollInterval(ms);
+
+        window.ShowDialog();
     }
 
     private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)

@@ -11,6 +11,9 @@ internal sealed class AppSettings
 {
     /// <summary>常用后缀列表。顺序即显示顺序，启动时不重排。</summary>
     public List<string> Suffixes { get; set; } = new();
+
+    /// <summary>选中项轮询周期（毫秒）。只应是 PollTiers.Values 之一。</summary>
+    public int PollIntervalMs { get; set; } = Core.PollTiers.Default;
 }
 
 /// <summary>

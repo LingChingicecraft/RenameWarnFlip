@@ -1,0 +1,74 @@
+using System;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using WarnFlip.Core;
+using WarnFlip.Storage;
+
+namespace WarnFlip.Views;
+
+/// <summary>
+/// 高级设置。
+///
+/// 出口语义：唯一出口是「确定」；Alt+F4 等系统关闭路径同样落盘。
+/// 偏好设置没有「取消」这个概念——改了就是改了。
+///
+/// 所有改动在勾选瞬间就生效（内存），关闭时统一写盘。
+/// </summary>
+public partial class AdvancedSettingsWindow : Window
+{
+    private int _selectedMs;
+
+    /// <summary>周期变化时立即通知主窗口改定时器，不等关闭。</summary>
+    public event EventHandler<int>? PollIntervalChanged;
+
+    public AdvancedSettingsWindow(int currentIntervalMs)
+    {
+        InitializeComponent();
+
+        _selectedMs = PollTiers.Normalize(currentIntervalMs);
+        BuildTiers();
+    }
+
+    private void BuildTiers()
+    {
+        foreach (var ms in PollTiers.Values)
+        {
+            var radio = new RadioButton
+            {
+                Content = $"{PollTiers.LabelFor(ms)}（{ms} ms）",
+                Tag = ms,
+                IsChecked = ms == _selectedMs,
+                Margin = new Thickness(0, 0, 0, 8),
+                Foreground = (System.Windows.Media.Brush)FindResource("TextBrush")
+            };
+
+            // 用 Checked 而不是 Click：键盘方向键切换时也要生效
+            radio.Checked += Tier_Checked;
+            TierPanel.Children.Add(radio);
+        }
+    }
+
+    private void Tier_Checked(object sender, RoutedEventArgs e)
+    {
+        if (sender is not RadioButton { Tag: int ms } || ms == _selectedMs)
+            return;
+
+        _selectedMs = ms;
+
+        // 内存即时生效：主窗口的定时器立刻改周期
+        PollIntervalChanged?.Invoke(this, ms);
+    }
+
+    private void ConfirmButton_Click(object sender, RoutedEventArgs e) => Close();
+
+    protected override void OnClosing(CancelEventArgs e)
+    {
+        base.OnClosing(e);
+
+        // 先 Load 再改单个字段再 Save：以后新增的字段不会被这次写入清空
+        var settings = SettingsStore.Load();
+        settings.PollIntervalMs = _selectedMs;
+        SettingsStore.Save(settings);
+    }
+}

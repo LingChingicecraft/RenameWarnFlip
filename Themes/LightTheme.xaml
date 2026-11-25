@@ -11,6 +11,7 @@
     <!-- 窗口失去激活时的弱化版（约 40% 不透明）。
          常驻置顶窗口在失焦时如果仍然满色高亮，等于视觉上撒谎说自己是活动窗口。 -->
     <SolidColorBrush x:Key="AccentMutedBrush" Color="#660078D4" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#00B0FF" />
     <SolidColorBrush x:Key="TransparentBrush" Color="Transparent" />
 
     <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FFFFFF" />
