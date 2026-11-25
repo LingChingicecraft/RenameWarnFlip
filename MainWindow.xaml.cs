@@ -9,6 +9,7 @@ using WarnFlip.Core;
 using WarnFlip.Platform;
 using WarnFlip.Sources;
 using WarnFlip.Storage;
+using WarnFlip.Themes;
 using WarnFlip.Views;
 
 namespace WarnFlip;
@@ -83,7 +84,7 @@ public partial class MainWindow : Window
 
     private void AdvancedSettings_Click(object sender, RoutedEventArgs e)
     {
-        var window = new AdvancedSettingsWindow(_pollIntervalMs)
+        var window = new AdvancedSettingsWindow(_pollIntervalMs, ThemeService.IsDark)
         {
             Owner = this
         };

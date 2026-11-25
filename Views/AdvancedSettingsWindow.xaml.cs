@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using WarnFlip.Core;
 using WarnFlip.Storage;
+using WarnFlip.Themes;
 
 namespace WarnFlip.Views;
 
@@ -18,17 +19,23 @@ namespace WarnFlip.Views;
 public partial class AdvancedSettingsWindow : Window
 {
     private int _selectedMs;
+    private bool _isDark;
 
     /// <summary>周期变化时立即通知主窗口改定时器，不等关闭。</summary>
     public event EventHandler<int>? PollIntervalChanged;
 
-    public AdvancedSettingsWindow(int currentIntervalMs)
+    public AdvancedSettingsWindow(int currentIntervalMs, bool isDark)
     {
         InitializeComponent();
 
         _selectedMs = PollTiers.Normalize(currentIntervalMs);
+        _isDark = isDark;
+
         BuildTiers();
+        BuildThemeOptions();
     }
+
+    // ============ 轮询周期 ============
 
     private void BuildTiers()
     {
@@ -39,9 +46,11 @@ public partial class AdvancedSettingsWindow : Window
                 Content = $"{PollTiers.LabelFor(ms)}（{ms} ms）",
                 Tag = ms,
                 IsChecked = ms == _selectedMs,
-                Margin = new Thickness(0, 0, 0, 8),
-                Foreground = (System.Windows.Media.Brush)FindResource("TextBrush")
+                Margin = new Thickness(0, 0, 0, 8)
             };
+
+            // 用 SetResourceReference 而不是 FindResource：切换主题后还要跟着变
+            radio.SetResourceReference(ForegroundProperty, "TextBrush");
 
             // 用 Checked 而不是 Click：键盘方向键切换时也要生效
             radio.Checked += Tier_Checked;
@@ -60,6 +69,42 @@ public partial class AdvancedSettingsWindow : Window
         PollIntervalChanged?.Invoke(this, ms);
     }
 
+    // ============ 主题 ============
+
+    private void BuildThemeOptions()
+    {
+        AddThemeOption("浅色", isDark: false);
+        AddThemeOption("深色", isDark: true);
+    }
+
+    private void AddThemeOption(string label, bool isDark)
+    {
+        var radio = new RadioButton
+        {
+            Content = label,
+            Tag = isDark,
+            IsChecked = isDark == _isDark,
+            Margin = new Thickness(0, 0, 0, 8)
+        };
+
+        radio.SetResourceReference(ForegroundProperty, "TextBrush");
+        radio.Checked += Theme_Checked;
+        ThemePanel.Children.Add(radio);
+    }
+
+    private void Theme_Checked(object sender, RoutedEventArgs e)
+    {
+        if (sender is not RadioButton { Tag: bool isDark } || isDark == _isDark)
+            return;
+
+        _isDark = isDark;
+
+        // 立即替换资源字典，不等「确定」
+        ThemeService.Apply(isDark);
+    }
+
+    // ============ 出口 ============
+
     private void ConfirmButton_Click(object sender, RoutedEventArgs e) => Close();
 
     protected override void OnClosing(CancelEventArgs e)
@@ -69,6 +114,7 @@ public partial class AdvancedSettingsWindow : Window
         // 先 Load 再改单个字段再 Save：以后新增的字段不会被这次写入清空
         var settings = SettingsStore.Load();
         settings.PollIntervalMs = _selectedMs;
+        settings.DarkMode = _isDark;
         SettingsStore.Save(settings);
     }
 }

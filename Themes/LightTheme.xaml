@@ -3,7 +3,7 @@
 
     <!--
         所有颜色集中在这里，控件一律用 DynamicResource 引用（规范 §2.3 硬约束）。
-        深色主题会提供同名键的另一套取值，届时只需替换合并字典，控件不用动。
+        深色主题提供同名键的另一套取值，切换时替换整个合并字典，控件不用动。
     -->
 
     <!-- 操作目标高亮竖条 -->
@@ -18,5 +18,36 @@
     <SolidColorBrush x:Key="TextBrush" Color="#1A1A1A" />
     <SolidColorBrush x:Key="MutedTextBrush" Color="#808080" />
     <SolidColorBrush x:Key="ErrorTextBrush" Color="#B22222" />
+
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#C8C8C8" />
+    <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="#F0F0F0" />
+
+    <!-- 隐式样式：让内置控件跟随主题，不必在每个控件上写一遍 -->
+    <Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+
+    <Style TargetType="TextBox">
+        <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ButtonBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+        <Setter Property="Padding" Value="12,4" />
+    </Style>
+
+    <Style TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+
+    <Style TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
 
 </ResourceDictionary>

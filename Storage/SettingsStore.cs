@@ -14,6 +14,9 @@ internal sealed class AppSettings
 
     /// <summary>选中项轮询周期（毫秒）。只应是 PollTiers.Values 之一。</summary>
     public int PollIntervalMs { get; set; } = Core.PollTiers.Default;
+
+    /// <summary>深色主题。不跟随系统，由用户手动选择。</summary>
+    public bool DarkMode { get; set; }
 }
 
 /// <summary>

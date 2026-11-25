@@ -26,6 +26,23 @@
 
             <StackPanel x:Name="TierPanel" Margin="0,12,0,0" />
 
+            <Separator Margin="0,20,0,0" />
+
+            <!-- ===== 分区：主题 ===== -->
+            <TextBlock Text="主题"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       Margin="0,16,0,0"
+                       Foreground="{DynamicResource TextBrush}" />
+
+            <TextBlock Text="不跟随系统，手动选择。"
+                       FontSize="11"
+                       Margin="0,4,0,0"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource MutedTextBrush}" />
+
+            <StackPanel x:Name="ThemePanel" Margin="0,12,0,0" />
+
             <Button x:Name="ConfirmButton"
                     Content="确定"
                     Width="100" Height="32"
