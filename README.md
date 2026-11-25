@@ -1,6 +1,6 @@
 # RenameWarnFlip
 
-一个 Windows 便携小工具：在资源管理器里直接得到**任意文件名**的文件——包括系统「新建」菜单给不了的那些。
+一个 Windows 便携小工具：在资源管理器里直接得到**任意文件名（含后缀名）**的文件——包括系统「新建」菜单给不了的那些。
 
 ## 这是什么
 
@@ -124,6 +124,12 @@ dotnet publish -c Release -r win-arm64 --self-contained true -o ./publish/arm64
 - **运行产物位置**：`settings.json` 与 `logs/` 都生成在 exe 同级。日志目录每次启动都会创建（按天分文件，保留 7 天），只在出错时才有内容。两者都不在仓库里，已被 `.gitignore` 排除
 
 仓库没有测试项目。改动之后请手动验证：构建通过只代表能编译，不代表文件操作是对的。
+
+## 联系方式
+
+邮箱：LingChingicecraft@outlook.com
+
+或者直接在项目里提issue。
 
 ## 协议
 

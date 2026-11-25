@@ -8,13 +8,18 @@
     <RootNamespace>WarnFlip</RootNamespace>
     <AssemblyName>WarnFlip</AssemblyName>
     <!-- 关于窗口显示的就是这个版本号 -->
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- 语言文件随程序分发：用户可以自己编辑，所以不能编进程序集。
          用通配符，加一门语言不需要改 csproj。 -->
     <None Update="Resources\Locales\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+
+    <!-- 说明页正文：纯文本，方便直接改 -->
+    <None Update="Resources\Help\*.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

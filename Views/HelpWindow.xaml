@@ -2,18 +2,20 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource L_HelpTitle}"
-        Width="480"
-        SizeToContent="Height"
-        MaxHeight="440"
-        ResizeMode="NoResize"
+        Width="520"
+        Height="520"
+        MinWidth="380"
+        MinHeight="260"
+        ResizeMode="CanResize"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner"
         Background="{DynamicResource PanelBackgroundBrush}">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,20,24,20">
-        <TextBlock Text="{DynamicResource L_HelpPlaceholder}"
+        <TextBlock x:Name="BodyText"
                    TextWrapping="Wrap"
-                   LineHeight="22"
-                   Foreground="{DynamicResource MutedTextBrush}" />
+                   LineHeight="24"
+                   FontSize="13"
+                   Foreground="{DynamicResource TextBrush}" />
     </ScrollViewer>
 </Window>
