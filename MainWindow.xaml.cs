@@ -32,11 +32,15 @@ public partial class MainWindow : Window
 
     private void TryLoadSelection(bool showErrorWhenEmpty)
     {
-        try
+        var result = ExplorerSelectionSource.GetSelection();
+
+        switch (result)
         {
-            var path = ExplorerSelectionSource.GetFirstSelectedPath();
-            if (string.IsNullOrEmpty(path))
-            {
+            case SelectionResult.Found found:
+                ApplySelection(found.Path);
+                break;
+
+            case SelectionResult.NoSelection:
                 if (showErrorWhenEmpty)
                 {
                     MessageBox.Show(
@@ -45,20 +49,26 @@ public partial class MainWindow : Window
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                 }
-                return;
-            }
+                break;
 
-            _currentPath = path;
-            PathText.Text = path;
-            NameBox.Text = Path.GetFileName(path);
-            NameBox.IsEnabled = true;
-            NameBox.Focus();
-            NameBox.SelectAll();
+            case SelectionResult.ReadFailed failed:
+                MessageBox.Show(
+                    $"无法读取资源管理器选中项：{failed.Reason}",
+                    "RenameWarnFlip - 错误",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                break;
         }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.ToString(), "RenameWarnFlip - 错误");
-        }
+    }
+
+    private void ApplySelection(string path)
+    {
+        _currentPath = path;
+        PathText.Text = path;
+        NameBox.Text = Path.GetFileName(path);
+        NameBox.IsEnabled = true;
+        NameBox.Focus();
+        NameBox.SelectAll();
     }
 
     private void CommitRename()
