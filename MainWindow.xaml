@@ -259,8 +259,10 @@
                          Margin="0,16,0,0" />
 
         <!-- ===== 3：底栏（贯穿整宽） ===== -->
+        <!-- 上行：置顶 / 状态 / 三个文字动作；下行：语言链接，左对齐。
+             法德俄的置顶文案比中文长，窄窗口下会把右侧链接挤出可视区——
+             拉宽窗口即可（宽度会记忆），所以不为此改成三行。 -->
         <StackPanel Grid.Row="3" Margin="0,12,0,0">
-            <!-- 上行：置顶 / 状态 / 三个文字动作 -->
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -300,11 +302,11 @@
                 </StackPanel>
             </Grid>
 
-            <!-- 下行：语言链接，左对齐，独立成行 -->
-            <StackPanel x:Name="LanguagePanel"
-                        Orientation="Horizontal"
-                        HorizontalAlignment="Left"
-                        Margin="0,4,0,0" />
+            <!-- 语言链接：左对齐，独立成行。数量不固定，用 WrapPanel 让它在窄窗口下换行而不是被裁掉 -->
+            <WrapPanel x:Name="LanguagePanel"
+                       Orientation="Horizontal"
+                       HorizontalAlignment="Left"
+                       Margin="0,4,0,0" />
         </StackPanel>
     </Grid>
 </Window>
