@@ -1,6 +1,6 @@
 # RenameWarnFlip 开发规范文档
 
-版本：1.2
+版本：1.3
 最后更新：2026-11-25
 协议：GPLv3
 命名空间：WarnFlip
@@ -536,8 +536,7 @@ WarnFlip/
 │   └── LogService.cs                   # 日志 + 7 天滚动
 │
 ├── Localization/
-│   ├── LocalizationService.cs          # JSON 加载 + 查找 + 回退
-│   └── LocExtension.cs                 # XAML 绑定
+│   └── LocalizationService.cs          # 清单解析 + 字典构建 + 切换
 │
 ├── Themes/
 │   ├── LightTheme.xaml                 # 浅色资源字典
@@ -553,6 +552,7 @@ WarnFlip/
 │
 ├── Resources/
 │   ├── Locales/
+│   │   ├── languages.json          # 可用语言清单（代码/显示名/兜底）
 │   │   ├── en.json
 │   │   └── zh-CN.json
 │   └── Icons/
@@ -803,7 +803,7 @@ Compress-Archive -Path ./publish/* -DestinationPath WarnFlip-v1.0.0-win-x64.zip
 - 确保代码通过 `dotnet build`
 - 新功能必须有手动测试记录
 - 新错误类型必须同时更新分类器和翻译器
-- 新增用户文案必须同时更新 `en.json` 和 `zh-CN.json`
+- 新增用户文案必须同步更新**所有**语言文件（`Resources/Locales/*.json`），并确认键名一致；新增一门语言还要在 `languages.json` 里登记
 
 ### 10.3 Commit 规范
 
@@ -823,56 +823,74 @@ i18n: 补充中文文案
 
 ```text
 Resources/Locales/
+├── languages.json    # 语言清单：可用语言、显示名、兜底语言
 ├── en.json
 └── zh-CN.json
 ```
 
-### 11.2 加载逻辑
+**语言清单是唯一入口，不靠枚举目录。** 目录里多出来的临时文件、备份文件不会变成语言；
+界面上的显示顺序由清单声明，不由文件名排序决定。
 
-```csharp
-public static void Load(string? culture = null)
+```json
 {
-    culture ??= CultureInfo.CurrentUICulture.Name;
-    var path = Path.Combine(PathResolver.LocalesDirectory, $"{culture}.json");
-
-    if (!File.Exists(path))
-    {
-        var prefix = culture.Split('-')[0];
-        path = Path.Combine(PathResolver.LocalesDirectory, $"{prefix}.json");
-    }
-    if (!File.Exists(path))
-    {
-        path = Path.Combine(PathResolver.LocalesDirectory, "en.json");
-    }
-
-    try
-    {
-        var json = File.ReadAllText(path);
-        _strings = JsonSerializer.Deserialize<Dictionary<string, string>>(json) ?? new();
-    }
-    catch
-    {
-        _strings = new();
-    }
+  "default": "en",
+  "languages": [
+    { "code": "zh-CN", "name": "简体中文" },
+    { "code": "en", "name": "English" }
+  ]
 }
 ```
+
+### 11.2 加载与切换
+
+切换机制**与主题共用同一条路径**：把语言 JSON 转成资源字典挂进 `Application.Resources`，
+XAML 用 `DynamicResource` 引用，换字典即整界面刷新。
+
+```csharp
+public static void Apply(string? culture)
+{
+    CurrentCulture = Resolve(culture);              // 精确 → 语言前缀 → 清单兜底
+    var dictionary = BuildDictionary(CurrentCulture); // JSON → ResourceDictionary，键加 L_ 前缀
+    var merged = Application.Current.Resources.MergedDictionaries;
+
+    if (_current is not null) merged.Remove(_current);  // 先摘旧的，避免堆叠
+    merged.Add(dictionary);
+    _current = dictionary;
+}
+```
+
+| 环节 | 规则 |
+|---|---|
+| 解析顺序 | 精确语言 → 语言前缀（`zh-Hans-CN` → `zh`）→ 清单 `default` |
+| 条目过滤 | 清单里声明了但文件不存在的语言不会出现在界面上 |
+| 缺键 | 退回键名本身，宁可露出一个明显的键名，也不静默显示空白 |
+| 元数据 | 语言文件里以 `_` 开头的键不进入资源字典 |
 
 ### 11.3 XAML 绑定
 
 ```xml
-xmlns:loc="clr-namespace:WarnFlip.Localization"
-
-<Button Content="{loc:Loc Button_Rename}"/>
+<TextBlock Text="{DynamicResource L_RenameLabel}" />
 ```
 
-### 11.4 README 说明
+**不用自定义 MarkupExtension。** `{loc:Loc Key}` 这类写法在换语言时不会自动刷新，
+要刷新就得遍历可视化树重设绑定——必然出现半新半旧。`DynamicResource` + 换字典没有这个问题。
+
+### 11.4 新增一门语言
+
+1. 复制 `en.json` 为 `ja.json`，翻译键值（键名不要改）
+2. 在 `languages.json` 里加一行 `{ "code": "ja", "name": "日本語" }`
+3. 完成——代码不用动
+
+代码侧取值统一走 `LocalizationService.Get("键名")`；带参数的用 `string.Format`。
+错误文案的键由枚举名派生（`Err_SharingViolation`），新增错误类型自动有位置，不会漏翻译。
+
+### 11.5 README 说明
 
 ```markdown
 ## 语言
 
-目前支持英文和简体中文。
-语言文件在 `Resources/Locales/` 下，JSON 格式。
-想加第三种语言，复制 `en.json`，翻译，PR。
+语言文件在 `Resources/Locales/` 下，JSON 格式，清单是 `languages.json`。
+想加第三种语言：复制 `en.json` 翻译，再在 `languages.json` 里加一行，PR。
 ```
 
 **不写**“你可以改文案”，不写“改崩了怎么办”，不写“文件在哪”。高级用户自己会找到，小白用户不知道就不会碰。
