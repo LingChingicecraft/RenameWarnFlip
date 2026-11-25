@@ -135,7 +135,7 @@
 
             <CheckBox Grid.Column="0"
                       x:Name="TopmostCheck"
-                      Content="窗口置顶"
+                      Content="窗口置顶（常驻模式，Alt+/ 随时可用）"
                       IsChecked="True"
                       VerticalAlignment="Center"
                       Foreground="{DynamicResource TextBrush}"

@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Interop;
 using WarnFlip.Core;
 using WarnFlip.Platform;
 using WarnFlip.Sources;
@@ -22,23 +23,34 @@ public partial class MainWindow : Window
     private InputTarget _target = InputTarget.None;
     private string? _currentPath;
     private bool _isWindowActive = true;
+    private bool _suppressTopmostToggle;
+    private readonly HotkeyManager _hotkey;
 
     public MainWindow()
     {
         InitializeComponent();
 
+        _hotkey = new HotkeyManager(OnHotkeyPressed);
+
         Loaded += OnLoaded;
         Activated += OnActivated;
         Deactivated += OnDeactivated;
+        Closing += OnClosing;
     }
 
     // ============ 生命周期 ============
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
+        ApplyResidentMode(TopmostCheck.IsChecked == true);
         UpdateTargetVisuals();
         UpdateTitle();
         RefreshSelection(announce: false);
+    }
+
+    private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        _hotkey.Dispose();
     }
 
     private void OnActivated(object? sender, EventArgs e)
@@ -330,10 +342,56 @@ public partial class MainWindow : Window
     private void TopmostCheck_Changed(object sender, RoutedEventArgs e)
     {
         // XAML 里 IsChecked="True" 会在 InitializeComponent 期间触发一次
-        if (!IsLoaded)
+        if (!IsLoaded || _suppressTopmostToggle)
             return;
 
-        Topmost = TopmostCheck.IsChecked == true;
+        ApplyResidentMode(TopmostCheck.IsChecked == true);
+    }
+
+    /// <summary>
+    /// 置顶与热键是同一件事：置顶 = 常驻待命 = 授权全局热键。
+    /// 注册失败必须把 UI 一起回滚，不能留下「看起来常驻、其实按不出来」的状态。
+    /// </summary>
+    private void ApplyResidentMode(bool enabled)
+    {
+        Topmost = enabled;
+
+        if (!enabled)
+        {
+            _hotkey.Unregister();
+            SetInfo(string.Empty);
+            return;
+        }
+
+        var hwnd = new WindowInteropHelper(this).EnsureHandle();
+        if (_hotkey.TryRegister(hwnd))
+            return;
+
+        _suppressTopmostToggle = true;
+        TopmostCheck.IsChecked = false;
+        _suppressTopmostToggle = false;
+        Topmost = false;
+        SetError("Alt+/ 已被其他程序占用，常驻模式未启用。");
+    }
+
+    private void OnHotkeyPressed()
+    {
+        if (WindowState == WindowState.Minimized)
+            WindowState = WindowState.Normal;
+
+        Activate();
+        RefreshSelection(announce: true);
+
+        // 已经有目标就回到那个框；没有就只把窗口叫出来，不替用户选
+        switch (_target)
+        {
+            case InputTarget.Rename:
+                NameBox.Focus();
+                break;
+            case InputTarget.Create:
+                CreateBox.Focus();
+                break;
+        }
     }
 
     private void SetInfo(string text)
