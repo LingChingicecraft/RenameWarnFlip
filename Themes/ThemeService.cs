@@ -16,6 +16,12 @@ internal static class ThemeService
 
     public static bool IsDark { get; private set; }
 
+    /// <summary>
+    /// 主题变化。系统绘制的标题栏不走 DynamicResource，只能由各窗口自己重绘，
+    /// 所以需要一个通知点。
+    /// </summary>
+    public static event EventHandler<bool>? Changed;
+
     public static void Apply(bool dark)
     {
         var app = Application.Current;
@@ -37,6 +43,7 @@ internal static class ThemeService
         });
 
         IsDark = dark;
+        Changed?.Invoke(null, dark);
     }
 
     private static bool IsThemeDictionary(ResourceDictionary dictionary)

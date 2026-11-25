@@ -101,7 +101,26 @@ public partial class MainWindow : Window
     {
         _pollTimer.Stop();
         _hotkey.Dispose();
+        ThemeService.Changed -= OnThemeChanged;
     }
+
+    // ============ 标题栏配色 ============
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+
+        ApplyTitleBarTheme();
+        ThemeService.Changed += OnThemeChanged;
+    }
+
+    private void OnThemeChanged(object? sender, bool dark) => ApplyTitleBarTheme();
+
+    /// <summary>
+    /// 系统绘制的标题栏不认 DynamicResource，只能通过 DWM 属性逐窗口设置。
+    /// </summary>
+    private void ApplyTitleBarTheme() =>
+        ShellInterop.SetDarkTitleBar(new WindowInteropHelper(this).Handle, ThemeService.IsDark);
 
     /// <summary>
     /// 第二个实例请求把本窗口带到前台。

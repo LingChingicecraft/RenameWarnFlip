@@ -1,9 +1,11 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using WarnFlip.Core;
 using WarnFlip.Localization;
+using WarnFlip.Platform;
 using WarnFlip.Storage;
 using WarnFlip.Themes;
 
@@ -104,6 +106,21 @@ public partial class AdvancedSettingsWindow : Window
         ThemeService.Apply(isDark);
     }
 
+    // ============ 标题栏配色 ============
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+
+        ShellInterop.SetDarkTitleBar(new WindowInteropHelper(this).Handle, ThemeService.IsDark);
+
+        // 这个窗口开着时用户可能切主题，标题栏要跟着变
+        ThemeService.Changed += OnThemeChanged;
+    }
+
+    private void OnThemeChanged(object? sender, bool dark) =>
+        ShellInterop.SetDarkTitleBar(new WindowInteropHelper(this).Handle, dark);
+
     // ============ 出口 ============
 
     private void ConfirmButton_Click(object sender, RoutedEventArgs e) => Close();
@@ -111,6 +128,8 @@ public partial class AdvancedSettingsWindow : Window
     protected override void OnClosing(CancelEventArgs e)
     {
         base.OnClosing(e);
+
+        ThemeService.Changed -= OnThemeChanged;
 
         // 先 Load 再改单个字段再 Save：以后新增的字段不会被这次写入清空
         var settings = SettingsStore.Load();
