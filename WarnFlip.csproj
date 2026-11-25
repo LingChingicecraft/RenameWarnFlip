@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
@@ -7,6 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>WarnFlip</RootNamespace>
     <AssemblyName>WarnFlip</AssemblyName>
+    <!-- 关于窗口显示的就是这个版本号 -->
+    <Version>0.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>

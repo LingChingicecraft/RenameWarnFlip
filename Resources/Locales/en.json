@@ -24,6 +24,11 @@
   "ThemeLight": "Light",
   "ThemeDark": "Dark",
   "Confirm": "OK",
+  "HelpTitle": "Help",
+  "AboutTitle": "About",
+  "HelpPlaceholder": "Help content will be written later.",
+  "AboutPlaceholder": "About content will be written later.",
+  "VersionLabel": "Version {0}",
 
   "Err_None": "",
   "Err_SharingViolation": "The file is in use by another program. Close it and try again.",

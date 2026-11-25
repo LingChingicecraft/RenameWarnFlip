@@ -24,6 +24,11 @@
   "ThemeLight": "浅色",
   "ThemeDark": "深色",
   "Confirm": "确定",
+  "HelpTitle": "说明",
+  "AboutTitle": "关于",
+  "HelpPlaceholder": "说明内容待补充。",
+  "AboutPlaceholder": "关于内容待补充。",
+  "VersionLabel": "版本 {0}",
 
   "Err_None": "",
   "Err_SharingViolation": "文件正被其他程序占用。请关闭相关程序后重试。",
