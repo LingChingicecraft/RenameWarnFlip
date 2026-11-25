@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        所有颜色集中在这里，控件一律用 DynamicResource 引用（规范 §2.3 硬约束）。
+        深色主题会提供同名键的另一套取值，届时只需替换合并字典，控件不用动。
+    -->
+
+    <!-- 操作目标高亮竖条 -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#0078D4" />
+    <!-- 窗口失去激活时的弱化版（约 40% 不透明）。
+         常驻置顶窗口在失焦时如果仍然满色高亮，等于视觉上撒谎说自己是活动窗口。 -->
+    <SolidColorBrush x:Key="AccentMutedBrush" Color="#660078D4" />
+    <SolidColorBrush x:Key="TransparentBrush" Color="Transparent" />
+
+    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TextBrush" Color="#1A1A1A" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#808080" />
+    <SolidColorBrush x:Key="ErrorTextBrush" Color="#B22222" />
+
+</ResourceDictionary>

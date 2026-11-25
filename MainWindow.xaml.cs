@@ -1,108 +1,350 @@
 using System;
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using WarnFlip.Core;
+using WarnFlip.Platform;
 using WarnFlip.Sources;
 
 namespace WarnFlip;
 
+/// <summary>当前操作目标。后缀标签往哪个框写入、哪一行高亮，都由它决定。</summary>
+internal enum InputTarget
+{
+    None,
+    Rename,
+    Create
+}
+
 public partial class MainWindow : Window
 {
+    private InputTarget _target = InputTarget.None;
     private string? _currentPath;
+    private bool _isWindowActive = true;
 
     public MainWindow()
     {
         InitializeComponent();
-        Loaded += (_, _) => TryLoadSelection(showErrorWhenEmpty: false);
+
+        Loaded += OnLoaded;
+        Activated += OnActivated;
+        Deactivated += OnDeactivated;
     }
 
-    private void RenameButton_Click(object sender, RoutedEventArgs e)
+    // ============ 生命周期 ============
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        TryLoadSelection(showErrorWhenEmpty: true);
+        UpdateTargetVisuals();
+        UpdateTitle();
+        RefreshSelection(announce: false);
     }
 
-    private void NameBox_KeyDown(object sender, KeyEventArgs e)
+    private void OnActivated(object? sender, EventArgs e)
     {
-        if (e.Key == Key.Enter)
-        {
-            CommitRename();
-        }
+        _isWindowActive = true;
+        UpdateTargetVisuals();
+        RefreshSelection(announce: false);
     }
 
-    private void TryLoadSelection(bool showErrorWhenEmpty)
+    private void OnDeactivated(object? sender, EventArgs e)
+    {
+        // 只是降低高亮的视觉强度；操作目标本身不解耦（D-005）
+        _isWindowActive = false;
+        UpdateTargetVisuals();
+    }
+
+    // ============ 操作目标：单向锁存 ============
+
+    private void NameBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) =>
+        SetTarget(InputTarget.Rename);
+
+    private void CreateBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) =>
+        SetTarget(InputTarget.Create);
+
+    /// <summary>
+    /// 建立操作目标。只在「从无到有 / 换目标」时生效，之后永不自动回退。
+    /// </summary>
+    private void SetTarget(InputTarget target)
+    {
+        if (_target == target)
+            return;
+
+        _target = target;
+
+        // 全选发生在目标建立时，而不是载入选中项时：
+        // 否则要么自动夺焦点（替用户做选择），要么全选被点击位置冲掉
+        if (target == InputTarget.Rename)
+            NameBox.SelectAll();
+
+        UpdateTargetVisuals();
+        UpdateTitle();
+    }
+
+    private void UpdateTargetVisuals()
+    {
+        ApplyRowVisual(RenameRow, RenameLabel, InputTarget.Rename);
+        ApplyRowVisual(CreateRow, CreateLabel, InputTarget.Create);
+    }
+
+    private void ApplyRowVisual(Border row, TextBlock label, InputTarget target)
+    {
+        var isTarget = _target == target;
+
+        // 逻辑层：目标只由用户改变；视觉层：失焦时降饱和
+        var brushKey = isTarget
+            ? (_isWindowActive ? "AccentBrush" : "AccentMutedBrush")
+            : "TransparentBrush";
+
+        row.SetResourceReference(Border.BorderBrushProperty, brushKey);
+        label.FontWeight = isTarget ? FontWeights.SemiBold : FontWeights.Normal;
+    }
+
+    private void UpdateTitle()
+    {
+        // 无选中项优先于无目标：两个未知同时出现时只报上游那条
+        Title = _currentPath is not null && _target == InputTarget.None
+            ? "RenameWarnFlip — 请点选「重命名」或「新建」"
+            : "RenameWarnFlip";
+    }
+
+    // ============ 选中项同步 ============
+
+    private void RefreshSelection(bool announce)
     {
         var result = ExplorerSelectionSource.GetSelection();
 
         switch (result)
         {
             case SelectionResult.Found found:
-                ApplySelection(found.Path);
+                ApplySelection(found.Path, found.Count);
                 break;
 
             case SelectionResult.NoSelection:
-                if (showErrorWhenEmpty)
-                {
-                    MessageBox.Show(
-                        "没有在资源管理器中检测到选中的文件或文件夹。",
-                        "RenameWarnFlip",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
-                }
+                ClearSelection();
+                if (announce)
+                    SetInfo("未检测到选中项：请先在资源管理器中选中一个文件或文件夹。");
                 break;
 
             case SelectionResult.ReadFailed failed:
-                MessageBox.Show(
-                    $"无法读取资源管理器选中项：{failed.Reason}",
-                    "RenameWarnFlip - 错误",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                SetError($"无法读取选中项：{failed.Reason}");
                 break;
         }
     }
 
-    private void ApplySelection(string path)
+    private void ApplySelection(string path, int count)
     {
+        // 同一目标：绝不覆盖用户已经输入的名字
+        if (string.Equals(path, _currentPath, StringComparison.OrdinalIgnoreCase))
+            return;
+
         _currentPath = path;
         PathText.Text = path;
-        NameBox.Text = Path.GetFileName(path);
         NameBox.IsEnabled = true;
-        NameBox.Focus();
-        NameBox.SelectAll();
+        CreateBox.IsEnabled = true;
+        NameBox.Text = Path.GetFileName(path);
+
+        if (_target == InputTarget.Rename)
+            NameBox.SelectAll();
+
+        SetInfo(count > 1
+            ? $"已选中 {count} 项，本工具一次只处理第一个。"
+            : string.Empty);
+
+        UpdateTitle();
+    }
+
+    private void ClearSelection()
+    {
+        _currentPath = null;
+        PathText.Text = "(未选中)";
+        NameBox.IsEnabled = false;
+        CreateBox.IsEnabled = false;
+
+        // 不清空输入框内容：那是用户敲进去的草稿，清掉等于替用户做决定
+        UpdateTitle();
+    }
+
+    /// <summary>
+    /// 提交前重读一次选中项（规范 §3.2 不变量）。
+    /// 界面上显示的路径只是「上一次读到的缓存」，不作为操作依据。
+    /// 返回 false 表示应当放弃本次操作。
+    /// </summary>
+    private bool TryRefreshBeforeCommit()
+    {
+        var result = ExplorerSelectionSource.GetSelection();
+
+        switch (result)
+        {
+            case SelectionResult.Found found:
+                if (!string.Equals(found.Path, _currentPath, StringComparison.OrdinalIgnoreCase))
+                    ApplySelection(found.Path, found.Count);
+                return true;
+
+            case SelectionResult.NoSelection:
+                ClearSelection();
+                SetError("选中项已消失，操作已取消。");
+                return false;
+
+            default:
+                // 读不出来时沿用上一次读到的路径：一次抖动不该打断用户，
+                // 若目标真的不在了，RenameService 会给出明确的 SourceMissing。
+                return true;
+        }
+    }
+
+    // ============ 重命名 ============
+
+    private void RenameButton_Click(object sender, RoutedEventArgs e) => CommitRename();
+
+    private void NameBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+            CommitRename();
     }
 
     private void CommitRename()
     {
-        if (string.IsNullOrEmpty(_currentPath))
+        SetTarget(InputTarget.Rename);
+
+        if (_currentPath is null)
         {
+            SetError("请先在资源管理器中选中一个文件或文件夹。");
             return;
         }
 
-        // 不做 Trim：尾随空格由校验器明确拒绝，静默截断会改掉用户本意
-        var outcome = RenameService.Rename(_currentPath, NameBox.Text);
+        if (!TryRefreshBeforeCommit())
+            return;
+
+        var oldPath = _currentPath;
+        var outcome = RenameService.Rename(oldPath, NameBox.Text);
 
         if (!outcome.Success)
         {
-            MessageBox.Show(
-                outcome.Message,
-                "RenameWarnFlip - 重命名失败",
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
+            SetError(outcome.Message);
+            NameBox.Focus();
+            NameBox.SelectAll();
             return;
         }
 
         if (!outcome.Changed || outcome.NewPath is null)
         {
-            // 名字没变：不是错误，把焦点交回输入框即可
+            SetInfo("名字没有变化。");
             NameBox.Focus();
             NameBox.SelectAll();
             return;
         }
 
         _currentPath = outcome.NewPath;
+
+        // 不通知 Shell 的话，资源管理器会继续显示旧名字，用户会以为失败
+        ShellInterop.NotifyRenamed(oldPath, _currentPath, Directory.Exists(_currentPath));
+
         PathText.Text = _currentPath;
         NameBox.Text = Path.GetFileName(_currentPath);
         NameBox.Focus();
         NameBox.SelectAll();
+        SetInfo("已重命名。");
+    }
+
+    // ============ 新建空文件 ============
+
+    private void CreateButton_Click(object sender, RoutedEventArgs e) => CommitCreate();
+
+    private void CreateBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+            CommitCreate();
+    }
+
+    private void CommitCreate()
+    {
+        SetTarget(InputTarget.Create);
+
+        var validation = RenameValidator.Validate(CreateBox.Text);
+        if (!validation.IsValid)
+        {
+            SetError(validation.Message);
+            CreateBox.Focus();
+            return;
+        }
+
+        if (!TryRefreshBeforeCommit())
+            return;
+
+        var targetDir = ResolveCreateDirectory();
+        if (targetDir is null)
+        {
+            SetError("请先在资源管理器中选中一个文件或文件夹，以确定创建位置。");
+            return;
+        }
+
+        var fullPath = Path.Combine(targetDir, CreateBox.Text);
+
+        try
+        {
+            // FileMode.CreateNew：由内核判定「已存在」，不做「先查后建」
+            using var stream = new FileStream(fullPath, FileMode.CreateNew, FileAccess.Write);
+        }
+        catch (Exception ex)
+        {
+            var error = RenameErrorClassifier.Classify(ex);
+            SetError(RenameMessages.For(error));
+            return;
+        }
+
+        ShellInterop.NotifyCreated(fullPath);
+
+        var createdName = CreateBox.Text;
+        CreateBox.Text = string.Empty;
+        CreateBox.Focus();
+        SetInfo($"已创建：{createdName}");
+    }
+
+    /// <summary>
+    /// 新建的目标目录：
+    ///   选中文件夹 → 父目录（同级）
+    ///   选中文件   → 所在目录
+    ///   驱动器根 / UNC 根 没有父目录，就用它自己（不要误报「请先选中」）
+    /// </summary>
+    private string? ResolveCreateDirectory()
+    {
+        if (_currentPath is null)
+            return null;
+
+        if (Directory.Exists(_currentPath))
+            return Path.GetDirectoryName(_currentPath) ?? _currentPath;
+
+        if (File.Exists(_currentPath))
+            return Path.GetDirectoryName(_currentPath);
+
+        return null;
+    }
+
+    // ============ 其他 ============
+
+    private void RefreshButton_Click(object sender, RoutedEventArgs e) =>
+        RefreshSelection(announce: true);
+
+    private void TopmostCheck_Changed(object sender, RoutedEventArgs e)
+    {
+        // XAML 里 IsChecked="True" 会在 InitializeComponent 期间触发一次
+        if (!IsLoaded)
+            return;
+
+        Topmost = TopmostCheck.IsChecked == true;
+    }
+
+    private void SetInfo(string text)
+    {
+        StatusText.Text = text;
+        StatusText.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
+    }
+
+    private void SetError(string text)
+    {
+        StatusText.Text = text;
+        StatusText.SetResourceReference(TextBlock.ForegroundProperty, "ErrorTextBrush");
     }
 }

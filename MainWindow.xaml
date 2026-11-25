@@ -2,44 +2,153 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="RenameWarnFlip"
-        Height="220" Width="560"
+        Width="620"
+        SizeToContent="Height"
+        MinHeight="300"
+        MaxHeight="560"
         Topmost="True"
         WindowStartupLocation="CenterScreen"
-        ResizeMode="CanResize">
+        ResizeMode="CanResize"
+        Background="{DynamicResource PanelBackgroundBrush}"
+        TextOptions.TextFormattingMode="Display">
+
     <Grid Margin="16">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <!-- 0 当前选中路径 -->
+            <RowDefinition Height="Auto" />
+            <!-- 1 重命名 -->
+            <RowDefinition Height="Auto" />
+            <!-- 2 新建 -->
+            <RowDefinition Height="Auto" />
+            <!-- 3 弹性占位：把底栏压到底部，不是死空间 -->
+            <RowDefinition Height="*" />
+            <!-- 4 底栏 -->
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0"
-                   Text="在资源管理器中选中文件或文件夹，然后点击下方按钮。"
-                   Foreground="Gray"
-                   TextWrapping="Wrap"/>
+        <!-- ===== 0：路径 + 刷新 ===== -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="1"
-                   x:Name="PathText"
-                   Text="(未选中)"
-                   Margin="0,8,0,0"
-                   TextTrimming="CharacterEllipsis"
-                   FontWeight="SemiBold"
-                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            <TextBlock Grid.Column="0"
+                       x:Name="PathText"
+                       Text="(未选中)"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextBrush}"
+                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
 
-        <StackPanel Grid.Row="2"
-                    Orientation="Horizontal"
-                    Margin="0,16,0,0">
-            <Button x:Name="RenameButton"
-                    Content="重命名"
-                    Width="100" Height="32"
-                    Click="RenameButton_Click"/>
-            <TextBox x:Name="NameBox"
-                     Width="400" Height="32"
-                     Margin="8,0,0,0"
-                     VerticalContentAlignment="Center"
-                     IsEnabled="False"
-                     KeyDown="NameBox_KeyDown"/>
-        </StackPanel>
+            <Button Grid.Column="1"
+                    x:Name="RefreshButton"
+                    Content="刷新选中项"
+                    Width="100" Height="28"
+                    Margin="8,0,0,0"
+                    Click="RefreshButton_Click" />
+        </Grid>
+
+        <!-- ===== 1：重命名 ===== -->
+        <Border Grid.Row="1"
+                x:Name="RenameRow"
+                Margin="0,16,0,0"
+                BorderThickness="3,0,0,0"
+                BorderBrush="{DynamicResource TransparentBrush}"
+                Padding="9,4,0,4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           x:Name="RenameLabel"
+                           Text="重命名："
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource MutedTextBrush}" />
+
+                <TextBox Grid.Column="1"
+                         x:Name="NameBox"
+                         Height="32"
+                         Margin="8,0,0,0"
+                         VerticalContentAlignment="Center"
+                         IsEnabled="False"
+                         KeyDown="NameBox_KeyDown"
+                         GotKeyboardFocus="NameBox_GotKeyboardFocus" />
+
+                <Button Grid.Column="2"
+                        x:Name="RenameButton"
+                        Content="重命名"
+                        Width="100" Height="32"
+                        Margin="8,0,0,0"
+                        Click="RenameButton_Click" />
+            </Grid>
+        </Border>
+
+        <!-- ===== 2：新建 ===== -->
+        <Border Grid.Row="2"
+                x:Name="CreateRow"
+                Margin="0,8,0,0"
+                BorderThickness="3,0,0,0"
+                BorderBrush="{DynamicResource TransparentBrush}"
+                Padding="9,4,0,4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           x:Name="CreateLabel"
+                           Text="新建："
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource MutedTextBrush}" />
+
+                <TextBox Grid.Column="1"
+                         x:Name="CreateBox"
+                         Height="32"
+                         Margin="8,0,0,0"
+                         VerticalContentAlignment="Center"
+                         IsEnabled="False"
+                         KeyDown="CreateBox_KeyDown"
+                         GotKeyboardFocus="CreateBox_GotKeyboardFocus" />
+
+                <Button Grid.Column="2"
+                        x:Name="CreateButton"
+                        Content="创建"
+                        Width="100" Height="32"
+                        Margin="8,0,0,0"
+                        Click="CreateButton_Click" />
+            </Grid>
+        </Border>
+
+        <!-- ===== 4：底栏 ===== -->
+        <Grid Grid.Row="4" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <CheckBox Grid.Column="0"
+                      x:Name="TopmostCheck"
+                      Content="窗口置顶"
+                      IsChecked="True"
+                      VerticalAlignment="Center"
+                      Foreground="{DynamicResource TextBrush}"
+                      Checked="TopmostCheck_Changed"
+                      Unchecked="TopmostCheck_Changed" />
+
+            <TextBlock Grid.Column="1"
+                       x:Name="StatusText"
+                       Margin="12,0,0,0"
+                       VerticalAlignment="Center"
+                       FontSize="11"
+                       TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource MutedTextBrush}" />
+        </Grid>
     </Grid>
 </Window>
