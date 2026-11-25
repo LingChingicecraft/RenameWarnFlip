@@ -1,7 +1,8 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
@@ -605,6 +606,31 @@ public partial class MainWindow : Window
         var settings = SettingsStore.Load();
         settings.Language = code;
         SettingsStore.Save(settings);
+    }
+
+    // ============ 左右分栏 ============
+
+    /// <summary>
+    /// 拖分隔线调整左右两组宽度。
+    ///
+    /// 只改两列的星号比例，不写死像素：两组宽度之和恒等于可用宽度，
+    /// 窗口变大变小时两边按当前比例一起缩放——这也就是「两组宽度作和才是窗口宽度」。
+    /// 拖到任一侧的最小宽度时停止，不把输入框挤没。
+    /// </summary>
+    private void Splitter_DragDelta(object sender, DragDeltaEventArgs e)
+    {
+        var left = LeftColumn.ActualWidth + e.HorizontalChange;
+        var right = RightColumn.ActualWidth - e.HorizontalChange;
+
+        if (left < LeftColumn.MinWidth || right < RightColumn.MinWidth)
+            return;
+
+        var total = left + right;
+        if (total <= 0)
+            return;
+
+        LeftColumn.Width = new GridLength(left / total, GridUnitType.Star);
+        RightColumn.Width = new GridLength(right / total, GridUnitType.Star);
     }
 
     private void SetInfo(string text)

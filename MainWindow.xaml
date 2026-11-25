@@ -1,9 +1,10 @@
-<Window x:Class="WarnFlip.MainWindow"
+﻿<Window x:Class="WarnFlip.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:WarnFlip.Views"
         Title="RenameWarnFlip"
         Width="620"
+        MinWidth="420"
         SizeToContent="Height"
         MinHeight="300"
         MaxHeight="560"
@@ -40,32 +41,48 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+
+        <!-- 动作按钮：撑满右侧区域，宽度由分隔线的位置决定 -->
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Padding" Value="8,0" />
+        </Style>
     </Window.Resources>
 
     <Grid Margin="16">
         <Grid.RowDefinitions>
-            <!-- 0 当前选中路径 -->
+            <!-- 0 主体：左侧路径与输入，右侧三个动作按钮，中间可拖拉的分隔线 -->
             <RowDefinition Height="Auto" />
-            <!-- 1 重命名 -->
+            <!-- 1 常用后缀（横向贯穿，不参与左右分栏） -->
             <RowDefinition Height="Auto" />
-            <!-- 2 新建 -->
-            <RowDefinition Height="Auto" />
-            <!-- 3 常用后缀 -->
-            <RowDefinition Height="Auto" />
-            <!-- 4 弹性占位：把底栏压到底部，不是死空间 -->
+            <!-- 2 弹性占位：把底栏压到底部，不是死空间 -->
             <RowDefinition Height="*" />
-            <!-- 5 底栏 -->
+            <!-- 3 底栏（同样横向贯穿） -->
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- ===== 0：路径 + 刷新 ===== -->
+        <!-- ===== 0：主体 ===== -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
+                <!-- 左：路径 + 两个输入行。星号比例：拖分隔线时只改比例，
+                     两组宽度之和恒等于可用宽度，窗口变大变小都按比例走。 -->
+                <ColumnDefinition x:Name="LeftColumn" Width="5*" MinWidth="240" />
+                <!-- 中：分隔线 -->
                 <ColumnDefinition Width="Auto" />
+                <!-- 右：三个动作按钮，留够英文标签的宽度 -->
+                <ColumnDefinition x:Name="RightColumn" Width="2*" MinWidth="132" />
             </Grid.ColumnDefinitions>
 
-            <TextBlock Grid.Column="0"
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- 左列：路径与两个输入行 -->
+            <TextBlock Grid.Row="0" Grid.Column="0"
                        x:Name="PathText"
                        Text=""
                        VerticalAlignment="Center"
@@ -74,97 +91,124 @@
                        Foreground="{DynamicResource TextBrush}"
                        ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
 
-            <Button Grid.Column="1"
+            <Border Grid.Row="1" Grid.Column="0"
+                    x:Name="RenameRow"
+                    Margin="0,16,0,0"
+                    BorderThickness="3,0,0,0"
+                    BorderBrush="{DynamicResource TransparentBrush}"
+                    Padding="9,4,0,4">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               x:Name="RenameLabel"
+                               Text="{DynamicResource L_RenameLabel}"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource MutedTextBrush}" />
+
+                    <TextBox Grid.Column="1"
+                             x:Name="NameBox"
+                             Height="32"
+                             Margin="8,0,0,0"
+                             VerticalContentAlignment="Center"
+                             IsEnabled="False"
+                             KeyDown="NameBox_KeyDown"
+                             GotKeyboardFocus="NameBox_GotKeyboardFocus" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="0"
+                    x:Name="CreateRow"
+                    Margin="0,8,0,0"
+                    BorderThickness="3,0,0,0"
+                    BorderBrush="{DynamicResource TransparentBrush}"
+                    Padding="9,4,0,4">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               x:Name="CreateLabel"
+                               Text="{DynamicResource L_CreateLabel}"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource MutedTextBrush}" />
+
+                    <TextBox Grid.Column="1"
+                             x:Name="CreateBox"
+                             Height="32"
+                             Margin="8,0,0,0"
+                             VerticalContentAlignment="Center"
+                             IsEnabled="False"
+                             KeyDown="CreateBox_KeyDown"
+                             GotKeyboardFocus="CreateBox_GotKeyboardFocus" />
+                </Grid>
+            </Border>
+
+            <!-- 分隔线：可拖拽，悬停时光标变左右箭头 -->
+            <Thumb Grid.Row="0" Grid.RowSpan="3" Grid.Column="1"
+                   x:Name="Splitter"
+                   Width="9"
+                   Cursor="SizeWE"
+                   VerticalAlignment="Stretch"
+                   HorizontalAlignment="Stretch"
+                   DragDelta="Splitter_DragDelta">
+                <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="Hit" Background="Transparent">
+                            <Border x:Name="Line"
+                                    Width="1"
+                                    HorizontalAlignment="Center"
+                                    Background="{DynamicResource SplitterBrush}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Line" Property="Width" Value="2" />
+                                <Setter TargetName="Line" Property="Background"
+                                        Value="{DynamicResource SplitterHoverBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+            <!-- 右列：三个动作按钮 -->
+            <Button Grid.Row="0" Grid.Column="2"
                     x:Name="RefreshButton"
+                    Style="{StaticResource ActionButton}"
                     Content="{DynamicResource L_Refresh}"
-                    Width="100" Height="28"
+                    Height="28"
                     Margin="8,0,0,0"
                     Click="RefreshButton_Click" />
+
+            <Button Grid.Row="1" Grid.Column="2"
+                    x:Name="RenameButton"
+                    Style="{StaticResource ActionButton}"
+                    Content="{DynamicResource L_RenameButton}"
+                    Height="32"
+                    Margin="8,16,0,0"
+                    Click="RenameButton_Click" />
+
+            <Button Grid.Row="2" Grid.Column="2"
+                    x:Name="CreateButton"
+                    Style="{StaticResource ActionButton}"
+                    Content="{DynamicResource L_CreateButton}"
+                    Height="32"
+                    Margin="8,8,0,0"
+                    Click="CreateButton_Click" />
         </Grid>
 
-        <!-- ===== 1：重命名 ===== -->
-        <Border Grid.Row="1"
-                x:Name="RenameRow"
-                Margin="0,16,0,0"
-                BorderThickness="3,0,0,0"
-                BorderBrush="{DynamicResource TransparentBrush}"
-                Padding="9,4,0,4">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="60" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <TextBlock Grid.Column="0"
-                           x:Name="RenameLabel"
-                           Text="{DynamicResource L_RenameLabel}"
-                           VerticalAlignment="Center"
-                           Foreground="{DynamicResource MutedTextBrush}" />
-
-                <TextBox Grid.Column="1"
-                         x:Name="NameBox"
-                         Height="32"
-                         Margin="8,0,0,0"
-                         VerticalContentAlignment="Center"
-                         IsEnabled="False"
-                         KeyDown="NameBox_KeyDown"
-                         GotKeyboardFocus="NameBox_GotKeyboardFocus" />
-
-                <Button Grid.Column="2"
-                        x:Name="RenameButton"
-                        Content="{DynamicResource L_RenameButton}"
-                        Width="100" Height="32"
-                        Margin="8,0,0,0"
-                        Click="RenameButton_Click" />
-            </Grid>
-        </Border>
-
-        <!-- ===== 2：新建 ===== -->
-        <Border Grid.Row="2"
-                x:Name="CreateRow"
-                Margin="0,8,0,0"
-                BorderThickness="3,0,0,0"
-                BorderBrush="{DynamicResource TransparentBrush}"
-                Padding="9,4,0,4">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="60" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <TextBlock Grid.Column="0"
-                           x:Name="CreateLabel"
-                           Text="{DynamicResource L_CreateLabel}"
-                           VerticalAlignment="Center"
-                           Foreground="{DynamicResource MutedTextBrush}" />
-
-                <TextBox Grid.Column="1"
-                         x:Name="CreateBox"
-                         Height="32"
-                         Margin="8,0,0,0"
-                         VerticalContentAlignment="Center"
-                         IsEnabled="False"
-                         KeyDown="CreateBox_KeyDown"
-                         GotKeyboardFocus="CreateBox_GotKeyboardFocus" />
-
-                <Button Grid.Column="2"
-                        x:Name="CreateButton"
-                        Content="{DynamicResource L_CreateButton}"
-                        Width="100" Height="32"
-                        Margin="8,0,0,0"
-                        Click="CreateButton_Click" />
-            </Grid>
-        </Border>
-
-        <!-- ===== 3：常用后缀 ===== -->
-        <views:SuffixBar Grid.Row="3"
+        <!-- ===== 1：常用后缀（贯穿整宽，不参与左右分栏） ===== -->
+        <views:SuffixBar Grid.Row="1"
                          x:Name="SuffixBar"
                          Margin="0,16,0,0" />
 
-        <!-- ===== 5：底栏 ===== -->
-        <Grid Grid.Row="5" Margin="0,12,0,0">
+        <!-- ===== 3：底栏（贯穿整宽） ===== -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -191,7 +235,7 @@
             <StackPanel Grid.Column="2"
                         Orientation="Horizontal"
                         VerticalAlignment="Center">
-                <!-- 语言链接由代码按 Locales 目录里的文件生成，不写死语言 -->
+                <!-- 语言链接按 languages.json 的声明生成，不写死语言 -->
                 <StackPanel x:Name="LanguagePanel"
                             Orientation="Horizontal"
                             VerticalAlignment="Center" />
