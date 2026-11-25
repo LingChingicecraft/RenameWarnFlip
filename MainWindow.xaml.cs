@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -397,10 +397,14 @@ public partial class MainWindow : Window
                 break;
 
             case SelectionResult.ReadFailed failed:
-                // 轮询下同一失败会连续出现：文案没变就不再重设，避免状态栏闪烁
+                // 轮询下同一失败会连续出现：文案没变就不再重设、也不再写日志，
+                // 否则 100ms 挡下日志会被刷爆
                 var message = string.Format(LocalizationService.Get("StatusReadFailed"), failed.Reason);
                 if (StatusText.Text != message)
+                {
                     SetError(message);
+                    LogService.Error("Selection", failed.Reason);
+                }
                 break;
         }
     }
@@ -498,6 +502,11 @@ public partial class MainWindow : Window
 
         if (!outcome.Success)
         {
+            if (outcome.Cause is not null)
+                LogService.Error("Rename", outcome.Cause);
+            else
+                LogService.Error("Rename", outcome.Message);
+
             SetError(outcome.Message);
             NameBox.Focus();
             NameBox.SelectAll();
@@ -565,6 +574,8 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
+            LogService.Error("Create", ex);
+
             var error = RenameErrorClassifier.Classify(ex);
             SetError(RenameMessages.For(error));
             return;
@@ -635,6 +646,7 @@ public partial class MainWindow : Window
         TopmostCheck.IsChecked = false;
         _suppressTopmostToggle = false;
         Topmost = false;
+        LogService.Error("Hotkey", "Alt+/ registration failed; resident mode disabled.");
         SetError(LocalizationService.Get("StatusHotkeyBusy"));
     }
 

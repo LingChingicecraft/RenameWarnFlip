@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using WarnFlip.Localization;
 
 namespace WarnFlip.Core;
@@ -6,12 +6,14 @@ namespace WarnFlip.Core;
 /// <summary>
 /// 一次重命名的结果。
 /// 失败不抛异常：异常在 Core 内部被分类成人话，调用方只消费结果。
+/// Cause 保留原始异常，只供日志使用——面向用户的文案已经由分类器给过了。
 /// </summary>
 internal sealed record RenameOutcome(
     RenameError Error,
     string Message,
     string? NewPath,
-    bool Changed)
+    bool Changed,
+    Exception? Cause = null)
 {
     public bool Success => Error == RenameError.None;
 
@@ -21,8 +23,8 @@ internal sealed record RenameOutcome(
     public static RenameOutcome Unchanged(string path) =>
         new(RenameError.None, LocalizationService.Get("RenameUnchanged"), path, false);
 
-    public static RenameOutcome Fail(RenameError error, string message) =>
-        new(error, message, null, false);
+    public static RenameOutcome Fail(RenameError error, string message, Exception? cause = null) =>
+        new(error, message, null, false, cause);
 }
 
 /// <summary>
@@ -60,7 +62,7 @@ internal static class RenameService
         catch (Exception ex)
         {
             var error = RenameErrorClassifier.Classify(ex);
-            return RenameOutcome.Fail(error, RenameMessages.For(error));
+            return RenameOutcome.Fail(error, RenameMessages.For(error), ex);
         }
     }
 
