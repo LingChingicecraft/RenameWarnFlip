@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -202,7 +202,7 @@ public partial class MainWindow : Window
         box.Text = FileNameComposer.Apply(box.Text, suffix);
         box.Focus();
         box.CaretIndex = box.Text.Length;
-        SetInfo($"已写入 {suffix}");
+        SetInfo(string.Format(LocalizationService.Get("StatusSuffixApplied"), suffix));
     }
 
     private void ApplyRowVisual(Border row, TextBlock label, InputTarget target)
@@ -246,7 +246,7 @@ public partial class MainWindow : Window
 
             case SelectionResult.ReadFailed failed:
                 // 轮询下同一失败会连续出现：文案没变就不再重设，避免状态栏闪烁
-                var message = $"无法读取选中项：{failed.Reason}";
+                var message = string.Format(LocalizationService.Get("StatusReadFailed"), failed.Reason);
                 if (StatusText.Text != message)
                     SetError(message);
                 break;
@@ -269,7 +269,7 @@ public partial class MainWindow : Window
             NameBox.SelectAll();
 
         SetInfo(count > 1
-            ? $"已选中 {count} 项，本工具一次只处理第一个。"
+            ? string.Format(LocalizationService.Get("StatusMultiSelect"), count)
             : string.Empty);
 
         UpdateTitle();
@@ -308,7 +308,7 @@ public partial class MainWindow : Window
 
             case SelectionResult.NoSelection:
                 ClearSelection();
-                SetError("选中项已消失，操作已取消。");
+                SetError(LocalizationService.Get("StatusSelectionLost"));
                 return false;
 
             default:
@@ -334,7 +334,7 @@ public partial class MainWindow : Window
 
         if (_currentPath is null)
         {
-            SetError("请先在资源管理器中选中一个文件或文件夹。");
+            SetError(LocalizationService.Get("StatusNeedSelection"));
             return;
         }
 
@@ -354,7 +354,7 @@ public partial class MainWindow : Window
 
         if (!outcome.Changed || outcome.NewPath is null)
         {
-            SetInfo("名字没有变化。");
+            SetInfo(LocalizationService.Get("RenameUnchanged"));
             NameBox.Focus();
             NameBox.SelectAll();
             return;
@@ -369,7 +369,7 @@ public partial class MainWindow : Window
         NameBox.Text = Path.GetFileName(_currentPath);
         NameBox.Focus();
         NameBox.SelectAll();
-        SetInfo("已重命名。");
+        SetInfo(LocalizationService.Get("StatusRenamed"));
     }
 
     // ============ 新建空文件 ============
@@ -400,7 +400,7 @@ public partial class MainWindow : Window
         var targetDir = ResolveCreateDirectory();
         if (targetDir is null)
         {
-            SetError("请先在资源管理器中选中一个文件或文件夹，以确定创建位置。");
+            SetError(LocalizationService.Get("StatusNeedCreateDir"));
             return;
         }
 
@@ -423,7 +423,7 @@ public partial class MainWindow : Window
         var createdName = CreateBox.Text;
         CreateBox.Text = string.Empty;
         CreateBox.Focus();
-        SetInfo($"已创建：{createdName}");
+        SetInfo(string.Format(LocalizationService.Get("StatusCreated"), createdName));
     }
 
     /// <summary>
@@ -483,7 +483,7 @@ public partial class MainWindow : Window
         TopmostCheck.IsChecked = false;
         _suppressTopmostToggle = false;
         Topmost = false;
-        SetError("Alt+/ 已被其他程序占用，常驻模式未启用。");
+        SetError(LocalizationService.Get("StatusHotkeyBusy"));
     }
 
     private void OnHotkeyPressed()

@@ -1,4 +1,5 @@
-using System.IO;
+﻿using System.IO;
+using WarnFlip.Localization;
 
 namespace WarnFlip.Core;
 
@@ -33,27 +34,27 @@ internal static class RenameValidator
     public static NameValidation Validate(string? name)
     {
         if (string.IsNullOrWhiteSpace(name))
-            return Invalid("名字不能为空。");
+            return Invalid(LocalizationService.Get("NameEmpty"));
 
         if (name.Length > MaxNameLength)
-            return Invalid($"名字过长（上限 {MaxNameLength} 个字符）。");
+            return Invalid(string.Format(LocalizationService.Get("NameTooLong"), MaxNameLength));
 
         // 先拦分隔符，只为给出更准确的提示；
         // 它们本来也在 GetInvalidFileNameChars() 里。
         if (name.IndexOf(Path.DirectorySeparatorChar) >= 0
             || name.IndexOf(Path.AltDirectorySeparatorChar) >= 0)
-            return Invalid(@"不能包含路径分隔符 \ 或 /。");
+            return Invalid(LocalizationService.Get("NameSeparator"));
 
         var badIndex = name.IndexOfAny(Path.GetInvalidFileNameChars());
         if (badIndex >= 0)
-            return Invalid($"包含非法字符：{name[badIndex]}");
+            return Invalid(string.Format(LocalizationService.Get("NameInvalidChar"), name[badIndex]));
 
         if (name[^1] == ' ' || name[^1] == '.')
-            return Invalid("不能以空格或点结尾。");
+            return Invalid(LocalizationService.Get("NameTrailingDotOrSpace"));
 
         var stem = name.Split('.')[0];
         if (ReservedNames.Contains(stem))
-            return Invalid($"「{stem}」是系统保留名，不能用作文件名。");
+            return Invalid(string.Format(LocalizationService.Get("NameReserved"), stem));
 
         return new NameValidation(RenameError.None, null);
     }

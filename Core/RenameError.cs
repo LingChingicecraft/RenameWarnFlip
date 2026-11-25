@@ -1,4 +1,5 @@
 using System.IO;
+using WarnFlip.Localization;
 
 namespace WarnFlip.Core;
 
@@ -68,24 +69,10 @@ internal static class RenameErrorClassifier
 
 /// <summary>
 /// 用户可见错误文案的唯一出口（规范 §3.7 第 6 条）。
-/// 接入 i18n 时只替换这一个方法的实现，所有调用方不动。
+/// 文案本身在语言文件里，键名由枚举名派生——新增错误类型自动有位置，不会漏翻译。
 /// </summary>
 internal static class RenameMessages
 {
-    public static string For(RenameError error) => error switch
-    {
-        RenameError.None => string.Empty,
-        RenameError.SharingViolation => "文件正被其他程序占用。请关闭相关程序后重试。",
-        RenameError.TargetExists => "目标名字已被占用。请换一个名字。",
-        RenameError.AccessDenied => "权限不足。请尝试以管理员身份运行，或换一个目录。",
-        RenameError.InvalidName => "名字不合法。",
-        RenameError.PathTooLong => "路径过长。请缩短路径或文件名。",
-        RenameError.NetworkUnavailable => "网络路径不可用。请检查连接。",
-        RenameError.DiskFull => "磁盘空间不足。",
-        RenameError.ReadOnly => "文件为只读。",
-        RenameError.HiddenOrSystem => "这是隐藏或系统文件。",
-        RenameError.ReparsePoint => "这是一个符号链接，重命名可能影响链接目标。",
-        RenameError.SourceMissing => "找不到源文件或文件夹，它可能已被移动或删除。",
-        _ => "操作失败。请重试。"
-    };
+    public static string For(RenameError error) =>
+        LocalizationService.Get("Err_" + error);
 }

@@ -1,4 +1,5 @@
-using System.IO;
+﻿using System.IO;
+using WarnFlip.Localization;
 
 namespace WarnFlip.Core;
 
@@ -15,10 +16,10 @@ internal sealed record RenameOutcome(
     public bool Success => Error == RenameError.None;
 
     public static RenameOutcome Ok(string newPath) =>
-        new(RenameError.None, "已重命名。", newPath, true);
+        new(RenameError.None, LocalizationService.Get("StatusRenamed"), newPath, true);
 
     public static RenameOutcome Unchanged(string path) =>
-        new(RenameError.None, "名字没有变化。", path, false);
+        new(RenameError.None, LocalizationService.Get("RenameUnchanged"), path, false);
 
     public static RenameOutcome Fail(RenameError error, string message) =>
         new(error, message, null, false);
@@ -41,7 +42,7 @@ internal static class RenameService
 
         var dir = Path.GetDirectoryName(oldPath);
         if (string.IsNullOrEmpty(dir))
-            return RenameOutcome.Fail(RenameError.Unknown, "无法解析所在目录。");
+            return RenameOutcome.Fail(RenameError.Unknown, LocalizationService.Get("DirUnresolved"));
 
         // 校验器已保证 newName 不含分隔符，Combine 不会逃出 dir
         var newPath = Path.Combine(dir, newName);
@@ -83,7 +84,8 @@ internal static class RenameService
             return;
         }
 
-        throw new FileNotFoundException("找不到源文件或文件夹。", oldPath);
+        // 开发期消息，不会展示给用户：分类器会把它翻成 SourceMissing 的本地化文案
+        throw new FileNotFoundException("Source not found.", oldPath);
     }
 
     /// <summary>
@@ -97,7 +99,7 @@ internal static class RenameService
     private static string TempPathFor(string path, bool isDirectory)
     {
         var dir = Path.GetDirectoryName(path)
-                  ?? throw new InvalidOperationException("无法解析所在目录。");
+                  ?? throw new InvalidOperationException(LocalizationService.Get("DirUnresolved"));
         var name = ".warnflip-" + Guid.NewGuid().ToString("N");
         if (!isDirectory) name += Path.GetExtension(path);
         return Path.Combine(dir, name);

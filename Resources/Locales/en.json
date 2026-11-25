@@ -1,4 +1,4 @@
-{
+﻿{
   "TitleHint": "Choose Rename or New",
   "Refresh": "Refresh selection",
   "RenameLabel": "Rename:",
@@ -24,5 +24,40 @@
   "ThemeLight": "Light",
   "ThemeDark": "Dark",
   "Confirm": "OK",
-  "NoSelectionHint": "No selection detected. Select a file or folder in File Explorer first."
+
+  "Err_None": "",
+  "Err_SharingViolation": "The file is in use by another program. Close it and try again.",
+  "Err_TargetExists": "That name is already taken. Please choose another.",
+  "Err_AccessDenied": "Access denied. Try running as administrator or choose another folder.",
+  "Err_InvalidName": "That name is invalid.",
+  "Err_PathTooLong": "The path is too long. Please shorten the name.",
+  "Err_NetworkUnavailable": "The network path is unavailable. Check your connection.",
+  "Err_DiskFull": "Not enough disk space.",
+  "Err_ReadOnly": "The file is read-only.",
+  "Err_HiddenOrSystem": "This is a hidden or system file.",
+  "Err_ReparsePoint": "This is a symbolic link; renaming may affect the link target.",
+  "Err_SourceMissing": "The source file or folder no longer exists.",
+  "Err_Unknown": "The operation failed. Please try again.",
+
+  "NameEmpty": "The name cannot be empty.",
+  "NameTooLong": "The name is too long (limit {0} characters).",
+  "NameSeparator": "The name cannot contain \\ or /.",
+  "NameInvalidChar": "The name contains an invalid character: {0}",
+  "NameTrailingDotOrSpace": "The name cannot end with a space or a dot.",
+  "NameReserved": "\"{0}\" is a reserved system name.",
+  "DirUnresolved": "Could not resolve the containing folder.",
+  "RenameUnchanged": "The name did not change.",
+
+  "StatusRenamed": "Renamed.",
+  "StatusCreated": "Created: {0}",
+  "StatusSuffixApplied": "Applied {0}",
+  "StatusMultiSelect": "{0} items selected; this tool handles the first one.",
+  "StatusNoSelectionHint": "No selection detected. Select a file or folder in File Explorer first.",
+  "StatusNeedSelection": "Select a file or folder in File Explorer first.",
+  "StatusNeedCreateDir": "Select a file or folder in File Explorer first to decide where to create.",
+  "StatusSelectionLost": "The selection is gone; the operation was cancelled.",
+  "StatusReadFailed": "Could not read the selection: {0}",
+  "StatusHotkeyBusy": "Alt+/ is taken by another program; resident mode is off.",
+  "ShellLoadFailed": "Could not load Shell.Application.",
+  "ShellCreateFailed": "Could not create a Shell.Application instance."
 }

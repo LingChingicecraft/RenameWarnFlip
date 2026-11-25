@@ -1,6 +1,7 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Runtime.InteropServices;
+using WarnFlip.Localization;
 using WarnFlip.Platform;
 
 namespace WarnFlip.Sources;
@@ -237,10 +238,10 @@ internal static class ExplorerSelectionSource
             return _shell;
 
         var shellType = Type.GetTypeFromProgID("Shell.Application")
-            ?? throw new InvalidOperationException("无法加载 Shell.Application。");
+            ?? throw new InvalidOperationException(LocalizationService.Get("ShellLoadFailed"));
 
         _shell = Activator.CreateInstance(shellType)
-                 ?? throw new InvalidOperationException("无法创建 Shell.Application 实例。");
+                 ?? throw new InvalidOperationException(LocalizationService.Get("ShellCreateFailed"));
 
         return _shell;
     }

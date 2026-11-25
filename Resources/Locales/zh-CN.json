@@ -1,4 +1,4 @@
-{
+﻿{
   "TitleHint": "请点选「重命名」或「新建」",
   "Refresh": "刷新选中项",
   "RenameLabel": "重命名：",
@@ -24,5 +24,40 @@
   "ThemeLight": "浅色",
   "ThemeDark": "深色",
   "Confirm": "确定",
-  "NoSelectionHint": "未检测到选中项：请先在资源管理器中选中一个文件或文件夹。"
+
+  "Err_None": "",
+  "Err_SharingViolation": "文件正被其他程序占用。请关闭相关程序后重试。",
+  "Err_TargetExists": "目标名字已被占用。请换一个名字。",
+  "Err_AccessDenied": "权限不足。请尝试以管理员身份运行，或换一个目录。",
+  "Err_InvalidName": "名字不合法。",
+  "Err_PathTooLong": "路径过长。请缩短路径或文件名。",
+  "Err_NetworkUnavailable": "网络路径不可用。请检查连接。",
+  "Err_DiskFull": "磁盘空间不足。",
+  "Err_ReadOnly": "文件为只读。",
+  "Err_HiddenOrSystem": "这是隐藏或系统文件。",
+  "Err_ReparsePoint": "这是一个符号链接，重命名可能影响链接目标。",
+  "Err_SourceMissing": "找不到源文件或文件夹，它可能已被移动或删除。",
+  "Err_Unknown": "操作失败。请重试。",
+
+  "NameEmpty": "名字不能为空。",
+  "NameTooLong": "名字过长（上限 {0} 个字符）。",
+  "NameSeparator": "不能包含路径分隔符 \\ 或 /。",
+  "NameInvalidChar": "包含非法字符：{0}",
+  "NameTrailingDotOrSpace": "不能以空格或点结尾。",
+  "NameReserved": "「{0}」是系统保留名，不能用作文件名。",
+  "DirUnresolved": "无法解析所在目录。",
+  "RenameUnchanged": "名字没有变化。",
+
+  "StatusRenamed": "已重命名。",
+  "StatusCreated": "已创建：{0}",
+  "StatusSuffixApplied": "已写入 {0}",
+  "StatusMultiSelect": "已选中 {0} 项，本工具一次只处理第一个。",
+  "StatusNoSelectionHint": "未检测到选中项：请先在资源管理器中选中一个文件或文件夹。",
+  "StatusNeedSelection": "请先在资源管理器中选中一个文件或文件夹。",
+  "StatusNeedCreateDir": "请先在资源管理器中选中一个文件或文件夹，以确定创建位置。",
+  "StatusSelectionLost": "选中项已消失，操作已取消。",
+  "StatusReadFailed": "无法读取选中项：{0}",
+  "StatusHotkeyBusy": "Alt+/ 已被其他程序占用，常驻模式未启用。",
+  "ShellLoadFailed": "无法加载 Shell.Application。",
+  "ShellCreateFailed": "无法创建 Shell.Application 实例。"
 }
