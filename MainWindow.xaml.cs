@@ -158,6 +158,38 @@ public partial class MainWindow : Window
         _pollTimer.Start();
     }
 
+    // ============ 说明 / 关于 ============
+
+    private HelpWindow? _helpWindow;
+    private AboutWindow? _aboutWindow;
+
+    /// <summary>非模态：不锁死主窗口。已开着就激活，不重复创建。</summary>
+    private void Help_Click(object sender, RoutedEventArgs e)
+    {
+        if (_helpWindow is not null && _helpWindow.IsLoaded)
+        {
+            _helpWindow.Activate();
+            return;
+        }
+
+        _helpWindow = new HelpWindow { Owner = this };
+        _helpWindow.Closed += (_, _) => _helpWindow = null;
+        _helpWindow.Show();
+    }
+
+    private void About_Click(object sender, RoutedEventArgs e)
+    {
+        if (_aboutWindow is not null && _aboutWindow.IsLoaded)
+        {
+            _aboutWindow.Activate();
+            return;
+        }
+
+        _aboutWindow = new AboutWindow { Owner = this };
+        _aboutWindow.Closed += (_, _) => _aboutWindow = null;
+        _aboutWindow.Show();
+    }
+
     private void ApplyPollInterval(int ms)
     {
         // 夹到最近挡位：损坏的配置不只当作默认值草草了事

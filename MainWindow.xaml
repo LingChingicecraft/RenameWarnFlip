@@ -247,42 +247,52 @@
                          Margin="0,16,0,0" />
 
         <!-- ===== 3：底栏（贯穿整宽） ===== -->
-        <Grid Grid.Row="3" Margin="0,12,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <StackPanel Grid.Row="3" Margin="0,12,0,0">
+            <!-- 上行：置顶 / 状态 / 三个文字动作 -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
 
-            <CheckBox Grid.Column="0"
-                      x:Name="TopmostCheck"
-                      Content="{DynamicResource L_Topmost}"
-                      IsChecked="True"
-                      VerticalAlignment="Center"
-                      Foreground="{DynamicResource TextBrush}"
-                      Checked="TopmostCheck_Changed"
-                      Unchecked="TopmostCheck_Changed" />
+                <CheckBox Grid.Column="0"
+                          x:Name="TopmostCheck"
+                          Content="{DynamicResource L_Topmost}"
+                          IsChecked="True"
+                          VerticalAlignment="Center"
+                          Foreground="{DynamicResource TextBrush}"
+                          Checked="TopmostCheck_Changed"
+                          Unchecked="TopmostCheck_Changed" />
 
-            <TextBlock Grid.Column="1"
-                       x:Name="StatusText"
-                       Margin="12,0,0,0"
-                       VerticalAlignment="Center"
-                       FontSize="11"
-                       TextTrimming="CharacterEllipsis"
-                       Foreground="{DynamicResource MutedTextBrush}" />
+                <TextBlock Grid.Column="1"
+                           x:Name="StatusText"
+                           Margin="12,0,0,0"
+                           VerticalAlignment="Center"
+                           FontSize="11"
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource MutedTextBrush}" />
 
-            <StackPanel Grid.Column="2"
-                        Orientation="Horizontal"
-                        VerticalAlignment="Center">
-                <!-- 语言链接按 languages.json 的声明生成，不写死语言 -->
-                <StackPanel x:Name="LanguagePanel"
+                <StackPanel Grid.Column="2"
                             Orientation="Horizontal"
-                            VerticalAlignment="Center" />
+                            VerticalAlignment="Center">
+                    <Button Style="{StaticResource LinkButton}"
+                            Content="{DynamicResource L_AboutTitle}"
+                            Click="About_Click" />
+                    <Button Style="{StaticResource LinkButton}"
+                            Content="{DynamicResource L_HelpTitle}"
+                            Click="Help_Click" />
+                    <Button Style="{StaticResource LinkButton}"
+                            Content="{DynamicResource L_AdvancedSettings}"
+                            Click="AdvancedSettings_Click" />
+                </StackPanel>
+            </Grid>
 
-                <Button Style="{StaticResource LinkButton}"
-                        Content="{DynamicResource L_AdvancedSettings}"
-                        Click="AdvancedSettings_Click" />
-            </StackPanel>
-        </Grid>
+            <!-- 下行：语言链接，左对齐，独立成行 -->
+            <StackPanel x:Name="LanguagePanel"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Left"
+                        Margin="0,4,0,0" />
+        </StackPanel>
     </Grid>
 </Window>
