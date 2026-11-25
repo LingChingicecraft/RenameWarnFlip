@@ -75,32 +75,37 @@ public partial class MainWindow : Window
             return;
         }
 
-        try
+        var dir = Path.GetDirectoryName(_currentPath);
+        if (string.IsNullOrEmpty(dir))
         {
-            var dir = Path.GetDirectoryName(_currentPath);
-            if (string.IsNullOrEmpty(dir))
-            {
-                throw new InvalidOperationException("无法解析所在目录。");
-            }
+            MessageBox.Show("无法解析所在目录。", "RenameWarnFlip");
+            return;
+        }
 
-            var newPath = Path.Combine(dir, newName);
+        var outcome = RenameService.Rename(_currentPath, Path.Combine(dir, newName));
 
-            if (string.Equals(_currentPath, newPath, StringComparison.OrdinalIgnoreCase))
-            {
-                return;
-            }
+        if (!outcome.Success)
+        {
+            MessageBox.Show(
+                outcome.Message,
+                "RenameWarnFlip - 重命名失败",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            return;
+        }
 
-            RenameService.Rename(_currentPath, newPath);
-
-            _currentPath = newPath;
-            PathText.Text = newPath;
-            NameBox.Text = Path.GetFileName(newPath);
+        if (!outcome.Changed || outcome.NewPath is null)
+        {
+            // 名字没变：不是错误，把焦点交回输入框即可
             NameBox.Focus();
             NameBox.SelectAll();
+            return;
         }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.ToString(), "RenameWarnFlip - 错误");
-        }
+
+        _currentPath = outcome.NewPath;
+        PathText.Text = _currentPath;
+        NameBox.Text = Path.GetFileName(_currentPath);
+        NameBox.Focus();
+        NameBox.SelectAll();
     }
 }
