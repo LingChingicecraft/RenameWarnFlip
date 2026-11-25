@@ -1,4 +1,4 @@
-﻿<Window x:Class="WarnFlip.MainWindow"
+<Window x:Class="WarnFlip.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:WarnFlip.Views"
@@ -42,12 +42,51 @@
             </Style.Triggers>
         </Style>
 
-        <!-- 动作按钮：撑满右侧区域，宽度由分隔线的位置决定 -->
+        <!-- 动作按钮：撑满右侧区域，宽度由分隔线位置决定。
+             文字用省略号截断而不是被硬切：右列可以拖到比文字更窄，
+             那时应该看到「Refresh sel…」这样可读的裁切，而不是半个字母。
+             完整文字放在 ToolTip 里，挤掉之后仍然读得到。 -->
         <Style x:Key="ActionButton" TargetType="Button">
             <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Padding" Value="8,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome"
+                                Background="{DynamicResource ButtonBackgroundBrush}"
+                                BorderBrush="{DynamicResource InputBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="2"
+                                SnapsToDevicePixels="True">
+                            <TextBlock x:Name="Label"
+                                       Text="{TemplateBinding Content}"
+                                       ToolTip="{TemplateBinding Content}"
+                                       Margin="{TemplateBinding Padding}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis"
+                                       TextWrapping="NoWrap"
+                                       Foreground="{DynamicResource TextBrush}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush"
+                                        Value="{DynamicResource AccentBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush"
+                                        Value="{DynamicResource AccentBrush}" />
+                                <Setter TargetName="Label" Property="Opacity" Value="0.7" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </Window.Resources>
 
@@ -72,7 +111,7 @@
                 <!-- 中：分隔线 -->
                 <ColumnDefinition Width="Auto" />
                 <!-- 右：三个动作按钮，留够英文标签的宽度 -->
-                <ColumnDefinition x:Name="RightColumn" Width="2*" MinWidth="132" />
+                <ColumnDefinition x:Name="RightColumn" Width="2*" MinWidth="92" />
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
