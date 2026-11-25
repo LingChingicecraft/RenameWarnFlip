@@ -19,6 +19,10 @@
     <SolidColorBrush x:Key="MutedTextBrush" Color="#808080" />
     <SolidColorBrush x:Key="ErrorTextBrush" Color="#B22222" />
 
+    <!-- 文字链接：浅色底用深蓝，深色底用浅蓝；悬停加下划线作为可点提示 -->
+    <SolidColorBrush x:Key="LinkBrush" Color="#0F4C91" />
+    <SolidColorBrush x:Key="LinkHoverBrush" Color="#1565C0" />
+    <SolidColorBrush x:Key="LinkActiveBrush" Color="#0A2E5C" />
     <SolidColorBrush x:Key="SplitterBrush" Color="#E0E0E0" />
     <SolidColorBrush x:Key="SplitterHoverBrush" Color="#0078D4" />
     <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF" />

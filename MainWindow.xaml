@@ -15,11 +15,12 @@
         TextOptions.TextFormattingMode="Display">
 
     <Window.Resources>
-        <!-- 无边框链接按钮：底栏的文字动作 -->
+        <!-- 文字链接：浅色底深蓝、深色底浅蓝；悬停显示下划线，明确「这里能点」。
+             用 TextBlock 而不是 ContentPresenter，才能挂 TextDecorations。 -->
         <Style x:Key="LinkButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource LinkBrush}" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Padding" Value="8,4" />
             <Setter Property="FontSize" Value="12" />
@@ -28,18 +29,29 @@
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
                                 Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"
-                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                            <TextBlock x:Name="Label"
+                                       Text="{TemplateBinding Content}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="{TemplateBinding Foreground}" />
                         </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <!-- 模板触发器优先级高于样式 Setter，所以当前语言那条的
+                                     高亮色也会在悬停时让位给 Hover 色 -->
+                                <Setter TargetName="Label" Property="TextDecorations" Value="Underline" />
+                                <Setter Property="Foreground" Value="{DynamicResource LinkHoverBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Foreground" Value="{DynamicResource AccentHoverBrush}" />
-                </Trigger>
-            </Style.Triggers>
+        </Style>
+
+        <!-- 当前语言：换用更醒目的蓝，其余表现与普通链接一致 -->
+        <Style x:Key="LinkButtonActive" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+            <Setter Property="Foreground" Value="{DynamicResource LinkActiveBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
 
         <!-- 动作按钮：撑满右侧区域，宽度由分隔线位置决定。

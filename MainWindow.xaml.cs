@@ -667,24 +667,22 @@ public partial class MainWindow : Window
     {
         LanguagePanel.Children.Clear();
 
-        var style = (Style)FindResource("LinkButton");
+        var normalStyle = (Style)FindResource("LinkButton");
+        var activeStyle = (Style)FindResource("LinkButtonActive");
         var current = LocalizationService.CurrentCulture;
 
         foreach (var locale in LocalizationService.Available)
         {
             var isCurrent = string.Equals(locale.Code, current, StringComparison.OrdinalIgnoreCase);
 
+            // 当前语言换样式而不是设本地 Foreground：
+            // 本地值优先级高于模板触发器，会把悬停变色压掉
             var button = new Button
             {
                 Content = locale.DisplayName,
-                Style = style,
-                Tag = locale.Code,
-                FontWeight = isCurrent ? FontWeights.SemiBold : FontWeights.Normal
+                Style = isCurrent ? activeStyle : normalStyle,
+                Tag = locale.Code
             };
-
-            button.SetResourceReference(
-                Control.ForegroundProperty,
-                isCurrent ? "AccentBrush" : "MutedTextBrush");
 
             button.Click += LanguageButton_Click;
             LanguagePanel.Children.Add(button);
