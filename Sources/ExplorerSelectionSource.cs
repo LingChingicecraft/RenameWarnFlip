@@ -12,30 +12,66 @@ namespace WarnFlip.Sources;
 /// 它直接给文件系统真实全路径，不需要任何重建。
 /// 不使用 UI Automation：它只能给「显示名」，必须靠地址栏或窗口标题反推目录再拼路径，
 /// 在默认隐藏扩展名的系统上必败；且它的失败是沉默的（详见 D-004）。
+///
+/// 性能：轮询下每秒要读 1–10 次，所以这里做两级缓存——
+///   1. Shell.Application 实例（COM 激活最贵）
+///   2. 最近定位到的资源管理器窗口（枚举 ShellWindows + 取 Document 次贵）
+/// 只有「前台窗口变了」才重新枚举；用户在同一窗口里改选中项时只读它的 SelectedItems。
 /// </summary>
 internal static class ExplorerSelectionSource
 {
-    /// <summary>
-    /// 缓存的 Shell.Application 实例。
-    /// 轮询下每秒要读 1–10 次，而 COM 激活是这里最贵的一步——不能每 tick 重建。
-    /// 失效（例如 explorer.exe 重启）时由 GetSelection 丢掉重试。
-    /// </summary>
     private static object? _shell;
+
+    private static object? _cachedWindow;
+    private static IntPtr _cachedForeground;
+    private static bool _hasCachedWindow;
 
     /// <summary>读取当前选中项。优先前台窗口，其余窗口只作兜底。</summary>
     public static SelectionResult GetSelection()
     {
-        var first = TryGetSelection();
+        var foreground = ShellInterop.ForegroundWindow;
 
-        // 只有「读失败」才视为缓存失效。NoSelection 是正常结果，不能因此重建。
-        if (first is not SelectionResult.ReadFailed)
-            return first;
+        var cached = TryReadCached(foreground);
+        if (cached is not null)
+            return cached;
 
-        DropShell();
-        return TryGetSelection();
+        var result = Enumerate(foreground);
+
+        // 只有「读失败」才视为缓存失效（例如 explorer.exe 重启），丢弃后重试一次。
+        // NoSelection 是正常结果，不触发重建。
+        if (result is SelectionResult.ReadFailed)
+        {
+            DropShell();
+            result = Enumerate(foreground);
+        }
+
+        return result;
     }
 
-    private static SelectionResult TryGetSelection()
+    // ============ 缓存快路径 ============
+
+    private static SelectionResult? TryReadCached(IntPtr foreground)
+    {
+        if (!_hasCachedWindow || _cachedWindow is null)
+            return null;
+
+        // 前台窗口换了，说明用户换了窗口，缓存不再代表「他正在看的那个」
+        if (foreground != _cachedForeground)
+            return null;
+
+        var result = ReadWindow(_cachedWindow);
+        if (result is SelectionResult.ReadFailed)
+        {
+            DropCache();
+            return null;
+        }
+
+        return result;
+    }
+
+    // ============ 全量枚举 ============
+
+    private static SelectionResult Enumerate(IntPtr foreground)
     {
         dynamic? windows = null;
 
@@ -44,36 +80,51 @@ internal static class ExplorerSelectionSource
             dynamic shell = GetShell();
             windows = shell.Windows();
             int windowCount = windows.Count;
-            if (windowCount == 0)
-                return new SelectionResult.NoSelection();
 
-            var foreground = ShellInterop.ForegroundWindow;
+            if (windowCount == 0)
+            {
+                DropCache();
+                return new SelectionResult.NoSelection();
+            }
+
+            object? fallbackWindow = null;
             SelectionResult.Found? fallbackFound = null;
             string? failure = null;
 
             for (int i = 0; i < windowCount; i++)
             {
-                dynamic? window = null;
+                object? window = null;
+
                 try
                 {
                     window = windows.Item(i);
                     if (window is null || !IsExplorerWindow(window))
                         continue;
 
-                    var result = ReadWindow(window);
-
-                    // 前台窗口的选中项才是用户「刚刚」选的那个；
-                    // 后台窗口的残留选中只作兜底，否则可能改错文件。
-                    if (result is SelectionResult.Found found)
+                    // 前台窗口是权威的：它有选中就是它；它没选中就是「没选中」。
+                    // 不能拿后台窗口的选中项顶替——那会改到用户根本没在看的文件。
+                    if (IsForeground(window, foreground))
                     {
-                        if (IsForeground(window, foreground))
-                            return found;
+                        var foregroundResult = ReadWindow(window);
 
-                        fallbackFound ??= found;
+                        if (foregroundResult is SelectionResult.ReadFailed fgFailed)
+                        {
+                            failure ??= fgFailed.Reason;
+                            continue;
+                        }
+
+                        Cache(window, foreground);
+                        window = null; // 交给缓存持有，finally 不再释放
+                        ReleaseComObject(fallbackWindow);
+                        return foregroundResult;
                     }
-                    else if (result is SelectionResult.ReadFailed failed)
+
+                    // 没有前台匹配时，记住第一个有选中项的窗口作兜底
+                    if (fallbackFound is null && ReadWindow(window) is SelectionResult.Found found)
                     {
-                        failure ??= failed.Reason;
+                        fallbackWindow = window;
+                        fallbackFound = found;
+                        window = null; // 留作兜底缓存候选
                     }
                 }
                 catch (Exception ex)
@@ -87,8 +138,13 @@ internal static class ExplorerSelectionSource
                 }
             }
 
-            if (fallbackFound is not null)
+            if (fallbackFound is not null && fallbackWindow is not null)
+            {
+                Cache(fallbackWindow, foreground);
                 return fallbackFound;
+            }
+
+            DropCache();
 
             if (failure is not null)
                 return new SelectionResult.ReadFailed(failure);
@@ -106,32 +162,11 @@ internal static class ExplorerSelectionSource
         }
     }
 
-    // ============ Shell 实例缓存 ============
-
-    private static object GetShell()
-    {
-        if (_shell is not null)
-            return _shell;
-
-        var shellType = Type.GetTypeFromProgID("Shell.Application")
-            ?? throw new InvalidOperationException("无法加载 Shell.Application。");
-
-        _shell = Activator.CreateInstance(shellType)
-                 ?? throw new InvalidOperationException("无法创建 Shell.Application 实例。");
-
-        return _shell;
-    }
-
-    private static void DropShell()
-    {
-        ReleaseComObject(_shell);
-        _shell = null;
-    }
-
     // ============ 单窗口读取 ============
 
-    private static SelectionResult ReadWindow(dynamic window)
+    private static SelectionResult ReadWindow(object rawWindow)
     {
+        dynamic window = rawWindow;
         dynamic? document = null;
         dynamic? selected = null;
 
@@ -172,14 +207,62 @@ internal static class ExplorerSelectionSource
         }
     }
 
+    // ============ 缓存管理 ============
+
+    private static void Cache(object window, IntPtr foreground)
+    {
+        if (!ReferenceEquals(_cachedWindow, window))
+        {
+            ReleaseComObject(_cachedWindow);
+            _cachedWindow = window;
+        }
+
+        _cachedForeground = foreground;
+        _hasCachedWindow = true;
+    }
+
+    private static void DropCache()
+    {
+        ReleaseComObject(_cachedWindow);
+        _cachedWindow = null;
+        _cachedForeground = IntPtr.Zero;
+        _hasCachedWindow = false;
+    }
+
+    // ============ Shell 实例缓存 ============
+
+    private static object GetShell()
+    {
+        if (_shell is not null)
+            return _shell;
+
+        var shellType = Type.GetTypeFromProgID("Shell.Application")
+            ?? throw new InvalidOperationException("无法加载 Shell.Application。");
+
+        _shell = Activator.CreateInstance(shellType)
+                 ?? throw new InvalidOperationException("无法创建 Shell.Application 实例。");
+
+        return _shell;
+    }
+
+    private static void DropShell()
+    {
+        // 窗口对象依赖 shell 实例，一起丢
+        DropCache();
+        ReleaseComObject(_shell);
+        _shell = null;
+    }
+
     // ============ 辅助 ============
 
     /// <summary>
     /// 只认真正的资源管理器窗口。其他 Shell 窗口（IE 宿主、第三方应用）一律跳过。
     /// 拿不到 FullName 时不排除，避免把正常窗口误杀。
     /// </summary>
-    private static bool IsExplorerWindow(dynamic window)
+    private static bool IsExplorerWindow(object rawWindow)
     {
+        dynamic window = rawWindow;
+
         try
         {
             string? fullName = window.FullName;
@@ -194,10 +277,12 @@ internal static class ExplorerSelectionSource
         }
     }
 
-    private static bool IsForeground(dynamic window, IntPtr foreground)
+    private static bool IsForeground(object rawWindow, IntPtr foreground)
     {
         if (foreground == IntPtr.Zero)
             return false;
+
+        dynamic window = rawWindow;
 
         try
         {

@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Threading;
 using WarnFlip.Core;
 using WarnFlip.Platform;
 using WarnFlip.Sources;
@@ -27,6 +28,14 @@ public partial class MainWindow : Window
     private bool _suppressTopmostToggle;
     private readonly HotkeyManager _hotkey;
 
+    /// <summary>选中项轮询周期。四挡可调在下一步接入。</summary>
+    private const int PollIntervalMs = 250;
+
+    private readonly DispatcherTimer _pollTimer = new()
+    {
+        Interval = TimeSpan.FromMilliseconds(PollIntervalMs)
+    };
+
     public MainWindow()
     {
         InitializeComponent();
@@ -38,9 +47,12 @@ public partial class MainWindow : Window
         SuffixBar.SuffixRemoved += (_, _) => PersistSuffixes();
         SuffixBar.Notice += (_, message) => SetError(message);
 
+        _pollTimer.Tick += OnPollTick;
+
         Loaded += OnLoaded;
         Activated += OnActivated;
         Deactivated += OnDeactivated;
+        StateChanged += OnStateChanged;
         Closing += OnClosing;
     }
 
@@ -54,6 +66,32 @@ public partial class MainWindow : Window
         UpdateTargetVisuals();
         UpdateTitle();
         RefreshSelection(announce: false);
+
+        _pollTimer.Start();
+    }
+
+    private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        _pollTimer.Stop();
+        _hotkey.Dispose();
+    }
+
+    // ============ 轮询 ============
+
+    private void OnPollTick(object? sender, EventArgs e)
+    {
+        // 最小化或不可见时不读：没人看得见，读了只是白花 CPU
+        if (WindowState == WindowState.Minimized || !IsVisible)
+            return;
+
+        RefreshSelection(announce: false);
+    }
+
+    private void OnStateChanged(object? sender, EventArgs e)
+    {
+        // 最小化期间跳过 tick，恢复时立刻补一次，不等下一个周期
+        if (WindowState != WindowState.Minimized)
+            RefreshSelection(announce: false);
     }
 
     /// <summary>
@@ -65,11 +103,6 @@ public partial class MainWindow : Window
         var settings = SettingsStore.Load();
         settings.Suffixes = SuffixBar.Items.ToList();
         SettingsStore.Save(settings);
-    }
-
-    private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
-    {
-        _hotkey.Dispose();
     }
 
     private void OnActivated(object? sender, EventArgs e)
@@ -185,7 +218,10 @@ public partial class MainWindow : Window
                 break;
 
             case SelectionResult.ReadFailed failed:
-                SetError($"无法读取选中项：{failed.Reason}");
+                // 轮询下同一失败会连续出现：文案没变就不再重设，避免状态栏闪烁
+                var message = $"无法读取选中项：{failed.Reason}";
+                if (StatusText.Text != message)
+                    SetError(message);
                 break;
         }
     }
@@ -214,6 +250,10 @@ public partial class MainWindow : Window
 
     private void ClearSelection()
     {
+        // 轮询下「无选中项」会连续出现，状态没变就不碰 UI，避免每 tick 触发一次布局
+        if (_currentPath is null)
+            return;
+
         _currentPath = null;
         PathText.Text = "(未选中)";
         NameBox.IsEnabled = false;
