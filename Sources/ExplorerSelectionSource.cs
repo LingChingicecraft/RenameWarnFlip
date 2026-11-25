@@ -15,22 +15,33 @@ namespace WarnFlip.Sources;
 /// </summary>
 internal static class ExplorerSelectionSource
 {
+    /// <summary>
+    /// 缓存的 Shell.Application 实例。
+    /// 轮询下每秒要读 1–10 次，而 COM 激活是这里最贵的一步——不能每 tick 重建。
+    /// 失效（例如 explorer.exe 重启）时由 GetSelection 丢掉重试。
+    /// </summary>
+    private static object? _shell;
+
     /// <summary>读取当前选中项。优先前台窗口，其余窗口只作兜底。</summary>
     public static SelectionResult GetSelection()
     {
-        dynamic? shell = null;
+        var first = TryGetSelection();
+
+        // 只有「读失败」才视为缓存失效。NoSelection 是正常结果，不能因此重建。
+        if (first is not SelectionResult.ReadFailed)
+            return first;
+
+        DropShell();
+        return TryGetSelection();
+    }
+
+    private static SelectionResult TryGetSelection()
+    {
         dynamic? windows = null;
 
         try
         {
-            var shellType = Type.GetTypeFromProgID("Shell.Application");
-            if (shellType is null)
-                return new SelectionResult.ReadFailed("无法加载 Shell.Application。");
-
-            shell = Activator.CreateInstance(shellType);
-            if (shell is null)
-                return new SelectionResult.ReadFailed("无法创建 Shell.Application 实例。");
-
+            dynamic shell = GetShell();
             windows = shell.Windows();
             int windowCount = windows.Count;
             if (windowCount == 0)
@@ -90,9 +101,31 @@ internal static class ExplorerSelectionSource
         }
         finally
         {
+            // 只释放每次新建的枚举对象；主实例由 GetShell 缓存，生命周期跟随进程
             ReleaseComObject(windows);
-            ReleaseComObject(shell);
         }
+    }
+
+    // ============ Shell 实例缓存 ============
+
+    private static object GetShell()
+    {
+        if (_shell is not null)
+            return _shell;
+
+        var shellType = Type.GetTypeFromProgID("Shell.Application")
+            ?? throw new InvalidOperationException("无法加载 Shell.Application。");
+
+        _shell = Activator.CreateInstance(shellType)
+                 ?? throw new InvalidOperationException("无法创建 Shell.Application 实例。");
+
+        return _shell;
+    }
+
+    private static void DropShell()
+    {
+        ReleaseComObject(_shell);
+        _shell = null;
     }
 
     // ============ 单窗口读取 ============
