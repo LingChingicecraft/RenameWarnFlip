@@ -1,0 +1,45 @@
+<Window x:Class="WarnFlip.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RenameWarnFlip"
+        Height="220" Width="560"
+        Topmost="True"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="在资源管理器中选中文件或文件夹，然后点击下方按钮。"
+                   Foreground="Gray"
+                   TextWrapping="Wrap"/>
+
+        <TextBlock Grid.Row="1"
+                   x:Name="PathText"
+                   Text="(未选中)"
+                   Margin="0,8,0,0"
+                   TextTrimming="CharacterEllipsis"
+                   FontWeight="SemiBold"
+                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    Margin="0,16,0,0">
+            <Button x:Name="RenameButton"
+                    Content="重命名"
+                    Width="100" Height="32"
+                    Click="RenameButton_Click"/>
+            <TextBox x:Name="NameBox"
+                     Width="400" Height="32"
+                     Margin="8,0,0,0"
+                     VerticalContentAlignment="Center"
+                     IsEnabled="False"
+                     KeyDown="NameBox_KeyDown"/>
+        </StackPanel>
+    </Grid>
+</Window>
