@@ -11,15 +11,11 @@ internal static class PollTiers
     /// <summary>由快到慢。顺序即界面显示顺序。</summary>
     public static readonly int[] Values = { 100, 250, 500, 1000 };
 
-    /// <summary>挡位的中文标签。i18n 接入后由文案层提供，届时替换此方法。</summary>
-    public static string LabelFor(int ms) => ms switch
-    {
-        100 => "即时",
-        250 => "推荐（平衡）",
-        500 => "省电",
-        1000 => "极省电",
-        _ => "推荐（平衡）"
-    };
+    /// <summary>
+    /// 挡位对应的文案键（Tier100 等）。
+    /// Core 不持有任何用户文案——语言可换，键不会换。
+    /// </summary>
+    public static string LabelKeyFor(int ms) => $"Tier{ms}";
 
     /// <summary>把任意值夹到最近的合法挡位。损坏的配置不应静默回落成默认值。</summary>
     public static int Normalize(int ms)

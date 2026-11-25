@@ -67,7 +67,7 @@
 
             <TextBlock Grid.Column="0"
                        x:Name="PathText"
-                       Text="(未选中)"
+                       Text=""
                        VerticalAlignment="Center"
                        TextTrimming="CharacterEllipsis"
                        FontWeight="SemiBold"
@@ -76,7 +76,7 @@
 
             <Button Grid.Column="1"
                     x:Name="RefreshButton"
-                    Content="刷新选中项"
+                    Content="{DynamicResource L_Refresh}"
                     Width="100" Height="28"
                     Margin="8,0,0,0"
                     Click="RefreshButton_Click" />
@@ -98,7 +98,7 @@
 
                 <TextBlock Grid.Column="0"
                            x:Name="RenameLabel"
-                           Text="重命名："
+                           Text="{DynamicResource L_RenameLabel}"
                            VerticalAlignment="Center"
                            Foreground="{DynamicResource MutedTextBrush}" />
 
@@ -113,7 +113,7 @@
 
                 <Button Grid.Column="2"
                         x:Name="RenameButton"
-                        Content="重命名"
+                        Content="{DynamicResource L_RenameButton}"
                         Width="100" Height="32"
                         Margin="8,0,0,0"
                         Click="RenameButton_Click" />
@@ -136,7 +136,7 @@
 
                 <TextBlock Grid.Column="0"
                            x:Name="CreateLabel"
-                           Text="新建："
+                           Text="{DynamicResource L_CreateLabel}"
                            VerticalAlignment="Center"
                            Foreground="{DynamicResource MutedTextBrush}" />
 
@@ -151,7 +151,7 @@
 
                 <Button Grid.Column="2"
                         x:Name="CreateButton"
-                        Content="创建"
+                        Content="{DynamicResource L_CreateButton}"
                         Width="100" Height="32"
                         Margin="8,0,0,0"
                         Click="CreateButton_Click" />
@@ -173,7 +173,7 @@
 
             <CheckBox Grid.Column="0"
                       x:Name="TopmostCheck"
-                      Content="窗口置顶（常驻模式，Alt+/ 随时可用）"
+                      Content="{DynamicResource L_Topmost}"
                       IsChecked="True"
                       VerticalAlignment="Center"
                       Foreground="{DynamicResource TextBrush}"
@@ -191,8 +191,13 @@
             <StackPanel Grid.Column="2"
                         Orientation="Horizontal"
                         VerticalAlignment="Center">
+                <!-- 语言链接由代码按 Locales 目录里的文件生成，不写死语言 -->
+                <StackPanel x:Name="LanguagePanel"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center" />
+
                 <Button Style="{StaticResource LinkButton}"
-                        Content="高级设置"
+                        Content="{DynamicResource L_AdvancedSettings}"
                         Click="AdvancedSettings_Click" />
             </StackPanel>
         </Grid>

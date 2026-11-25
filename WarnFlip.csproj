@@ -8,4 +8,12 @@
     <RootNamespace>WarnFlip</RootNamespace>
     <AssemblyName>WarnFlip</AssemblyName>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 语言文件随程序分发：用户可以自己编辑，所以不能编进程序集。
+         用通配符，加一门语言不需要改 csproj。 -->
+    <None Update="Resources\Locales\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>

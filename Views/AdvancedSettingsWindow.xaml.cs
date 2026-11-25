@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using WarnFlip.Core;
+using WarnFlip.Localization;
 using WarnFlip.Storage;
 using WarnFlip.Themes;
 
@@ -43,7 +44,7 @@ public partial class AdvancedSettingsWindow : Window
         {
             var radio = new RadioButton
             {
-                Content = $"{PollTiers.LabelFor(ms)}（{ms} ms）",
+                Content = $"{LocalizationService.Get(PollTiers.LabelKeyFor(ms))}（{ms} ms）",
                 Tag = ms,
                 IsChecked = ms == _selectedMs,
                 Margin = new Thickness(0, 0, 0, 8)
@@ -73,8 +74,8 @@ public partial class AdvancedSettingsWindow : Window
 
     private void BuildThemeOptions()
     {
-        AddThemeOption("浅色", isDark: false);
-        AddThemeOption("深色", isDark: true);
+        AddThemeOption(LocalizationService.Get("ThemeLight"), isDark: false);
+        AddThemeOption(LocalizationService.Get("ThemeDark"), isDark: true);
     }
 
     private void AddThemeOption(string label, bool isDark)

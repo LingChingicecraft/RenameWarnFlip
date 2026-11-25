@@ -1,9 +1,10 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using WarnFlip.Core;
+using WarnFlip.Localization;
 
 namespace WarnFlip.Views;
 
@@ -40,6 +41,9 @@ public partial class SuffixBar : UserControl
     }
 
     public IReadOnlyList<string> Items => _items;
+
+    /// <summary>语言切换后重建标签，让悬停提示与右键菜单也跟着换语言。</summary>
+    public void RefreshTexts() => Rebuild();
 
     /// <summary>整批替换（启动时从设置载入）。</summary>
     public void SetItems(IEnumerable<string> items)
@@ -81,7 +85,7 @@ public partial class SuffixBar : UserControl
             Margin = new Thickness(0, 0, 4, 4),
             Padding = new Thickness(8, 3, 8, 3),
             Cursor = Cursors.Hand,
-            ToolTip = "点击写入当前输入框（不提交）"
+            ToolTip = LocalizationService.Get("SuffixTip")
         };
 
         button.Click += (_, _) => SuffixClicked?.Invoke(this, suffix);
@@ -92,7 +96,7 @@ public partial class SuffixBar : UserControl
     private ContextMenu CreateChipMenu(string suffix)
     {
         var menu = new ContextMenu();
-        var delete = new MenuItem { Header = "删除" };
+        var delete = new MenuItem { Header = LocalizationService.Get("SuffixDelete") };
         delete.Click += (_, _) => RemoveSuffix(suffix);
         menu.Items.Add(delete);
         return menu;
@@ -106,7 +110,7 @@ public partial class SuffixBar : UserControl
             Focusable = false,
             Margin = new Thickness(0, 0, 4, 4),
             Padding = new Thickness(10, 3, 10, 3),
-            ToolTip = "添加一个常用后缀"
+            ToolTip = LocalizationService.Get("SuffixAddTip")
         };
 
         button.Click += (_, _) => BeginAdd();
@@ -175,7 +179,7 @@ public partial class SuffixBar : UserControl
 
         if (SuffixPalette.Contains(_items, normalized))
         {
-            Notice?.Invoke(this, $"「{normalized}」已经在列表里了。");
+            Notice?.Invoke(this, string.Format(LocalizationService.Get("SuffixDuplicate"), normalized));
             EndAdd();
             return;
         }

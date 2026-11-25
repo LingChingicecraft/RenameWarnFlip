@@ -1,7 +1,7 @@
 <Window x:Class="WarnFlip.Views.AdvancedSettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="高级设置"
+        Title="{DynamicResource L_AdvancedSettings}"
         Width="480"
         SizeToContent="Height"
         MaxHeight="520"
@@ -13,12 +13,11 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,20,24,20">
         <StackPanel>
             <!-- ===== 分区：轮询周期 ===== -->
-            <TextBlock Text="轮询周期"
+            <TextBlock Text="{DynamicResource L_PollSection}"
                        FontSize="14"
-                       FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextBrush}" />
+                       FontWeight="SemiBold" />
 
-            <TextBlock Text="数值越低，选中项同步越及时，资源占用略高。"
+            <TextBlock Text="{DynamicResource L_PollHint}"
                        FontSize="11"
                        Margin="0,4,0,0"
                        TextWrapping="Wrap"
@@ -29,13 +28,12 @@
             <Separator Margin="0,20,0,0" />
 
             <!-- ===== 分区：主题 ===== -->
-            <TextBlock Text="主题"
+            <TextBlock Text="{DynamicResource L_ThemeSection}"
                        FontSize="14"
                        FontWeight="SemiBold"
-                       Margin="0,16,0,0"
-                       Foreground="{DynamicResource TextBrush}" />
+                       Margin="0,16,0,0" />
 
-            <TextBlock Text="不跟随系统，手动选择。"
+            <TextBlock Text="{DynamicResource L_ThemeHint}"
                        FontSize="11"
                        Margin="0,4,0,0"
                        TextWrapping="Wrap"
@@ -44,7 +42,7 @@
             <StackPanel x:Name="ThemePanel" Margin="0,12,0,0" />
 
             <Button x:Name="ConfirmButton"
-                    Content="确定"
+                    Content="{DynamicResource L_Confirm}"
                     Width="100" Height="32"
                     Margin="0,24,0,0"
                     HorizontalAlignment="Right"

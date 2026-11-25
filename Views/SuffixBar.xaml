@@ -1,8 +1,8 @@
-<UserControl x:Class="WarnFlip.Views.SuffixBar"
+﻿<UserControl x:Class="WarnFlip.Views.SuffixBar"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
-        <TextBlock Text="常用后缀："
+        <TextBlock Text="{DynamicResource L_SuffixLabel}"
                    Foreground="{DynamicResource MutedTextBrush}" />
 
         <!-- 标签由代码按列表重建：数量不定、需要换行，且 [+] 要跟着流到最后 -->

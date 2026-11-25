@@ -6,6 +6,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
 using WarnFlip.Core;
+using WarnFlip.Localization;
 using WarnFlip.Platform;
 using WarnFlip.Sources;
 using WarnFlip.Storage;
@@ -66,6 +67,7 @@ public partial class MainWindow : Window
 
         SuffixBar.SetItems(settings.Suffixes);
         ApplyPollInterval(settings.PollIntervalMs);
+        BuildLanguageLinks();
 
         ApplyResidentMode(TopmostCheck.IsChecked == true);
         UpdateTargetVisuals();
@@ -220,7 +222,7 @@ public partial class MainWindow : Window
     {
         // 无选中项优先于无目标：两个未知同时出现时只报上游那条
         Title = _currentPath is not null && _target == InputTarget.None
-            ? "RenameWarnFlip — 请点选「重命名」或「新建」"
+            ? $"RenameWarnFlip — {LocalizationService.Get("TitleHint")}"
             : "RenameWarnFlip";
     }
 
@@ -239,7 +241,7 @@ public partial class MainWindow : Window
             case SelectionResult.NoSelection:
                 ClearSelection();
                 if (announce)
-                    SetInfo("未检测到选中项：请先在资源管理器中选中一个文件或文件夹。");
+                    SetInfo(LocalizationService.Get("NoSelectionHint"));
                 break;
 
             case SelectionResult.ReadFailed failed:
@@ -280,7 +282,7 @@ public partial class MainWindow : Window
             return;
 
         _currentPath = null;
-        PathText.Text = "(未选中)";
+        PathText.Text = LocalizationService.Get("NoSelection");
         NameBox.IsEnabled = false;
         CreateBox.IsEnabled = false;
 
@@ -502,6 +504,70 @@ public partial class MainWindow : Window
                 CreateBox.Focus();
                 break;
         }
+    }
+
+    // ============ 语言 ============
+
+    /// <summary>
+    /// 语言链接按 Locales/languages.json 的声明生成，不写死语言数量与顺序。
+    /// </summary>
+    private void BuildLanguageLinks()
+    {
+        LanguagePanel.Children.Clear();
+
+        var style = (Style)FindResource("LinkButton");
+        var current = LocalizationService.CurrentCulture;
+
+        foreach (var locale in LocalizationService.Available)
+        {
+            var isCurrent = string.Equals(locale.Code, current, StringComparison.OrdinalIgnoreCase);
+
+            var button = new Button
+            {
+                Content = locale.DisplayName,
+                Style = style,
+                Tag = locale.Code,
+                FontWeight = isCurrent ? FontWeights.SemiBold : FontWeights.Normal
+            };
+
+            button.SetResourceReference(
+                Control.ForegroundProperty,
+                isCurrent ? "AccentBrush" : "MutedTextBrush");
+
+            button.Click += LanguageButton_Click;
+            LanguagePanel.Children.Add(button);
+        }
+    }
+
+    private void LanguageButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string code })
+            return;
+
+        if (string.Equals(code, LocalizationService.CurrentCulture, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        ApplyLanguage(code);
+    }
+
+    /// <summary>
+    /// 换语言：替换资源字典（与主题同一条路径）。
+    /// XAML 里的文案由 DynamicResource 自动跟随；代码里生成的那些要手动重建。
+    /// </summary>
+    private void ApplyLanguage(string code)
+    {
+        LocalizationService.Apply(code);
+
+        BuildLanguageLinks();
+        SuffixBar.RefreshTexts();
+        UpdateTitle();
+
+        if (_currentPath is null)
+            PathText.Text = LocalizationService.Get("NoSelection");
+
+        var settings = SettingsStore.Load();
+        settings.Language = code;
+        SettingsStore.Save(settings);
     }
 
     private void SetInfo(string text)

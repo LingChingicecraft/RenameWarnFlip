@@ -17,6 +17,9 @@ internal sealed class AppSettings
 
     /// <summary>深色主题。不跟随系统，由用户手动选择。</summary>
     public bool DarkMode { get; set; }
+
+    /// <summary>界面语言（如 zh-CN / en）。空串表示跟随系统。</summary>
+    public string Language { get; set; } = string.Empty;
 }
 
 /// <summary>
