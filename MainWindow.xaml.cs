@@ -68,21 +68,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        var newName = NameBox.Text.Trim();
-        if (string.IsNullOrEmpty(newName))
-        {
-            MessageBox.Show("新名字不能为空。", "RenameWarnFlip");
-            return;
-        }
-
-        var dir = Path.GetDirectoryName(_currentPath);
-        if (string.IsNullOrEmpty(dir))
-        {
-            MessageBox.Show("无法解析所在目录。", "RenameWarnFlip");
-            return;
-        }
-
-        var outcome = RenameService.Rename(_currentPath, Path.Combine(dir, newName));
+        // 不做 Trim：尾随空格由校验器明确拒绝，静默截断会改掉用户本意
+        var outcome = RenameService.Rename(_currentPath, NameBox.Text);
 
         if (!outcome.Success)
         {

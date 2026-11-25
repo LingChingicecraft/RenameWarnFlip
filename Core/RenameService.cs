@@ -29,8 +29,23 @@ internal sealed record RenameOutcome(
 /// </summary>
 internal static class RenameService
 {
-    public static RenameOutcome Rename(string oldPath, string newPath)
+    /// <summary>
+    /// 把 oldPath 改名为同目录下的 newName（newName 是纯文件名，不含目录）。
+    /// 目录推导与名字校验都在这里完成，调用方不必重复。
+    /// </summary>
+    public static RenameOutcome Rename(string oldPath, string newName)
     {
+        var validation = RenameValidator.Validate(newName);
+        if (!validation.IsValid)
+            return RenameOutcome.Fail(validation.Error, validation.Message);
+
+        var dir = Path.GetDirectoryName(oldPath);
+        if (string.IsNullOrEmpty(dir))
+            return RenameOutcome.Fail(RenameError.Unknown, "无法解析所在目录。");
+
+        // 校验器已保证 newName 不含分隔符，Combine 不会逃出 dir
+        var newPath = Path.Combine(dir, newName);
+
         // 完全同名：不是错误，但没有动作。
         // 用 Ordinal 比较，这样 readme.md → README.md 仍然会走真正的大小写改名。
         if (string.Equals(oldPath, newPath, StringComparison.Ordinal))
