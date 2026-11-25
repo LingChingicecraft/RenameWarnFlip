@@ -32,6 +32,9 @@ public partial class MainWindow : Window
 
         _hotkey = new HotkeyManager(OnHotkeyPressed);
 
+        SuffixBar.SuffixClicked += OnSuffixClicked;
+        SuffixBar.Notice += (_, message) => SetError(message);
+
         Loaded += OnLoaded;
         Activated += OnActivated;
         Deactivated += OnDeactivated;
@@ -98,6 +101,32 @@ public partial class MainWindow : Window
     {
         ApplyRowVisual(RenameRow, RenameLabel, InputTarget.Rename);
         ApplyRowVisual(CreateRow, CreateLabel, InputTarget.Create);
+
+        // 无目标时后缀标签不可用，但 [+ 添加] 仍然可用——
+        // 加后缀是配置动作，不依赖当前选中项
+        SuffixBar.SetChipsEnabled(_target != InputTarget.None);
+    }
+
+    /// <summary>
+    /// 后缀标签只写入当前目标的输入框，绝不提交（D-006）。
+    /// 没有提交点就没有不可逆损失，误点只是框里多几个字，看得见也改得掉。
+    /// </summary>
+    private void OnSuffixClicked(object? sender, string suffix)
+    {
+        var box = _target switch
+        {
+            InputTarget.Rename => NameBox,
+            InputTarget.Create => CreateBox,
+            _ => null
+        };
+
+        if (box is null)
+            return;
+
+        box.Text = FileNameComposer.Apply(box.Text, suffix);
+        box.Focus();
+        box.CaretIndex = box.Text.Length;
+        SetInfo($"已写入 {suffix}");
     }
 
     private void ApplyRowVisual(Border row, TextBlock label, InputTarget target)
