@@ -1,0 +1,60 @@
+[ What this tool does ]
+Three actions:
+- Rename: change the extension without the "this may make the file unusable" prompt
+- Create empty file: make one right next to whatever you have selected
+- Frequent extensions: keep your own row of extensions, one click applies one to the current input
+No registry edits, no background service. Closing the window quits for good, and deleting the folder is the uninstall.
+
+[ First time ]
+1. Select a file or folder in File Explorer
+2. Come back to this window, or press Alt+/ to bring it up
+3. Click the input, type the new name, press Enter
+Whatever you have selected is what gets handled. The top line always shows the current target.
+
+[ The two inputs ]
+- Rename: changes the name of the existing file
+- Create: makes an empty file at the target location, with the name you type
+The bar on the left shows which row is active. Until you have clicked a row, the title bar reminds you to pick one.
+When the window loses focus the bar fades. That is only a visual cue; the target is not lost.
+
+[ The line between the panes can be dragged ]
+Left is the path and the two inputs, right is the three buttons, and the thin line between them is not decoration.
+Put the pointer on it and it becomes a left-right arrow, thickens and changes colour; drag it and both sides resize together.
+When a button does not have room for a longer label, drag the line left. Dragging stops at the minimum width of either side, so the input never collapses.
+The ratio you set is remembered, and it is still there next time.
+
+[ Frequent extensions ]
+- Click a chip: it is written into the current input, but nothing is renamed yet
+- Click another: it replaces the tail (with a.md, clicking .cs gives a.cs, not a.md.cs)
+- Click + to add your own; right-click a chip to delete it
+- Nothing is preloaded by default, because nobody knows which extensions you use
+There are exactly two ways to commit: press Enter in an input, or click the button on the right.
+
+[ What happens before anything is written ]
+- The selection in File Explorer is read again, and the operation uses the path as it is at that moment
+- An invalid name (illegal characters, a reserved system name, a trailing space or dot) is rejected with the reason
+- An existing target is never overwritten; you are asked for another name
+
+[ Alt+/ and always on top ]
+Checking "Always on top" keeps the window around and makes Alt+/ available at any time; unchecking turns both off.
+If another program already holds Alt+/, you are told so, and the hotkey is not pretended to work.
+
+[ Advanced settings ]
+- Refresh interval: how often the selection in File Explorer is checked. The default is "Recommended (balanced)"; a lower value reacts sooner and uses a little more power (in practice you should not notice the difference)
+- Theme: light or dark, chosen by hand, not following the system
+
+[ Where to look when something fails ]
+- A one-line message in the status bar at the bottom of the window
+- More detail in the logs folder next to RenameWarnFlip.exe, one file per day, kept for 7 days
+
+[ Known limitations ]
+- Only the first selected file is handled; a multi-selection is reported to you
+- So far only tested on 64-bit Windows 11
+- No Explorer context-menu integration, and it does not take over Explorer
+
+[ Why there is no context-menu entry ]
+Because that would mean writing to the registry or injecting into Explorer. This tool touches your files, so it cannot also become a second source of risk.
+
+[ Extension reference ]
+Next to "Frequent extensions:" there is a "Reference" link. It opens the full list: browse by category on the left, or search at the top — typing a fragment like psd narrows it down.
+The list is only a reference. It is not a preset, and nothing is imported automatically — if you see something you want, add it to the bar yourself.
