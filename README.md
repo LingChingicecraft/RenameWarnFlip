@@ -177,6 +177,8 @@ The point is not to restrict people, but to make sure this tool can still be pic
 
 Some files in this project were renamed using this project.
 
+Internal document: [RenameWarnFlip 开发规范文档.md](RenameWarnFlip%20开发规范文档.md) (in Chinese) — published as-is; the plans written in it do not represent future direction.
+
 # 简体中文
 
 一个 Windows 便携小工具：在资源管理器里直接得到**任意文件名（含后缀名）**的文件——包括系统「新建」菜单给不了的那些。
@@ -352,6 +354,8 @@ GPL-3.0-or-later。允许商业使用，但要求分发时提供源码，继任�
 
 本项目开发过程中的部分文件采用本项目进行重命名。
 
+内部文件：[RenameWarnFlip 开发规范文档.md](RenameWarnFlip%20开发规范文档.md)——只是公开出来而已，里面写的计划不代表未来的方向。
+
 # 日本語
 
 Windows 向けのポータブルな小道具です。エクスプローラーから、**任意のファイル名（拡張子つき）**のファイルをその場で作れます——システムの「新規作成」メニューでは作れないものを含みます。
@@ -526,3 +530,5 @@ GPL-3.0-or-later。商用利用も可能ですが、配布時にはソースの�
 ## イースター エッグ
 
 このプロジェクトの開発中、一部のファイルはこのプロジェクト自身で名前を変更しました。
+
+内部向けの資料：[RenameWarnFlip 开发规范文档.md](RenameWarnFlip%20开发规范文档.md)（中国語）——ただ公開しているだけで、書かれている計画が今後の方針を示すものではありません。
