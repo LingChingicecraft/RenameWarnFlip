@@ -1,8 +1,173 @@
-# RenameWarnFlip
+﻿# RenameWarnFlip
 
 # [English](#English) [简体中文](#简体中文) [日本語](#日本語)
 
 # English
+
+A small portable Windows tool: get a file with **any name and extension you like** straight from File Explorer — including the ones the system's "New" menu cannot produce.
+
+## What this is
+
+RenameWarnFlip is a Windows program you run straight out of a folder. It does three small things:
+
+- **Rename**: changing the extension no longer triggers the "this may make the file unusable" warning
+- **Create an empty file**: make one right next to whatever you have selected
+- **Frequent extensions**: keep a row of your own; one click applies one to the current input
+
+No install, no registry writes, no drivers, no background service. Deleting the folder is the uninstall.
+
+This is for people who **create files every day and need a specific extension**: developers, LaTeX writers, people packing assets, people organising datasets. Their routine today is usually "new text document → rename → delete `.txt`", with a system prompt somewhere in the middle.
+
+## The problem it solves
+
+Explorer's "New" is a **closed set**: only the types registered in the registry show up. What you actually need is an **open set** — today `.cs`, tomorrow `.bbl`, the day after a `Dockerfile` with no extension at all. A closed set cannot cover an open one. That is not Microsoft being lazy; it is structural.
+
+So the usual workaround is the only one left: new text document → rename → delete `.txt`. And that rename costs a confirmation from Windows every single time.
+
+The registry fixes floating around online **do not exist**. Microsoft's own answer is "baked into Explorer and can't be disabled"; the key names that circulate are either ineffective or switch off UAC.
+
+So this tool does not try to change Windows. It does the one step Windows will not.
+
+## Main features
+
+- **Rename**: the full filename is selected by default; a case-only rename (`readme.md` → `README.md`) really happens rather than silently doing nothing
+- **Create in place**: selecting a file uses its folder; selecting a folder uses its parent
+- **Frequent extensions**: a click only writes into the input and **does not commit**; Enter or the button does
+- **`Alt+/` global hotkey**: brings the window back whenever it is parked on top
+- **Target highlight**: the rename and create rows show which one is active; the highlight desaturates when the window loses focus
+- Light and dark themes (title bar follows), selection polling, window position and column width remembered, single instance
+
+## Main constraints
+
+- No registry writes
+- No injection into `explorer.exe`
+- No drivers
+- No hooking of system APIs
+- No context-menu integration
+- No file tree, and no attempt to replace Explorer
+
+These are not fussiness. This tool touches your files, so it cannot also become a second source of risk.
+
+## Test matrix
+
+The platform is Windows (WPF + Win32 interop). Three packages are published — **x86 / x64 / ARM64** — but the actual testing is very incomplete:
+
+| Combination | Status |
+|---|---|
+| x64 + Windows 11 | ✅ tested |
+| x64 + Windows 10 | ❌ untested |
+| x86 + any | ❌ untested |
+| ARM64 + any | ❌ untested |
+
+What follows is **the untested combinations and what could go wrong**. These are guesses, not findings:
+
+**Windows 10 (x64)**
+
+- The dark title bar relies on `DWMWA_USE_IMMERSIVE_DARK_MODE`, an attribute that only exists from Windows 10 1809. On 1607–1709 it fails silently: the title bar stays light while the window content is dark — usable, just ugly
+- .NET 8 requires at least Windows 10 1607. Anything older (1507 / 1511) fails at startup; that is not a feature problem
+- Windows 10's Explorer opens on Quick access by default. Entries under "Recent" may point at files that no longer exist, and the app then says "No usable target" — true, but it looks like the tool failed to see your selection
+- Conversely, Windows 10 has no tabs, so matching the selection is simpler than on Windows 11; this part is actually more reliable
+
+**32-bit (x86)**
+
+- Needs a real 32-bit Windows; such machines are rare now, mostly older hardware
+- It also runs on 64-bit Windows (WOW64), but that means a 32-bit process calling into 64-bit Explorer's shell interfaces — a path never tested here
+- A 32-bit process has a 2 GB limit, which does not matter for this tool; it barely uses memory
+
+**ARM64**
+
+- The native package only applies to Windows on ARM (Snapdragon laptops, Surface Pro X and the like)
+- The x64 package runs emulated on ARM64; an emulated x64 process calling ARM64 Explorer's shell interfaces is an untested combination
+- WPF itself renders fine on ARM64; the first start may be a little slower
+
+**Windows 7**
+
+- **It will not run, and that is not "untested" but known**: .NET 8 requires Windows 10 1607, and Windows 7 lacks APIs the runtime depends on. The process exits while loading, possibly flashing "The application was unable to start correctly" or nothing at all
+- Supporting Windows 7 would mean dropping back to .NET Framework 4.8 (built into the OS) or .NET 6 (out of support), which needs code changes — not a different build flag
+
+**Feedback**
+
+Either way, **success or failure, tell me** — open an issue, or send an email. The address is in [Contact](#contact).
+
+When reporting, include your Windows version, the architecture, and the records under `logs` in the program folder. **A successful run is just as welcome**: it adds a ✅ to the table.
+
+## Size
+
+The published form is **self-contained, a single folder**: users do not need .NET preinstalled. The price is size:
+
+| Architecture | Unpacked | zip |
+|---|---|---|
+| x64 | about 160 MB | about 67 MB |
+| x86 | about 149 MB | about 62 MB |
+| ARM64 | about 174 MB | about 63 MB |
+
+Very little of that belongs to this project:
+
+| Component | Size |
+|---|---|
+| The program itself (`RenameWarnFlip.dll`) | 135 KB |
+| Six language files | 27 KB |
+| Everything else | the .NET and WPF runtime |
+
+In other words, **99.9% of the 160 MB is runtime, not code**.
+
+Nor is that size something this tool adds. The framework-dependent version is "a few MB of exe plus one hundred-odd MB of .NET desktop runtime already on the machine" — much the same total, just moved into the program's own folder. What you buy is portability: copy it to a USB stick, run it on a machine with no .NET installed.
+
+WPF cannot be trimmed on .NET 8, so this is close to the floor.
+
+## Languages
+
+简体中文 · English · 日本語 · Français · Deutsch · Русский
+
+All six are translated in full, error messages and status strings included. Terminology follows each language's official Windows localisation — German `Umbenennen`, Japanese `名前の変更`, Russian `Проводник`, for example.
+
+**One caveat**: none of these translations has been reviewed by a native speaker. If a phrase reads awkwardly, open an issue or edit the JSON under `Resources/Locales/` directly.
+
+The multilingual structure was there from day one, for a practical reason: once UI strings are scattered across windows, retrofitting them costs far more than pulling them out up front. Adding a language = one `xx.json` plus one line in `languages.json`, **no code changes**.
+
+## Building
+
+Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+```bash
+# build and run
+dotnet build
+dotnet run
+
+# publish a self-contained folder (users need no .NET)
+dotnet publish -c Release -r win-x64   --self-contained true -o ./publish/x64
+dotnet publish -c Release -r win-x86   --self-contained true -o ./publish/x86
+dotnet publish -c Release -r win-arm64 --self-contained true -o ./publish/arm64
+```
+
+Each folder is a distributable package; zipped they are about 67 / 62 / 63 MB.
+
+**Note**: all three build successfully, but **only the x64 package has actually been run, on Windows 11**. x86 and ARM64 are verified to "build and look structurally right" only, never on real hardware — worth knowing before publishing.
+
+A few notes:
+
+- **`PublishReadyToRun` is not needed**: measured, it makes no difference to size (160.0 MB vs 159.9 MB), because the win-x64 runtime package already ships R2R images
+- **Do not try trimming**: WPF does not support `PublishTrimmed` on .NET 8
+- **Language files are copied with the publish**: `Resources/Locales/*.json` is already configured with `CopyToOutputDirectory` in the csproj. If you move the folder by hand, take them along, or the UI will show key names
+- **Where the runtime files land**: `settings.json` and `logs/` are created next to the exe. The log folder is created on every start (one file per day, kept 7 days) and only has content when something failed. Neither is in the repository; both are ignored by `.gitignore`
+
+There is no test project. After a change, verify by hand: a green build only means it compiles, not that the file operation is correct.
+
+## Contact
+
+Email: LingChingicecraft@outlook.com
+
+Or open an issue in the repository.
+
+## License
+
+GPL-3.0-or-later. Commercial use is allowed, but distributing it requires providing the source, and anyone who takes it over must keep it open.
+
+The point is not to restrict people, but to make sure this tool can still be picked up after the author stops.
+
+## Easter egg
+
+Some files in this project were renamed using this project.
 
 # 简体中文
 
@@ -172,3 +337,168 @@ GPL-3.0-or-later。允许商业使用，但要求分发时提供源码，继任�
 本项目开发过程中的部分文件采用本项目进行重命名。
 
 # 日本語
+
+Windows 向けのポータブルな小道具です。エクスプローラーから、**任意のファイル名（拡張子つき）**のファイルをその場で作れます——システムの「新規作成」メニューでは作れないものを含みます。
+
+## これは何か
+
+RenameWarnFlip はフォルダーから直接起動できる Windows プログラムで、やることは三つだけです：
+
+- **名前の変更**：拡張子を変えても「ファイルが使えなくなる可能性があります」の警告が出ません
+- **空ファイルの作成**：選択中の場所のすぐ隣に空ファイルを作ります
+- **よく使う拡張子**：自分で並べた拡張子を、クリック一つで入力欄に反映します
+
+インストール不要、レジストリも書かず、ドライバーも入れず、常駐サービスもありません。フォルダーを削除すればアンインストールです。
+
+対象は、**毎日ファイルを作り、しかも拡張子を指定する必要がある**人たちです：コードを書く人、LaTeX を書く人、素材をまとめる人、データセットを整理する人。いまの手順はたいてい「テキスト ドキュメントを作る → 名前を変える → `.txt` を消す」で、その途中でシステムのダイアログを一度押させられます。
+
+## 解決する問題
+
+エクスプローラーの「新規作成」は**閉じた集合**です。レジストリに登録された種類しか出てきません。本当に必要なのは**開いた集合**で、今日は `.cs`、明日は `.bbl`、明後日は拡張子のない `Dockerfile` かもしれません。閉じた集合で開いた集合は覆えません。これはマイクロソフトが手を抜いているのではなく、構造上そうなっています。
+
+そこで残るのはいつもの手順だけです：テキスト ドキュメントを作る → 名前を変える → `.txt` を消す。そしてこの名前の変更で、Windows は必ず一度確認を出します。
+
+ネットで流れているレジストリの解決策は**存在しません**。マイクロソフト自身の回答は「baked into Explorer and can't be disabled」で、出回っているキー名は効かないか、UAC を切っているかのどちらかです。
+
+だからこのツールは Windows を変えようとはしません。Windows がやらないその一歩を、代わりにやるだけです。
+
+## 主な機能
+
+- **名前の変更**：ファイル名全体が最初から選択されます。大文字小文字だけの変更（`readme.md` → `README.md`）も、黙って何もしないのではなく本当に変わります
+- **同じ場所に作成**：ファイルを選んでいればそのフォルダー、フォルダーを選んでいればその親フォルダーに作ります
+- **よく使う拡張子**：クリックでは入力欄に書くだけで、**確定はしません**。確定は Enter かボタンです
+- **`Alt+/` グローバル ホットキー**：ウィンドウを常に手前に置いているとき、いつでも呼び出せます
+- **対象のハイライト**：名前の変更と新規作成のどちらが有効かが分かります。ウィンドウがフォーカスを失うと彩度が落ちます
+- ライト／ダーク テーマ（タイトル バーも追従）、選択のポーリング更新、ウィンドウ位置と分割幅の記憶、単一インスタンス
+
+## 主な制約
+
+- レジストリを書き換えない
+- `explorer.exe` に注入しない
+- ドライバーを入れない
+- システム API をフックしない
+- 右クリック メニューに組み込まない
+- ファイル ツリーは作らない。エクスプローラーを置き換えない
+
+これは潔癖ではありません。このツールはあなたのファイルを動かすので、同時に別のリスク源にはなれません。
+
+## テスト マトリックス
+
+プラットフォームは Windows（WPF + Win32 相互運用）です。**x86 / x64 / ARM64** の三つのパッケージを公開しますが、実機での確認はとても不完全です：
+
+| 組み合わせ | 状態 |
+|---|---|
+| x64 + Windows 11 | ✅ 実機確認済み |
+| x64 + Windows 10 | ❌ 未確認 |
+| x86 + 任意 | ❌ 未確認 |
+| ARM64 + 任意 | ❌ 未確認 |
+
+以下は**実機で試していない組み合わせと、起きうる問題**です。いずれも推測で、結論ではありません：
+
+**Windows 10（x64）**
+
+- ダークのタイトル バーは `DWMWA_USE_IMMERSIVE_DARK_MODE` に依存しますが、この属性は Windows 10 1809 からです。1607–1709 では黙って失敗し、タイトル バーは明るいまま、ウィンドウの中身だけ暗い色になります。使えはしますが、色がちぐはぐに見えます
+- .NET 8 は Windows 10 1607 以上を要求します。1507 / 1511 では起動段階で失敗します。機能の問題ではありません
+- Windows 10 のエクスプローラーは既定で「クイック アクセス」を開きます。「最近使ったファイル」の項目が既に存在しないファイルを指していることがあり、その場合は「使える対象が見つかりません」と表示されます。実際に無いので正しいのですが、選択を認識できなかったように見えます
+- 逆に、Windows 10 にはタブがないので、選択の判定は Windows 11 より単純です。この部分はむしろ安定しています
+
+**32 ビット（x86）**
+
+- 本物の 32 ビット Windows が必要です。そういう機械はもう少なく、主に古い端末です
+- 64 ビット Windows でも動きます（WOW64）が、32 ビットのプロセスから 64 ビットのエクスプローラーのシェル インターフェイスを呼ぶことになり、この経路は確認していません
+- 32 ビット プロセスの 2 GB 制限は、このツールには関係ありません。ほとんどメモリを使いません
+
+**ARM64**
+
+- ネイティブ版は Windows on ARM（Snapdragon 搭載機、Surface Pro X など）専用です
+- x64 版は ARM64 上でエミュレーション実行されます。エミュレーションされた x64 プロセスが ARM64 のエクスプローラーのシェル インターフェイスを呼ぶ組み合わせは未確認です
+- WPF 自体は ARM64 でも普通に描画されます。初回起動は少し遅いかもしれません
+
+**Windows 7**
+
+- **動きません。しかも「未確認」ではなく、確実に動きません**：.NET 8 は Windows 10 1607 以上を要求し、Windows 7 にはランタイムが依存する API がありません。プロセスは読み込み段階で終了し、「アプリケーションを正しく起動できませんでした」が一瞬出るか、何も出ないかのどちらかです
+- どうしても Windows 7 に対応するなら、ターゲット フレームワークを .NET Framework 4.8（OS 標準）か .NET 6（サポート終了）まで下げる必要があり、コードの変更が要ります。ビルド パラメーターの問題ではありません
+
+**フィードバック**
+
+どの組み合わせでも、**うまくいってもいかなくても教えてください**。issue でもメールでも構いません。アドレスは[連絡先](#連絡先)にあります。
+
+報告のときは、Windows のバージョン、アーキテクチャ、それにプログラム フォルダーの `logs` の中身を添えてもらえると一番役に立ちます。**動いた報告も歓迎です**——その行に ✅ が増えます。
+
+## サイズ
+
+公開形態は**自己完結の単一フォルダー**です。利用者は .NET を事前に入れる必要がありません。その代わりサイズが大きくなります：
+
+| アーキテクチャ | 展開後 | zip |
+|---|---|---|
+| x64 | 約 160 MB | 約 67 MB |
+| x86 | 約 149 MB | 約 62 MB |
+| ARM64 | 約 174 MB | 約 63 MB |
+
+このうち、このプロジェクト自身に属する部分はごくわずかです：
+
+| 構成要素 | サイズ |
+|---|---|
+| プログラム本体（`RenameWarnFlip.dll`） | 135 KB |
+| 六つの言語ファイル | 27 KB |
+| 残り | .NET と WPF のランタイム |
+
+つまり、**160 MB のうち 99.9% はランタイムで、コードではありません**。
+
+このサイズはこのツールが余分に背負っているものでもありません。フレームワーク依存版は「数 MB の exe + システムにある百数十 MB の .NET デスクトップ ランタイム」で、合計はほぼ同じです。ランタイムをプログラム自身のフォルダーに移しただけです。その代わりに可搬性が手に入ります。USB メモリにコピーすれば動き、.NET の入っていない機械でも動きます。
+
+WPF は .NET 8 ではトリミングできないので、このサイズはほぼ下限です。
+
+## 言語
+
+简体中文 · English · 日本語 · Français · Deutsch · Русский
+
+六つとも全文を翻訳しており、エラー メッセージとステータス文言もすべて含みます。用語は各言語の Windows の公式ローカライズに合わせています——たとえばドイツ語なら `Umbenennen`、日本語なら `名前の変更`、ロシア語なら `Проводник` です。
+
+**ひとつお断りしておきます**：これらの翻訳は母語話者による通読校正を受けていません。不自然な言い回しがあれば、issue を立てるか、`Resources/Locales/` の JSON を直接直してください。
+
+多言語の仕組みは初日から用意してありました。理由は実際的で、UI の文言が各ウィンドウに散らばってしまうと、後からまとめる費用が最初に切り出す費用よりずっと高くつくからです。言語を増やすのは `xx.json` を一つ置き、`languages.json` に一行足すだけで、**コードの変更は要りません**。
+
+## ビルド方法
+
+[.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) が必要です。
+
+```bash
+# ビルドして実行
+dotnet build
+dotnet run
+
+# 自己完結の単一フォルダーとして公開（利用者は .NET 不要）
+dotnet publish -c Release -r win-x64   --self-contained true -o ./publish/x64
+dotnet publish -c Release -r win-x86   --self-contained true -o ./publish/x86
+dotnet publish -c Release -r win-arm64 --self-contained true -o ./publish/arm64
+```
+
+三つのフォルダーがそれぞれ配布用パッケージで、圧縮すると約 67 / 62 / 63 MB です。
+
+**注意**：三つともビルドは通りますが、**実際に動かして確認したのは Windows 11 上の x64 パッケージだけ**です。x86 と ARM64 は「生成できて構造が正しい」ところまでしか確認しておらず、実機では一度も動かしていません。公開前にこの点はご承知おきください。
+
+いくつか補足します：
+
+- **`PublishReadyToRun` は不要**：実測でサイズに影響しませんでした（160.0 MB 対 159.9 MB）。win-x64 のランタイム パッケージが既に R2R イメージを含んでいるためです
+- **トリミングは試さないでください**：WPF は .NET 8 で `PublishTrimmed` に対応していません
+- **言語ファイルは公開時に一緒にコピーされます**：`Resources/Locales/*.json` は csproj で `CopyToOutputDirectory` を設定済みです。フォルダーを手で移す場合は一緒に持っていってください。忘れると UI がキー名のまま表示されます
+- **実行時の生成物**：`settings.json` と `logs/` は exe と同じ場所に作られます。ログ フォルダーは起動のたびに作られ（日ごとにファイルを分け、7 日分保持）、中身が入るのはエラーがあったときだけです。どちらもリポジトリには含まれず、`.gitignore` で除外されています
+
+テスト プロジェクトはありません。変更したら手で確認してください。ビルドが通るのはコンパイルできたというだけで、ファイル操作が正しいという意味ではありません。
+
+## 連絡先
+
+メール：LingChingicecraft@outlook.com
+
+リポジトリで issue を立ててもらっても構いません。
+
+## ライセンス
+
+GPL-3.0-or-later。商用利用も可能ですが、配布時にはソースの提供が要り、引き継いだ人も同じくオープンのままにする必要があります。
+
+人を縛るためではなく、作者が手を離した後もこのツールを誰かが引き継げるようにするためです。
+
+## イースター エッグ
+
+このプロジェクトの開発中、一部のファイルはこのプロジェクト自身で名前を変更しました。
