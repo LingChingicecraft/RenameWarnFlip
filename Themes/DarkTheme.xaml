@@ -34,6 +34,8 @@
 
     <Style x:Key="ScrollBarThumbStyle" TargetType="{x:Type Thumb}">
         <Setter Property="OverridesDefaultStyle" Value="True" />
+        <!-- 滑块可抓取：用抓手光标说明这一点；拖动期间鼠标被滑块捕获，手势保持不变 -->
+        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="MinHeight" Value="24" />
         <Setter Property="MinWidth" Value="24" />
         <Setter Property="Template">
