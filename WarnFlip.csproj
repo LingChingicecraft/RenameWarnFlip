@@ -9,9 +9,13 @@
     <AssemblyName>WarnFlip</AssemblyName>
     <!-- 关于窗口显示的就是这个版本号 -->
     <Version>1.0.0</Version>
+    <!-- exe 文件图标、任务栏图标都取自这个多尺寸 ICO -->
+    <ApplicationIcon>Assets\WarnFlip.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- 窗口左上角图标：用 PNG，让 WPF 自己按 DPI 缩放 -->
+    <Resource Include="Assets\WarnFlip.png" />
     <!-- 语言文件随程序分发：用户可以自己编辑，所以不能编进程序集。
          用通配符，加一门语言不需要改 csproj。 -->
     <None Update="Resources\Locales\*.json">

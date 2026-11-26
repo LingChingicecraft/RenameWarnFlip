@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:WarnFlip.Views"
         Title="RenameWarnFlip"
+        Icon="/Assets/WarnFlip.png"
         Width="620"
         MinWidth="420"
         SizeToContent="Height"

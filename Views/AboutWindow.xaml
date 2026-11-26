@@ -1,6 +1,7 @@
 ﻿<Window x:Class="WarnFlip.Views.AboutWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Icon="/Assets/WarnFlip.png"
         Title="{DynamicResource L_AboutTitle}"
         Width="460"
         SizeToContent="Height"

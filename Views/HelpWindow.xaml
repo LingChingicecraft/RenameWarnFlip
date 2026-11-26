@@ -1,6 +1,7 @@
-<Window x:Class="WarnFlip.Views.HelpWindow"
+﻿<Window x:Class="WarnFlip.Views.HelpWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Icon="/Assets/WarnFlip.png"
         Title="{DynamicResource L_HelpTitle}"
         Width="520"
         Height="520"
