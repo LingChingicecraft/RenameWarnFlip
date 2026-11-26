@@ -10,6 +10,8 @@
     { "code": "de", "name": "Deutsch" },
     { "code": "ru", "name": "Русский" },
     { "code": "pt", "name": "Português (Brasil)" },
-    { "code": "es", "name": "Español (Latinoamérica)" }
+    { "code": "es", "name": "Español (Latinoamérica)" },
+    { "code": "uk", "name": "Українська" },
+    { "code": "tr", "name": "Türkçe" }
   ]
 }
