@@ -99,30 +99,55 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <!-- 整块可点：点一下把这条后缀加进常用后缀。已在列表里的会变暗，点了也不重复添加 -->
-                                <Border x:Name="Chip"
+                                <!-- 用 Button 而不是带点击事件的 Border：这样才能 Tab 到、回车触发、
+                                     读屏软件也能念出条目名。外观仍由模板画成 chip。 -->
+                                <Button x:Name="Chip"
                                         Margin="0,0,6,6"
-                                        Padding="7,3"
-                                        CornerRadius="3"
-                                        BorderThickness="1"
                                         Cursor="Hand"
-                                        Background="{DynamicResource InputBackgroundBrush}"
-                                        BorderBrush="{DynamicResource InputBorderBrush}"
-                                        MouseLeftButtonUp="Chip_MouseLeftButtonUp">
-                                    <Border.ToolTip>
-                                        <TextBlock Text="{Binding Tip}" />
-                                    </Border.ToolTip>
-                                    <TextBlock Text="{Binding Text}"
-                                               FontFamily="Consolas"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource TextBrush}" />
-                                </Border>
-                                <DataTemplate.Triggers>
-                                    <DataTrigger Binding="{Binding Added}" Value="True">
-                                        <Setter TargetName="Chip" Property="Opacity" Value="0.38" />
-                                        <Setter TargetName="Chip" Property="Cursor" Value="Arrow" />
-                                    </DataTrigger>
-                                </DataTemplate.Triggers>
+                                        Click="Chip_Click"
+                                        AutomationProperties.Name="{Binding Text}"
+                                        AutomationProperties.HelpText="{Binding Tip}"
+                                        ToolTip="{Binding Tip}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Box"
+                                                    Background="{DynamicResource InputBackgroundBrush}"
+                                                    BorderBrush="{DynamicResource InputBorderBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="3"
+                                                    Padding="7,3">
+                                                <TextBlock Text="{Binding Text}"
+                                                           FontFamily="Consolas"
+                                                           FontSize="12"
+                                                           Foreground="{DynamicResource TextBrush}" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Box"
+                                                            Property="BorderBrush"
+                                                            Value="{DynamicResource AccentBrush}" />
+                                                </Trigger>
+                                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                                    <Setter TargetName="Box"
+                                                            Property="BorderBrush"
+                                                            Value="{DynamicResource AccentBrush}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Style.Triggers>
+                                                <!-- 已加入：变暗并换成普通箭头，但保持可聚焦——
+                                                     用 IsEnabled=False 会让焦点在添加后跳走，键盘连续添加就断了 -->
+                                                <DataTrigger Binding="{Binding Added}" Value="True">
+                                                    <Setter Property="Opacity" Value="0.38" />
+                                                    <Setter Property="Cursor" Value="Arrow" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

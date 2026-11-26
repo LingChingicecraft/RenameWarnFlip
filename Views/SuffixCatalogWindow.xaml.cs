@@ -1,5 +1,7 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,15 +17,20 @@ namespace WarnFlip.Views;
 /// <summary>
 /// 后缀参考窗口：左边分类，右边条目，顶部搜索。
 ///
-/// 点条目 = 把它加入常用后缀。加入走 <see cref="SuffixBar.TryAddSuffix"/>，
-/// 与 [+] 是同一条路径（规范化 → 查重 → 持久化）——两份判断早晚会分裂。
+/// 点条目 = 把它加入常用后缀，走 <see cref="SuffixBar.TryAddSuffix"/>，
+/// 与 [+] 是同一条路径（规范化 → 查重 → 持久化）。
 ///
-/// 回执在窗口内部就地表现：已加入的条目直接变暗，不需要看主窗口（主窗口此时被挡住）。
+/// 条目用 Button 承载：可 Tab 聚焦、可回车触发、读屏能念出名字。
+/// 「已加入」通过就地更新标记实现，不重建列表——重建会让键盘焦点丢掉。
+///
 /// 条目顺序沿用 catalog.json 的原始顺序，不排序。
 /// </summary>
 public partial class SuffixCatalogWindow : Window
 {
     private readonly IReadOnlyList<CatalogCategory> _categories;
+
+    /// <summary>当前显示的条目。筛选变化时才重建；条目状态变化就地更新。</summary>
+    private readonly ObservableCollection<CatalogItem> _shown = new();
 
     /// <summary>当前选中的分类 id；null 表示「全部」。</summary>
     private string? _selectedId;
@@ -39,19 +46,63 @@ public partial class SuffixCatalogWindow : Window
         public override string ToString() => Name;
     }
 
-    private sealed record CatalogItem(string Text, bool Added, string Tip);
+    /// <summary>条目。状态可变，变化后靠绑定刷新，不重建容器。</summary>
+    private sealed class CatalogItem : INotifyPropertyChanged
+    {
+        private bool _added;
+
+        public CatalogItem(string text) => Text = text;
+
+        public string Text { get; }
+
+        public bool Added
+        {
+            get => _added;
+            set
+            {
+                if (_added == value)
+                    return;
+
+                _added = value;
+                Raise(nameof(Added));
+                Raise(nameof(Tip));
+            }
+        }
+
+
+        public string Tip => LocalizationService.Get(_added ? "CatalogAdded" : "CatalogAddTip");
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        private void Raise(string name) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    }
 
     public SuffixCatalogWindow()
     {
         InitializeComponent();
 
         _categories = CatalogStore.Load();
+        ItemHost.ItemsSource = _shown;
+
         BuildCategoryList();
         Reload();
     }
 
-    /// <summary>常用后缀在外面被改动后（加/删），刷新「已加入」标记。</summary>
-    public void Reload() => Refresh();
+    /// <summary>常用后缀在外面被改动后（加/删），刷新「已加入」标记；不重建容器。</summary>
+    public void Reload()
+    {
+        if (_shown.Count == 0)
+        {
+            Refresh();
+            return;
+        }
+
+        var existing = CurrentSuffixes?.Invoke() ?? Array.Empty<string>();
+
+        foreach (var item in _shown)
+            item.Added = existing.Contains(item.Text, StringComparer.OrdinalIgnoreCase);
+    }
 
     private void BuildCategoryList()
     {
@@ -79,28 +130,26 @@ public partial class SuffixCatalogWindow : Window
             items = items.Where(item => item.Contains(query, StringComparison.OrdinalIgnoreCase));
 
         var existing = CurrentSuffixes?.Invoke() ?? Array.Empty<string>();
-        var tipAdd = LocalizationService.Get("CatalogAddTip");
-        var tipAdded = LocalizationService.Get("CatalogAdded");
 
-        var result = items
-            .Select(item =>
+        _shown.Clear();
+
+        foreach (var text in items)
+        {
+            _shown.Add(new CatalogItem(text)
             {
-                var added = existing.Contains(item, StringComparer.OrdinalIgnoreCase);
-                return new CatalogItem(item, added, added ? tipAdded : tipAdd);
-            })
-            .ToList();
+                Added = existing.Contains(text, StringComparer.OrdinalIgnoreCase),
+            });
+        }
 
-        ItemHost.ItemsSource = result;
-        CountText.Text = string.Format(LocalizationService.Get("CatalogResultCount"), result.Count);
-        EmptyHint.Visibility = result.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        CountText.Text = string.Format(LocalizationService.Get("CatalogResultCount"), _shown.Count);
+        EmptyHint.Visibility = _shown.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void Chip_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    private void Chip_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement { DataContext: CatalogItem item })
+        if (sender is not Button { DataContext: CatalogItem item })
             return;
 
-        // 已经加过的不再重复添加，也不弹提示——条目本身已经变暗说明了这件事
         if (item.Added)
             return;
 
@@ -108,10 +157,6 @@ public partial class SuffixCatalogWindow : Window
 
         NoticeText.Text = notice ?? string.Empty;
         NoticeText.Visibility = notice is null ? Visibility.Collapsed : Visibility.Visible;
-
-        // 成功时靠外部的 SuffixAdded → Reload 刷新；失败时也要刷新一次，保持标记与真实列表一致
-        if (notice is not null)
-            Refresh();
     }
 
     private void CategoryList_SelectionChanged(object sender, SelectionChangedEventArgs e)
