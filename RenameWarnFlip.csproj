@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
@@ -43,5 +43,27 @@
     <None Update="Resources\Extensions\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+
+    <!--
+        许可与声明必须随包走。
+        下载 zip 的人拿不到仓库里的 LICENSE，而 GPLv3 要求分发二进制时附上许可文本；
+        微软的 .NET Library 条款也要求下游获得等价保护。两者都靠这两个文件满足。
+    -->
+    <None Update="LICENSE">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <None Update="NOTICE">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
   </ItemGroup>
+
+  <!--
+      createdump.exe 是 .NET 运行时自带的崩溃转储工具，普通用户用不到，
+      留在包里只是多一个能写出转储文件的程序。发布完成后删掉。
+  -->
+  <Target Name="RemoveCreatedumpFromPublish" AfterTargets="Publish">
+    <Delete Files="$(PublishDir)createdump.exe" />
+  </Target>
 </Project>

@@ -743,11 +743,9 @@ WarnFlip-v1.0.0-win-x64/
 ├── RenameWarnFlip.exe
 ├── RenameWarnFlip.dll
 ├── [.NET 运行时文件...]
-├── Resources/
-│   ├── Locales/
-│   └── Icons/
-├── LICENSE
-└── README.md
+├── Resources/        （Locales / Help / About / Extensions）
+├── LICENSE           （GPLv3 全文，必须随包）
+└── NOTICE            （运行时许可说明，必须随包）
 ```
 
 用户看到的是：一个文件夹，双击 exe 就能跑。不需要装任何东西。
@@ -762,7 +760,12 @@ dotnet publish -c Release -r win-x64 --self-contained true -o ./publish
 Compress-Archive -Path ./publish/* -DestinationPath WarnFlip-v1.0.0-win-x64.zip
 ```
 
-压缩后约 30～40 MB。
+压缩后约 61～67 MB（x64 约 67，x86 约 62，ARM64 约 63）。
+
+发布时会自动做两件事（见 csproj 的 `RemoveCreatedumpFromPublish` 与 `None Update`）：
+
+- `LICENSE` 与 `NOTICE` 被复制进包根目录；
+- `createdump.exe` 被删除——它是 .NET 运行时的崩溃转储工具，普通用户用不到，留着只是多一个能写出转储文件的程序。
 
 ### 9.4 发布渠道
 
@@ -777,6 +780,8 @@ Compress-Archive -Path ./publish/* -DestinationPath WarnFlip-v1.0.0-win-x64.zip
 - [ ] 所有功能手动测试通过
 - [ ] 版本号已更新
 - [ ] CHANGELOG 已更新
+- [ ] 包内存在 `LICENSE` 与 `NOTICE`
+- [ ] 包内没有 `createdump.exe`
 - [ ] README 已更新
 - [ ] 自包含发布包已构建
 - [ ] 在干净的 Windows 环境测试
@@ -987,7 +992,7 @@ public static class PathResolver
 
 ---
 
-## 十三、附录：错误文案对照表
+## 十三、附录：错误文案对照表（其实没用上）
 
 | 错误类型 | 中文 | 英文 |
 |---|---|---|
@@ -1069,7 +1074,10 @@ public static class PathResolver
 1. 原文头部写 GPLv3、§五 决策表写 MIT，自相矛盾，说明这个决定从未真正做过。
 2. 本项目定位是“零风险、可验证、可被接手”。MIT 允许他人闭源再发布，与“防闭源、保继承”的定位直接冲突。
 3. GPLv3 **不禁止商业使用**，只要求分发时提供源码并让接收者保有同样的自由。它最大化“能合法接手的池子”，同时挡住“闭源重发”。
-4. 与 .NET / WPF（均为 MIT）兼容；桌面应用不属于 User Product，无 §6 安装信息义务。
+4. 与 .NET / WPF 的许可关系要分两层看：GitHub 上的**源码**是 MIT，但**分发的二进制**适用微软的 .NET Library 许可（每次安装 .NET 都附带的 `LICENSE.txt`，开头是 `MICROSOFT SOFTWARE LICENSE TERMS`）。二进制不是 MIT。
+5. 这层差异不构成障碍，原因是**它不是被并入本作品的代码**：运行时与 RenameWarnFlip 并列分发，GPLv3 §5 末段把这视为「聚合体」，两套许可各管各的。微软条款里的 Excluded License 一条只禁止把 .NET **源代码**置于 GPL 之下；我们分发的是目标代码、且未修改 .NET，不触发。
+6. 由此产生两条分发义务：GPLv3 要求分发二进制时附许可文本；微软条款要求下游获得等价保护。两者都靠把 `LICENSE` 与 `NOTICE` 放进发布包满足（见 §9.2）。
+7. 桌面应用不属于 User Product，无 §6 安装信息义务。
 
 **连带影响：** 每引入一个第三方 NuGet 都必须检查许可证兼容性。这与“零第三方依赖”原则同向，属于白送的纪律。
 
