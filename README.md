@@ -6,6 +6,8 @@
 
 A small portable Windows tool: get a file with **any name and extension you like** straight from File Explorer — including the ones the system's "New" menu cannot produce.
 
+> **Feature freeze.** The project is in maintenance mode: bug fixes, extending the test matrix, and support for older systems and other architectures only. No new features — please don't open feature requests.
+
 ## What this is
 
 RenameWarnFlip is a Windows program you run straight out of a folder. It does three small things:
@@ -179,6 +181,8 @@ Some files in this project were renamed using this project.
 
 一个 Windows 便携小工具：在资源管理器里直接得到**任意文件名（含后缀名）**的文件——包括系统「新建」菜单给不了的那些。
 
+> **功能已冻结。** 本项目进入维护模式：只修 bug、补测试矩阵、适配旧系统与其他架构。不加新功能，请勿提 feature request。
+
 ## 这是什么
 
 RenameWarnFlip 是一个解压即用的 Windows 程序，只做三件很小的事：
@@ -351,6 +355,8 @@ GPL-3.0-or-later。允许商业使用，但要求分发时提供源码，继任�
 # 日本語
 
 Windows 向けのポータブルな小道具です。エクスプローラーから、**任意のファイル名（拡張子つき）**のファイルをその場で作れます——システムの「新規作成」メニューでは作れないものを含みます。
+
+> **機能凍結。** このプロジェクトはメンテナンス モードに入りました。バグ修正、テスト マトリックスの拡充、旧システムとその他のアーキテクチャへの対応のみを行います。新機能は追加しません。機能リクエストはご遠慮ください。
 
 ## これは何か
 
