@@ -35,7 +35,7 @@ So this tool does not try to change Windows. It does the one step Windows will n
 - **Frequent extensions**: a click only writes into the input and **does not commit**; Enter or the button does
 - **`Alt+/` global hotkey**: brings the window back whenever it is parked on top
 - **Target highlight**: the rename and create rows show which one is active; the highlight desaturates when the window loses focus
-- Light and dark themes (title bar follows), selection polling, window position and column width remembered, single instance
+- Light and dark themes, selection polling, window position and column width remembered, single instance
 
 ## Main constraints
 
@@ -208,7 +208,7 @@ RenameWarnFlip 是一个解压即用的 Windows 程序，只做三件很小的�
 - **常用后缀**：点击只写入输入框、**不提交**，回车或按钮才生效
 - **`Alt+/` 全局热键**：窗口置顶常驻时随时唤出
 - **操作目标高亮**：重命名与新建两行，当前作用于哪一行有明确指示；窗口失焦时高亮自动降饱和
-- 深浅主题（标题栏跟随）、选中项轮询刷新、窗口位置与分栏宽度记忆、单实例
+- 深浅主题、选中项轮询刷新、窗口位置与分栏宽度记忆、单实例
 
 ## 主要约束
 
@@ -381,7 +381,7 @@ RenameWarnFlip はフォルダーから直接起動できる Windows プログ�
 - **よく使う拡張子**：クリックでは入力欄に書くだけで、**確定はしません**。確定は Enter かボタンです
 - **`Alt+/` グローバル ホットキー**：ウィンドウを常に手前に置いているとき、いつでも呼び出せます
 - **対象のハイライト**：名前の変更と新規作成のどちらが有効かが分かります。ウィンドウがフォーカスを失うと彩度が落ちます
-- ライト／ダーク テーマ（タイトル バーも追従）、選択のポーリング更新、ウィンドウ位置と分割幅の記憶、単一インスタンス
+- ライト／ダーク テーマ、選択のポーリング更新、ウィンドウ位置と分割幅の記憶、単一インスタンス
 
 ## 主な制約
 
