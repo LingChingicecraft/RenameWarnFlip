@@ -17,6 +17,30 @@ internal static class ShellInterop
     /// <summary>当前前台窗口句柄。用于在多个资源管理器窗口中挑出「用户刚刚在看的那个」。</summary>
     public static IntPtr ForegroundWindow => GetForegroundWindow();
 
+    // ============ 窗口类名 ============
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetClassName(IntPtr hWnd, System.Text.StringBuilder name, int maxCount);
+
+    /// <summary>
+    /// 前台窗口是不是一个资源管理器文件窗口。
+    ///
+    /// 用类名判断而不是进程名：开进程取名字要提权、要处理进程退出的竞态，
+    /// 而这两个类名从 Windows 95 用到现在没变过，正好落在这个项目的兼容契约定理上。
+    /// </summary>
+    public static bool IsExplorerWindow(IntPtr hwnd)
+    {
+        if (hwnd == IntPtr.Zero)
+            return false;
+
+        var name = new System.Text.StringBuilder(64);
+        if (GetClassName(hwnd, name, name.Capacity) == 0)
+            return false;
+
+        var value = name.ToString();
+        return value == "CabinetWClass" || value == "ExploreWClass";
+    }
+
     // ============ 前台权限 ============
 
     private const uint AsfwAny = 0xFFFFFFFF;

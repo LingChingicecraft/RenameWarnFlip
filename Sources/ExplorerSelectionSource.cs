@@ -32,6 +32,15 @@ internal static class ExplorerSelectionSource
     {
         var foreground = ShellInterop.ForegroundWindow;
 
+
+        // 前台不是资源管理器（点回本程序、切到记事本、桌面）——这只说明用户暂时没在看资源管理器，
+        // 不代表他的选中变了。继续读「上一次那个资源管理器窗口」的实时选中项。
+        //
+        // 缓存里存的是窗口对象而不是路径，所以读到的是那个窗口此刻的选中，
+        // 不会因为缓存而给出过期结果。
+        if (!ShellInterop.IsExplorerWindow(foreground))
+            return ReadLastExplorerWindow();
+
         var cached = TryReadCached(foreground);
         if (cached is not null)
             return cached;
@@ -44,6 +53,26 @@ internal static class ExplorerSelectionSource
         {
             DropShell();
             result = Enumerate(foreground);
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// 前台不在资源管理器时，读上一次记住的那个窗口。
+    /// 没有缓存就是「不知道」——不拿任意一个后台窗口的选中项顶替。
+    /// </summary>
+    private static SelectionResult ReadLastExplorerWindow()
+    {
+        if (!_hasCachedWindow || _cachedWindow is null)
+            return new SelectionResult.NoSelection();
+
+        var result = ReadWindow(_cachedWindow);
+
+        if (result is SelectionResult.ReadFailed)
+        {
+            DropCache();
+            return new SelectionResult.NoSelection();
         }
 
         return result;
