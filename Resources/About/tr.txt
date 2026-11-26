@@ -1,0 +1,7 @@
+Windows için küçük, taşınabilir bir araç. Dosya Gezgini’nden doğrudan istediğiniz ad ve uzantıda dosya oluşturur.
+
+Gezgin’deki “Yeni” menüsü kapalı bir kümedir: yalnızca kayıt defterine kayıtlı türler görünür. İhtiyacınız olan ise açık bir küme: bugün .cs, yarın .tex, öbür gün uzantısı olmayan bir Dockerfile. Bu yüzden geriye tek yol kalıyor: metin belgesi oluştur, adını değiştir, .txt’yi sil. Ve bu ad değişikliği her seferinde “dosya kullanılamaz hale gelebilir” onayını gerektirir.
+
+Bu araç o adımı sizin yerinize yapar: uzantıyı değiştirmek onay açmaz, seçimin hemen yanında boş bir dosya oluşturulur ve sık kullanılan uzantılar tek satırda durup tek tıklamayla uygulanır.
+
+Kayıt defterine yazmaz, Gezgin’e enjekte etmez, sürücü kurmaz ve sistem API’lerini kancalamaz. Kurulum gerekmez: klasörü silmek kaldırmak demektir.

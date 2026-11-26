@@ -1,0 +1,60 @@
+【Bu araç ne yapar】
+Üç işlem:
+- Yeniden adlandır: uzantıyı “dosya kullanılamaz hale gelebilir” onayı olmadan değiştir
+- Boş dosya oluştur: seçili öğenin hemen yanında
+- Sık kullanılan uzantılar: kendi satırınız, tek tıklama geçerli alana uygular
+Kayıt defterine yazmaz, arka plan hizmeti kurmaz. Pencereyi kapatmak çıkmak demektir; klasörü silmek kaldırmak demektir.
+
+【İlk kullanım】
+1. Dosya Gezgini’nde bir dosya veya klasör seçin
+2. Bu pencereye dönün ya da Alt+/ ile çağırın
+3. Alana tıklayın, yeni adı yazın, Enter’a basın
+Ne seçiliyse o işlenir. Pencerenin üstündeki satır geçerli hedefi gösterir.
+
+【İki alan】
+- Yeniden adlandır: var olan dosyanın adını değiştirir
+- Yeni: hedef konumda boş bir dosya oluşturur, adı siz yazarsınız
+Hangi satırın etkin olduğunu soldaki dikey çubuk gösterir. Hiçbirine tıklamadıysanız başlık çubuğu önce birini seçmenizi hatırlatır.
+Pencere odağı kaybedince çubuk soluklaşır: bu yalnızca görsel bir ipucudur, hedef kaybolmuş değildir.
+
+【Ortadaki dikey çizgi sürüklenebilir】
+Solda yol ve iki alan, sağda üç düğme, aradaki ince çizgi süs değildir.
+İmleç üzerine gelince çift yönlü oka dönüşür, çizgi kalınlaşır ve renk değiştirir; sürüklerken iki taraf birlikte genişler veya daralır.
+Sağdaki düğmeye uzun bir etiket sığmıyorsa sola doğru sürükleyin. Sürükleme her iki tarafın en küçük genişliğinde durur, alan yok olmaz.
+Seçtiğiniz oran hatırlanır ve bir sonraki açılışta aynı kalır.
+
+【Sık kullanılan uzantılar】
+- Etikete tıklama: geçerli alana yazar, hemen adlandırmaz
+- Bir kez daha tıklama: sondaki kısmı değiştirir (a.md iken .cs verirse a.cs olur, a.md.cs olmaz)
+- + tıklama: kendi uzantınızı ekler; etikete sağ tıklayarak silebilirsiniz
+- Önceden hiçbir şey eklenmez, çünkü hangi uzantıları kullandığınız bilinmez
+Onaylamanın yalnızca iki yolu var: alanda Enter ya da sağdaki düğme.
+
+【Onaydan önce ne olur】
+- Dosya Gezgini’ndeki seçim yeniden okunur ve işlem o andaki yolu kullanır
+- Geçersiz ad (yasak karakterler, sistem tarafından ayrılmış ad, sonda boşluk veya nokta) gerekçesiyle reddedilir
+- Var olan hedefin üzerine hiçbir zaman yazılmaz, başka bir ad istenir
+
+【Alt+/ ve her zaman üstte】
+“Her zaman üstte” işaretliyse pencere kalır ve Alt+/ her an kullanılabilir; işaret kaldırılırsa ikisi birden kapanır.
+Alt+/ başka bir program tarafından kullanılıyorsa bu açıkça söylenir, kısayol çalışıyormuş gibi davranılmaz.
+
+【Gelişmiş ayarlar】
+- Yenileme aralığı: Dosya Gezgini’ndeki seçimin ne sıklıkla kontrol edileceği. Varsayılan “Önerilen (dengeli)”; değer küçüldükçe tepki hızlanır ve tüketim biraz artar (pratikte fark edilmez)
+- Tema: açık veya koyu, elle seçilir, sistemi izlemez
+
+【Bir sorun olduğunda nereye bakılır】
+- Tek satırlık mesaj pencerenin altındaki durum çubuğunda görünür
+- Ayrıntılar RenameWarnFlip.exe’nin yanındaki logs klasöründe, günde bir dosya, 7 gün saklanır
+
+【Bilinen sınırlar】
+- Yalnızca seçilen ilk öğe işlenir; çoklu seçimde bu size bildirilir
+- Bugüne kadar yalnızca 64 bit Windows 11’de gerçek makinede denendi
+- Sağ tık menüsüne eklenmez ve Gezgin’in yerini almaz
+
+【Neden sağ tık menüsünde yok】
+Çünkü bu, kayıt defterine yazmayı veya Gezgin’e enjekte etmeyi gerektirir. Bu araç sizin dosyalarınıza dokunur; aynı zamanda ikinci bir risk kaynağı olamaz.
+
+【Uzantı başvurusu】
+“Sık kullanılan uzantılar:” ibaresinin sağında “Başvuru” var. Tam listeyi açar: soldan kategoriye göz atın, üstten arayın — psd gibi bir parça yazmak filtrelemeye yeter.
+Liste yalnızca başvurudur: ne ön ayar ne de otomatik içe aktarma. İşinize yarayanı kendiniz satıra ekleyin.
