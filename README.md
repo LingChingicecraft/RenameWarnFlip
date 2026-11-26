@@ -1,4 +1,4 @@
-# RenameWarnFlip
+﻿# RenameWarnFlip
 
 一个 Windows 便携小工具：在资源管理器里直接得到**任意文件名（含后缀名）**的文件——包括系统「新建」菜单给不了的那些。
 
@@ -77,7 +77,7 @@ RenameWarnFlip 是一个解压即用的 Windows 程序，只做三件很小的�
 
 | 构件 | 大小 |
 |---|---|
-| 程序自身（`WarnFlip.dll`） | 89 KB |
+| 程序自身（`RenameWarnFlip.dll`） | 135 KB |
 | 六种语言文件 | 27 KB |
 | 其余 | .NET 与 WPF 运行时 |
 

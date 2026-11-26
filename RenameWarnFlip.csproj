@@ -6,7 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>WarnFlip</RootNamespace>
-    <AssemblyName>WarnFlip</AssemblyName>
+    <!-- 产物名用正式名字；命名空间仍是 WarnFlip，改它要动所有源码 -->
+    <AssemblyName>RenameWarnFlip</AssemblyName>
     <!-- 关于窗口显示的就是这个版本号 -->
     <Version>1.0.0</Version>
     <!-- exe 文件图标、任务栏图标都取自这个多尺寸 ICO -->

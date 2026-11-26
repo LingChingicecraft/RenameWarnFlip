@@ -1,4 +1,4 @@
-# RenameWarnFlip 开发规范文档
+﻿# RenameWarnFlip 开发规范文档
 
 版本：1.3
 最后更新：2026-11-25
@@ -740,8 +740,8 @@ publish/
 
 ```text
 WarnFlip-v1.0.0-win-x64/
-├── WarnFlip.exe
-├── WarnFlip.dll
+├── RenameWarnFlip.exe
+├── RenameWarnFlip.dll
 ├── [.NET 运行时文件...]
 ├── Resources/
 │   ├── Locales/
