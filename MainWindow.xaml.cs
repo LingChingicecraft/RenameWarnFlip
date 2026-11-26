@@ -50,6 +50,7 @@ public partial class MainWindow : Window
         SuffixBar.SuffixAdded += (_, _) => PersistSuffixes();
         SuffixBar.SuffixRemoved += (_, _) => PersistSuffixes();
         SuffixBar.Notice += (_, message) => SetError(message);
+        SuffixBar.CatalogRequested += (_, _) => ShowSuffixCatalog();
 
         _pollTimer.Tick += OnPollTick;
 
@@ -161,6 +162,7 @@ public partial class MainWindow : Window
     // ============ 说明 / 关于 ============
 
     private HelpWindow? _helpWindow;
+    private SuffixCatalogWindow? _catalogWindow;
     private AboutWindow? _aboutWindow;
 
     /// <summary>非模态：不锁死主窗口。已开着就激活，不重复创建。</summary>
@@ -188,6 +190,19 @@ public partial class MainWindow : Window
         _aboutWindow = new AboutWindow { Owner = this };
         _aboutWindow.Closed += (_, _) => _aboutWindow = null;
         _aboutWindow.Show();
+    }
+
+    private void ShowSuffixCatalog()
+    {
+        if (_catalogWindow is not null && _catalogWindow.IsLoaded)
+        {
+            _catalogWindow.Activate();
+            return;
+        }
+
+        _catalogWindow = new SuffixCatalogWindow { Owner = this };
+        _catalogWindow.Closed += (_, _) => _catalogWindow = null;
+        _catalogWindow.Show();
     }
 
     private void ApplyPollInterval(int ms)

@@ -29,6 +29,7 @@
   "ReadOnlyExit": "退出",  "CatalogTitle": "后缀参考",
   "CatalogSearchHint": "搜索后缀，例如 psd",
   "CatalogOpen": "参考",
+  "CatalogAll": "全部",
   "CatalogClose": "关闭",
   "CatalogNoResult": "列表里没有，你的后缀名我真没想到呢。直接输入即可，不影响使用",
   "CatalogResultCount": "找到 {0} 条",

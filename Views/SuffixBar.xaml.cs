@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -33,6 +33,12 @@ public partial class SuffixBar : UserControl
 
     /// <summary>需要在状态栏显示的一句话（校验失败等）。</summary>
     public event EventHandler<string>? Notice;
+
+    /// <summary>用户点了标签行右侧的「参考」，请求打开后缀参考窗口。</summary>
+    public event EventHandler? CatalogRequested;
+
+    private void CatalogLink_Click(object sender, RoutedEventArgs e) =>
+        CatalogRequested?.Invoke(this, EventArgs.Empty);
 
     public SuffixBar()
     {
