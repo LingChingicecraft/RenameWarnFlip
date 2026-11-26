@@ -1,0 +1,7 @@
+Un petit outil portable pour Windows. Il donne un fichier au nom et à l'extension de votre choix, directement depuis l'Explorateur de fichiers.
+
+Le menu « Nouveau » de l'Explorateur est un ensemble fermé : seuls les types enregistrés dans le registre y apparaissent. Ce qu'il vous faut, c'est un ensemble ouvert — aujourd'hui .cs, demain .tex, après-demain un Dockerfile sans aucune extension. Il ne reste donc qu'une méthode : créer un document texte, le renommer, supprimer le .txt. Et ce renommage coûte à chaque fois une confirmation « cela peut rendre le fichier inutilisable ».
+
+Cet outil fait ce pas à votre place : renommer l'extension ne déclenche aucune confirmation, un fichier vide se crée à côté de la sélection, et les extensions fréquentes se gardent sur une ligne, appliquées d'un clic.
+
+Il ne touche pas au registre, ne s'injecte pas dans l'Explorateur, n'installe aucun pilote et ne détourne aucune API système. Rien à installer : supprimer le dossier suffit à le désinstaller.

@@ -1,0 +1,60 @@
+【Ce que fait cet outil】
+Trois actions :
+- Renommer : changer l'extension sans la confirmation « cela peut rendre le fichier inutilisable »
+- Créer un fichier vide : juste à côté de l'élément sélectionné
+- Extensions fréquentes : une rangée que vous entretenez vous-même, un clic l'applique à la saisie en cours
+Aucune écriture dans le registre, aucun service en arrière-plan. Fermer la fenêtre suffit à quitter, supprimer le dossier suffit à désinstaller.
+
+【Première utilisation】
+1. Sélectionnez un fichier ou un dossier dans l'Explorateur de fichiers
+2. Revenez à cette fenêtre, ou appuyez sur Alt+/ pour la faire venir
+3. Cliquez dans le champ, tapez le nouveau nom, appuyez sur Entrée
+Ce que vous sélectionnez est ce qui est traité. La ligne en haut de la fenêtre montre la cible actuelle.
+
+【Les deux champs】
+- Renommer : change le nom du fichier existant
+- Nouveau : crée un fichier vide à l'emplacement cible, avec le nom que vous saisissez
+La barre verticale de gauche indique quelle ligne est active. Tant que vous n'avez cliqué sur aucune des deux, la barre de titre vous invite à en choisir une.
+Quand la fenêtre perd le focus, la barre pâlit : c'est un simple repère visuel, la cible n'est pas perdue.
+
+【La ligne verticale du milieu se fait glisser】
+À gauche le chemin et les deux champs, à droite les trois boutons, et la fine ligne du milieu n'est pas décorative.
+Le curseur dessus devient une flèche gauche-droite, la ligne s'épaissit et change de couleur ; en glissant, les deux côtés s'élargissent ou se resserrent ensemble.
+Si un libellé long ne tient pas dans un bouton de droite, faites glisser vers la gauche. Le glissement s'arrête à la largeur minimale de chaque côté, le champ ne peut donc pas disparaître.
+La proportion choisie est mémorisée et se retrouve à la prochaine ouverture.
+
+【Extensions fréquentes】
+- Un clic sur une étiquette : écrit dans le champ, sans renommer tout de suite
+- Un second clic : remplace la fin (a.md puis .cs donne a.cs, pas a.md.cs)
+- Clic sur + : ajoute votre propre extension ; un clic droit sur une étiquette la supprime
+- Rien n'est prérempli, parce que personne ne sait quelles extensions vous utilisez
+Il n'y a que deux façons de valider : Entrée dans un champ, ou le bouton de droite.
+
+【Ce qui se passe avant la validation】
+- La sélection de l'Explorateur est relue, et l'action utilise le chemin tel qu'il est à cet instant
+- Un nom invalide (caractères interdits, nom réservé du système, espace ou point final) est refusé avec la raison
+- Une cible existante n'est jamais écrasée : un autre nom vous est demandé
+
+【Alt+/ et toujours au premier plan】
+Cocher « Toujours au premier plan » garde la fenêtre et rend Alt+/ disponible à tout moment ; décocher coupe les deux.
+Si Alt+/ est déjà pris par un autre programme, c'est dit clairement, sans faire semblant que le raccourci fonctionne.
+
+【Paramètres avancés】
+- Fréquence de rafraîchissement : à quelle cadence la sélection est relue dans l'Explorateur. Par défaut « Recommandé (équilibré) » ; plus la valeur est petite, plus la réaction est rapide, au prix d'un peu de consommation (en pratique, vous ne le sentirez pas)
+- Thème : clair ou sombre, choisi à la main, sans suivre le système
+
+【Où regarder en cas de problème】
+- Le message d'une ligne apparaît dans la barre d'état, en bas de la fenêtre
+- Le détail se trouve dans le dossier logs à côté de RenameWarnFlip.exe, un fichier par jour, conservé 7 jours
+
+【Limites connues】
+- Seul le premier élément sélectionné est traité ; une sélection multiple est signalée
+- À ce jour, seul Windows 11 en 64 bits a été testé sur une vraie machine
+- Pas d'intégration au menu contextuel, et aucun remplacement de l'Explorateur
+
+【Pourquoi pas de menu contextuel】
+Parce qu'il faudrait écrire dans le registre ou s'injecter dans l'Explorateur. Cet outil touche à vos fichiers : il ne peut pas être en même temps une seconde source de risque.
+
+【Référence des extensions】
+À droite de « Extensions fréquentes : » se trouve « Référence ». Elle ouvre la liste complète : parcourir par catégorie à gauche, chercher directement en haut — taper un fragment comme psd suffit à filtrer.
+La liste n'est qu'une référence : ni préréglage, ni import automatique. Si quelque chose vous convient, ajoutez-le vous-même à la rangée.
