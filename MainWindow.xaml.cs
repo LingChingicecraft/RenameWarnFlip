@@ -14,6 +14,8 @@ using WarnFlip.Storage;
 using WarnFlip.Themes;
 using WarnFlip.Views;
 
+// 同 App.xaml.cs：命名空间用 WarnFlip 只是为了写起来短，
+// 界面上、任务栏里、文件属性中显示的都是产品名 RenameWarnFlip。
 namespace WarnFlip;
 
 /// <summary>当前操作目标。后缀标签往哪个框写入、哪一行高亮，都由它决定。</summary>

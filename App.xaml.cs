@@ -1,10 +1,13 @@
-using System.Windows;
+﻿using System.Windows;
 using WarnFlip.Localization;
 using WarnFlip.Platform;
 using WarnFlip.Storage;
 using WarnFlip.Themes;
 using WarnFlip.Views;
 
+// 命名空间是 WarnFlip，不是产品名 RenameWarnFlip。
+// 命名空间只在源码里出现；用户看到的程序名来自 csproj 的 AssemblyName。
+// 两者刻意分开：产品改名不该引起一次全仓库的 using 重写。
 namespace WarnFlip;
 
 public partial class App : Application

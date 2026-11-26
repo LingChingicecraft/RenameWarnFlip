@@ -1,6 +1,8 @@
-using System.IO;
+﻿using System.IO;
 using WarnFlip.Localization;
 
+// WarnFlip 是命名空间前缀，不是产品名；产品名 RenameWarnFlip 由 csproj 的 AssemblyName 决定。
+// 所以这里改名时只需要改工程文件，不需要动任何 using。
 namespace WarnFlip.Core;
 
 /// <summary>

@@ -1,3 +1,5 @@
+﻿<!-- x:Class 的命名空间必须与 App.xaml.cs 一致：这里用 WarnFlip（源码内部名字）；
+     产品名 RenameWarnFlip 由 csproj 的 AssemblyName 决定，两者刻意不同。 -->
 <Application x:Class="WarnFlip.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"

@@ -5,6 +5,12 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+        RenameWarnFlip 是产品名：它出现在 exe 文件名、窗口标题、安装包和关于页里。
+        命名空间故意仍用 WarnFlip —— 它只在源码内部出现，用户永远看不到，
+        短一点每天少敲几个字符（WarnFlip.Core 而不是 RenameWarnFlip.Core）。
+        两者可以不同：改产品名只需要动下面的 AssemblyName，命名空间不用碰。
+    -->
     <RootNamespace>WarnFlip</RootNamespace>
     <!-- 产物名用正式名字；命名空间仍是 WarnFlip，改它要动所有源码 -->
     <AssemblyName>RenameWarnFlip</AssemblyName>
