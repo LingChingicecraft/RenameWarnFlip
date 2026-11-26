@@ -1,4 +1,4 @@
-﻿# RenameWarnFlip
+# RenameWarnFlip
 
 一个 Windows 便携小工具：在资源管理器里直接得到**任意文件名（含后缀名）**的文件——包括系统「新建」菜单给不了的那些。
 
@@ -136,3 +136,7 @@ dotnet publish -c Release -r win-arm64 --self-contained true -o ./publish/arm64
 GPL-3.0-or-later。允许商业使用，但要求分发时提供源码，继任的修改者也必须继续开源。
 
 选它不是为了限制别人，而是为了让这个工具在作者不做了之后仍然可以被接手。
+
+## 彩蛋
+
+开发过程中的部分文件，曾采用本项目进行重命名。
