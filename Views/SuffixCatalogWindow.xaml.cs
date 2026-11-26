@@ -31,7 +31,7 @@ public partial class SuffixCatalogWindow : Window
     /// <summary>每批渲染多少条。太大会卡一帧，太小会拖长总时间。</summary>
     private const int RenderChunkSize = 60;
 
-    private readonly IReadOnlyList<CatalogCategory> _categories;
+    private IReadOnlyList<CatalogCategory> _categories;
 
     /// <summary>当前显示的条目。筛选变化时才重建；条目状态变化就地更新。</summary>
     private readonly ObservableCollection<CatalogItem> _shown = new();
@@ -103,6 +103,30 @@ public partial class SuffixCatalogWindow : Window
         Reload();
     }
 
+    /// <summary>
+    /// 语言切换后重新解析分类名。
+    /// 分类名是构造时从语言文件取好存下来的，不重新载入的话，
+    /// 开着窗口切语言，左侧会一直停在旧语言上。
+    /// 当前选中的分类会保留，不会跳回第一项。
+    /// </summary>
+    public void ReloadLanguage()
+    {
+        var previousId = _selectedId;
+
+        _categories = CatalogStore.Load();
+
+        var entries = new List<CategoryEntry>
+        {
+            new(null, LocalizationService.Get("CatalogAll")),
+        };
+        entries.AddRange(_categories.Select(category => new CategoryEntry(category.Id, category.Name)));
+
+        CategoryList.ItemsSource = entries;
+
+        // 换了 ItemsSource，选中项已被清空；重新选中会触发 SelectionChanged → Refresh
+        var index = previousId is null ? 0 : entries.FindIndex(entry => entry.Id == previousId);
+        CategoryList.SelectedIndex = index < 0 ? 0 : index;
+    }
     /// <summary>常用后缀在外面被改动后（加/删），刷新「已加入」标记；不重建容器。</summary>
     public void Reload()
     {

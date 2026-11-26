@@ -753,6 +753,7 @@ public partial class MainWindow : Window
 
         BuildLanguageLinks();
         SuffixBar.RefreshTexts();
+        _catalogWindow?.ReloadLanguage();
         UpdateTitle();
 
         if (_currentPath is null)
