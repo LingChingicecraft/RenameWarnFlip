@@ -121,11 +121,11 @@ WPF cannot be trimmed on .NET 8, so this is close to the floor.
 
 All twelve are translated in full, error messages and status strings included. Terminology follows each language's official Windows localisation — German `Umbenennen`, Japanese `名前の変更`, Russian `Проводник`, for example.
 
-All three Chinese variants share one set of terms; what changes is the script (simplified or traditional) and a handful of regional words. 香港繁體 is 台灣繁體 with a few words swapped, not a separate job.
+All three Chinese variants share one set of terms; what changes is the script (simplified or traditional) and a handful of regional words. Hong Kong Traditional Chinese is Taiwan Traditional Chinese with a few words swapped, not a separate job.
 
 The English terminology is Microsoft's own wording, and the prose was written directly: there is no translation layer to get wrong.
 
-日本語 was reviewed by an advanced learner (JLPT N1 in 2018, several years living in Japan).
+Japanese was reviewed by an advanced learner (JLPT N1 in 2018, several years living in Japan).
 
 The remaining seven — French, German, Russian, Portuguese, Spanish, Ukrainian, Turkish — have their terminology aligned with the official Windows localisation, but **have not been read through by a native speaker yet**. If one of them reads awkwardly, open an issue or edit the JSON under `Resources/Locales/` directly.
 
@@ -296,9 +296,9 @@ WPF 在 .NET 8 不支持裁剪，所以这个体积基本是地板。
 
 三种中文共用一套术语，差别只在字形（简体／繁体）和少数地区用词。港繁就是在台繁的基础上换掉几个词，没有重做一份。
 
-English 的术语就是微软英文原文，正文也是直接撰写的——没有「翻译」这一层，也就没有译错的空间。
+英语的术语就是微软英文原文，正文也是直接撰写的——没有「翻译」这一层，也就没有译错的空间。
 
-日本語经一位高级习得者校对（2018 年通过 JLPT N1，在日本生活多年）。
+日语部分经一位高级习得者校对（2018 年通过 JLPT N1，在日本生活多年）。
 
 其余七种——法语、德语、俄语、葡语、西语、乌克兰语、土耳其语——术语已对齐 Windows 官方本地化，但**尚未经母语者通读**。读着不自然的话，欢迎提 issue，或直接改 `Resources/Locales/` 下的 JSON。
 
