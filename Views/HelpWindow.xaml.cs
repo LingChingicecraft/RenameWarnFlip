@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows;
 using System.Windows.Interop;
 using WarnFlip.Localization;
@@ -19,7 +19,7 @@ public partial class HelpWindow : Window
     {
         InitializeComponent();
 
-        BodyText.Text = HelpContent.Load();
+        BodyText.Text = TextResource.Load("Help", "HelpPlaceholder");
     }
 
     protected override void OnSourceInitialized(EventArgs e)

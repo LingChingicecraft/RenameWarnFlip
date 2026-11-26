@@ -23,6 +23,11 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
 
+    <!-- 关于页正文：同样是纯文本，方便直接改 -->
+    <None Update="Resources\About\*.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+
     <!-- 后缀参考目录：只存分类 id 和条目，与语言无关 -->
     <None Update="Resources\Extensions\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

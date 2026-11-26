@@ -1,25 +1,26 @@
+﻿using System.Collections.Generic;
 using System.IO;
+using WarnFlip.Localization;
 
 namespace WarnFlip.Localization;
 
 /// <summary>
-/// 说明页正文。
+/// 长段正文的读取（说明页、关于页）。
 ///
-/// 正文是长段散文，放在 <c>Resources/Help/{culture}.txt</c> 里而不是塞进 JSON——
-/// JSON 字符串要把换行全部转义成 \n，改起来很痛苦；纯文本可以随便改、随便排版。
+/// 正文放在 <c>Resources/{folder}/{culture}.txt</c>：纯文本可以直接编辑、随便排版，
+/// 不必在 JSON 里把每个换行转义成 \n。
 ///
-/// 找不到当前语言的正文时退到兜底语言，再找不到就显示「内容待补充」。
+/// 查找顺序：当前语言 → 兜底语言 → 调用方给的占位文案。
 /// </summary>
-internal static class HelpContent
+internal static class TextResource
 {
-    private static readonly string HelpDirectory =
-        Path.Combine(AppContext.BaseDirectory, "Resources", "Help");
-
-    public static string Load()
+    public static string Load(string folder, string placeholderKey)
     {
+        var directory = Path.Combine(AppContext.BaseDirectory, "Resources", folder);
+
         foreach (var culture in Candidates())
         {
-            var path = Path.Combine(HelpDirectory, culture + ".txt");
+            var path = Path.Combine(directory, culture + ".txt");
 
             try
             {
@@ -36,7 +37,7 @@ internal static class HelpContent
             }
         }
 
-        return LocalizationService.Get("HelpPlaceholder");
+        return LocalizationService.Get(placeholderKey);
     }
 
     private static IEnumerable<string> Candidates()
