@@ -22,5 +22,10 @@
     <None Update="Resources\Help\*.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+
+    <!-- 后缀参考目录：只存分类 id 和条目，与语言无关 -->
+    <None Update="Resources\Extensions\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 </Project>
