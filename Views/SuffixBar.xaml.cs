@@ -170,28 +170,70 @@ public partial class SuffixBar : UserControl
             EndAdd();
     }
 
+    private enum AddOutcome
+    {
+        Added,
+        Duplicate,
+        Invalid,
+    }
+
+    /// <summary>
+    /// 加入一条后缀的唯一入口。[+] 与参考窗口都走这里：
+    /// 规范化 → 查重 → 加入，不允许多一套判断。
+    /// </summary>
+    private AddOutcome AddCore(string raw, out string notice)
+    {
+        notice = string.Empty;
+
+        if (!SuffixPalette.TryNormalize(raw, out var normalized, out var error))
+        {
+            notice = error;
+            return AddOutcome.Invalid;
+        }
+
+        if (SuffixPalette.Contains(_items, normalized))
+        {
+            notice = string.Format(LocalizationService.Get("SuffixDuplicate"), normalized);
+            return AddOutcome.Duplicate;
+        }
+
+        _items.Add(normalized);
+        SuffixAdded?.Invoke(this, normalized);
+        return AddOutcome.Added;
+    }
+
+    /// <summary>
+    /// 供参考窗口调用。成功返回 true 并刷新标签；失败把原因写进 notice。
+    /// </summary>
+    public bool TryAddSuffix(string raw, out string notice)
+    {
+        var added = AddCore(raw, out notice) == AddOutcome.Added;
+
+        if (added)
+            Rebuild();
+
+        return added;
+    }
+
     private void CommitAdd()
     {
         if (_addBox is null)
             return;
 
-        if (!SuffixPalette.TryNormalize(_addBox.Text, out var normalized, out var error))
+        var outcome = AddCore(_addBox.Text, out var notice);
+
+        if (outcome == AddOutcome.Invalid)
         {
-            Notice?.Invoke(this, error);
+            // 名字不合法时保留输入框，让用户直接改
+            Notice?.Invoke(this, notice);
             _addBox.Focus();
             _addBox.SelectAll();
             return;
         }
 
-        if (SuffixPalette.Contains(_items, normalized))
-        {
-            Notice?.Invoke(this, string.Format(LocalizationService.Get("SuffixDuplicate"), normalized));
-            EndAdd();
-            return;
-        }
+        if (outcome == AddOutcome.Duplicate)
+            Notice?.Invoke(this, notice);
 
-        _items.Add(normalized);
-        SuffixAdded?.Invoke(this, normalized);
         EndAdd();
     }
 

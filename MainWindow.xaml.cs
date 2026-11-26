@@ -47,8 +47,8 @@ public partial class MainWindow : Window
         _hotkey = new HotkeyManager(OnHotkeyPressed);
 
         SuffixBar.SuffixClicked += OnSuffixClicked;
-        SuffixBar.SuffixAdded += (_, _) => PersistSuffixes();
-        SuffixBar.SuffixRemoved += (_, _) => PersistSuffixes();
+        SuffixBar.SuffixAdded += (_, _) => { PersistSuffixes(); _catalogWindow?.Reload(); };
+        SuffixBar.SuffixRemoved += (_, _) => { PersistSuffixes(); _catalogWindow?.Reload(); };
         SuffixBar.Notice += (_, message) => SetError(message);
         SuffixBar.CatalogRequested += (_, _) => ShowSuffixCatalog();
 
@@ -201,6 +201,13 @@ public partial class MainWindow : Window
         }
 
         _catalogWindow = new SuffixCatalogWindow { Owner = this };
+
+        // 参考窗口自己不持有列表：读与写都回到 SuffixBar，
+        // 免得出现「窗口里能加、标签上却没有」的半套状态
+        _catalogWindow.CurrentSuffixes = () => SuffixBar.Items;
+        _catalogWindow.AddSuffix = raw =>
+            SuffixBar.TryAddSuffix(raw, out var notice) ? null : notice;
+
         _catalogWindow.Closed += (_, _) => _catalogWindow = null;
         _catalogWindow.Show();
     }

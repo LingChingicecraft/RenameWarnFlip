@@ -30,6 +30,8 @@
   "CatalogSearchHint": "搜索后缀，例如 psd",
   "CatalogOpen": "参考",
   "CatalogAll": "全部",
+  "CatalogAddTip": "点击加入常用后缀",
+  "CatalogAdded": "已在常用后缀里",
   "CatalogClose": "关闭",
   "CatalogNoResult": "列表里没有，你的后缀名我真没想到呢。直接输入即可，不影响使用",
   "CatalogResultCount": "找到 {0} 条",
