@@ -1,4 +1,4 @@
-﻿<!-- x:Class 的命名空间必须与 MainWindow.xaml.cs 一致：WarnFlip 是源码内部名字，
+<!-- x:Class 的命名空间必须与 MainWindow.xaml.cs 一致：WarnFlip 是源码内部名字，
      产品名 RenameWarnFlip 只由 csproj 的 AssemblyName 决定。 -->
 <Window x:Class="WarnFlip.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -118,7 +118,9 @@
         </Grid.RowDefinitions>
 
         <!-- ===== 0：主体 ===== -->
-        <Grid Grid.Row="0">
+        <!-- IsSharedSizeScope：两个输入行的标签列取同一个宽度。
+             否则西语「Cambiar nombre:」只把第一行拉宽，两行的输入框就错开了。 -->
+        <Grid Grid.Row="0" Grid.IsSharedSizeScope="True">
             <Grid.ColumnDefinitions>
                 <!-- 左：路径 + 两个输入行。星号比例：拖分隔线时只改比例，
                      两组宽度之和恒等于可用宽度，窗口变大变小都按比例走。 -->
@@ -153,7 +155,7 @@
                     Padding="9,4,0,4">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="60" />
+                        <ColumnDefinition Width="Auto" MinWidth="60" SharedSizeGroup="FieldLabel" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
@@ -182,7 +184,7 @@
                     Padding="9,4,0,4">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="60" />
+                        <ColumnDefinition Width="Auto" MinWidth="60" SharedSizeGroup="FieldLabel" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
