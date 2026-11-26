@@ -1,0 +1,60 @@
+【Qué hace esta herramienta】
+Tres acciones:
+- Cambiar nombre: cambiar la extensión sin la confirmación «esto puede hacer que el archivo no se pueda usar»
+- Crear archivo vacío: justo al lado de lo que tiene seleccionado
+- Extensiones frecuentes: una fila propia; un clic la aplica al campo actual
+Sin escribir en el registro, sin servicio en segundo plano. Cerrar la ventana es salir; borrar la carpeta es desinstalar.
+
+【Primera vez】
+1. Seleccione un archivo o una carpeta en el Explorador de archivos
+2. Vuelva a esta ventana, o pulse Alt+/ para traerla
+3. Haga clic en el campo, escriba el nombre nuevo y pulse Entrar
+Lo que esté seleccionado es lo que se procesa. La línea de la parte superior muestra el destino actual.
+
+【Los dos campos】
+- Cambiar nombre: cambia el nombre del archivo existente
+- Nuevo: crea un archivo vacío en la ubicación de destino, con el nombre que escriba
+La barra vertical de la izquierda indica qué fila está activa. Mientras no haya hecho clic en ninguna, la barra de título le recuerda elegir una.
+Cuando la ventana pierde el foco, la barra se atenúa: es solo una pista visual, el destino no se ha perdido.
+
+【La línea vertical del centro se puede arrastrar】
+A la izquierda la ruta y los dos campos, a la derecha los tres botones, y la línea fina del medio no es decoración.
+El cursor sobre ella se vuelve una flecha de dos puntas, la línea engorda y cambia de color; al arrastrar, los dos lados crecen o se encogen juntos.
+Si una etiqueta larga no cabe en un botón de la derecha, arrastre hacia la izquierda. El arrastre se detiene en el ancho mínimo de cada lado, así que el campo nunca desaparece.
+La proporción elegida se recuerda y sigue igual la próxima vez.
+
+【Extensiones frecuentes】
+- Clic en una etiqueta: la escribe en el campo actual, sin cambiar el nombre todavía
+- Otro clic: reemplaza el final (a.md y luego .cs da a.cs, no a.md.cs)
+- Clic en +: agrega una extensión propia; con clic derecho sobre la etiqueta se elimina
+- No viene nada precargado, porque nadie sabe qué extensiones usa usted
+Solo hay dos formas de confirmar: Entrar en el campo o el botón de la derecha.
+
+【Qué pasa antes de confirmar】
+- La selección del Explorador se lee de nuevo, y la acción usa la ruta de ese momento
+- Un nombre no válido (caracteres prohibidos, nombre reservado del sistema, espacio o punto al final) se rechaza con el motivo
+- Un destino que ya existe nunca se sobrescribe: se le pide otro nombre
+
+【Alt+/ y siempre visible】
+Marcar «Siempre visible» mantiene la ventana y deja Alt+/ disponible en cualquier momento; desmarcar apaga ambas cosas.
+Si otro programa ya usa Alt+/, se le avisa con claridad, sin fingir que el atajo funciona.
+
+【Configuración avanzada】
+- Intervalo de actualización: cada cuánto se consulta la selección en el Explorador. El valor por defecto es «Recomendado (equilibrado)»; cuanto menor, más rápida la reacción y un poco más de consumo (en la práctica no se nota)
+- Tema: claro u oscuro, a mano, sin seguir al sistema
+
+【Dónde mirar si algo falla】
+- El mensaje de una línea aparece en la barra de estado, abajo en la ventana
+- El detalle está en la carpeta logs junto a RenameWarnFlip.exe, un archivo por día, conservados 7 días
+
+【Limitaciones conocidas】
+- Solo se procesa el primer elemento seleccionado; la selección múltiple se le avisa
+- Hasta ahora solo se ha probado en Windows 11 de 64 bits
+- Sin integración en el menú contextual y sin sustituir al Explorador
+
+【Por qué no hay menú contextual】
+Porque haría falta escribir en el registro o inyectarse en el Explorador. Esta herramienta toca sus archivos: no puede ser además una segunda fuente de riesgo.
+
+【Referencia de extensiones】
+A la derecha de «Extensiones frecuentes:» está «Referencia». Abre la lista completa: navegue por categoría a la izquierda, busque arriba; un fragmento como psd ya filtra.
+La lista es solo referencia: no es valor por defecto ni importación automática. Si algo le sirve, agréguelo usted mismo a la fila.

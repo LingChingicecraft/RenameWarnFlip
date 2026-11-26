@@ -1,0 +1,7 @@
+Una herramienta portátil para Windows. Le da un archivo con cualquier nombre y extensión, directo desde el Explorador de archivos.
+
+El menú «Nuevo» del Explorador es un conjunto cerrado: solo aparecen los tipos registrados en el registro de Windows. Lo que hace falta es un conjunto abierto: hoy .cs, mañana .tex, pasado mañana un Dockerfile sin extensión alguna. Así que queda un solo camino: crear un documento de texto, cambiarle el nombre, borrar el .txt. Y cada cambio de nombre cuesta una confirmación «esto puede hacer que el archivo no se pueda usar».
+
+Esta herramienta hace ese paso por usted: cambiar la extensión no abre confirmación, un archivo vacío se crea junto a lo seleccionado, y las extensiones frecuentes quedan en una fila y se aplican con un clic.
+
+No escribe en el registro, no se inyecta en el Explorador, no instala controladores ni engancha API del sistema. No hay que instalar: borrar la carpeta es la desinstalación.
