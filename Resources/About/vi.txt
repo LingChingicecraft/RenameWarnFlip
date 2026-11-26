@@ -1,0 +1,7 @@
+Một công cụ nhỏ gọn cho Windows. Tạo tệp với bất kỳ tên và phần mở rộng nào ngay trong File Explorer.
+
+Mục «Mới» của File Explorer là một tập đóng: chỉ những loại đã đăng ký trong registry mới hiện ra. Thứ bạn cần là một tập mở — hôm nay là .cs, mai là .tex, ngày kia là một Dockerfile không có phần mở rộng nào. Vì vậy cách làm quen thuộc chỉ còn một: tạo tài liệu văn bản, đổi tên, xóa .txt. Và mỗi lần đổi tên như vậy, Windows lại bắt bạn xác nhận «có thể khiến tệp không dùng được».
+
+Công cụ này làm hộ bạn đúng bước đó: đổi phần mở rộng không hiện hộp xác nhận, tạo tệp trống ngay cạnh mục đang chọn, và giữ một hàng phần mở rộng hay dùng để áp dụng chỉ bằng một cú nhấp.
+
+Nó không sửa registry, không tiêm vào File Explorer, không cài trình điều khiển, không hook API hệ thống. Không cần cài đặt: xóa thư mục là xong.

@@ -1,0 +1,60 @@
+【Công cụ này làm gì】
+Ba thao tác:
+- Đổi tên: đổi phần mở rộng mà không hiện hộp xác nhận “có thể khiến tệp không dùng được”
+- Tạo tệp trống: tạo ngay cạnh vị trí bạn đang chọn
+- Phần mở rộng hay dùng: tự giữ một hàng phần mở rộng, nhấp một lần là điền vào ô hiện tại
+Không ghi registry, không cài dịch vụ chạy nền. Đóng cửa sổ là thoát hẳn, xóa thư mục là gỡ cài đặt.
+
+【Lần đầu sử dụng】
+1. Chọn một tệp hoặc thư mục trong File Explorer
+2. Quay lại cửa sổ này, hoặc nhấn Alt+/ để gọi nó lên
+3. Nhấp vào ô nhập, gõ tên mới, nhấn Enter
+Bạn chọn gì thì công cụ xử lý cái đó. Dòng trên cùng của cửa sổ chính là mục tiêu hiện tại.
+
+【Hai ô nhập liệu】
+- Đổi tên: đổi tên tệp đang có
+- Mới: tạo một tệp trống tại vị trí mục tiêu, tên do bạn tự nhập
+Thanh dọc bên trái cho biết dòng nào đang có tác dụng. Khi chưa nhấp vào dòng nào, thanh tiêu đề sẽ nhắc bạn chọn trước.
+Khi cửa sổ mất tiêu điểm, thanh dọc sẽ nhạt đi — đó chỉ là gợi ý thị giác, không có nghĩa là mục tiêu bị mất.
+
+【Đường kẻ dọc ở giữa có thể kéo】
+Bên trái là đường dẫn và hai ô nhập, bên phải là ba nút, đường kẻ mảnh ở giữa không phải để trang trí.
+Đưa con trỏ lên đó, nó biến thành mũi tên trái-phải, đường kẻ đậm lên và đổi màu; nhấn giữ rồi kéo, hai bên rộng ra hoặc hẹp lại cùng lúc.
+Khi nút bên phải không đủ chỗ cho chữ dài, hãy kéo nó sang trái. Việc kéo dừng ở độ rộng tối thiểu của mỗi bên, nên ô nhập không bị bóp mất.
+Tỉ lệ bạn đặt sẽ được ghi nhớ, lần sau mở vẫn như vậy.
+
+【Phần mở rộng hay dùng】
+- Nhấp vào nhãn: chỉ điền vào ô hiện tại, chưa đổi tên ngay
+- Nhấp thêm một cái: thay phần đuôi (a.md rồi nhấp .cs sẽ được a.cs, không thành a.md.cs)
+- Nhấp +: thêm phần mở rộng của riêng bạn; nhấp chuột phải vào nhãn để xóa
+- Mặc định không đặt sẵn cái nào, vì không ai biết bạn đang dùng phần mở rộng gì
+Chỉ có hai cách xác nhận thật sự: nhấn Enter trong ô nhập, hoặc nhấp nút bên phải.
+
+【Điều gì xảy ra trước khi xác nhận】
+- Mục đang chọn trong File Explorer được đọc lại, và thao tác dùng đường dẫn tại thời điểm đó
+- Tên không hợp lệ (ký tự không cho phép, tên dành riêng của hệ thống, kết thúc bằng dấu cách hoặc dấu chấm) sẽ được nêu rõ lý do
+- Nếu mục tiêu đã tồn tại, công cụ không ghi đè mà yêu cầu bạn chọn tên khác
+
+【Alt+/ và luôn ở trên cùng】
+Bật “Luôn ở trên cùng” tức là cửa sổ thường trú và Alt+/ luôn dùng được; tắt đi thì cả hai cùng tắt.
+Nếu Alt+/ đã bị chương trình khác chiếm, công cụ sẽ báo cho bạn, không giả vờ là phím tắt vẫn dùng được.
+
+【Cài đặt nâng cao】
+- Chu kỳ làm mới: bao lâu kiểm tra mục đang chọn trong File Explorer một lần. Mặc định là “Khuyến nghị (cân bằng)”; giá trị nhỏ hơn thì bám sát hơn nhưng tốn điện hơn một chút (thực tế khó cảm nhận được)
+- Chủ đề: Sáng / Tối, chọn thủ công, không theo hệ thống
+
+【Khi có lỗi thì xem ở đâu】
+- Thông báo một dòng nằm ở thanh trạng thái dưới cùng cửa sổ
+- Bản ghi chi tiết nằm trong thư mục logs cạnh RenameWarnFlip.exe, chia theo ngày, giữ 7 ngày
+
+【Giới hạn đã biết】
+- Chỉ xử lý tệp đầu tiên trong số mục đang chọn; khi chọn nhiều sẽ có thông báo
+- Đến nay mới kiểm chứng trên Windows 11 bản 64-bit
+- Không tích hợp vào menu chuột phải, cũng không thay thế File Explorer
+
+【Vì sao không tích hợp vào menu chuột phải】
+Vì việc đó đòi hỏi ghi vào registry hoặc tiêm vào File Explorer. Công cụ này đụng vào tệp của bạn, nên nó không thể đồng thời trở thành một nguồn rủi ro khác.
+
+【Danh mục tham khảo phần mở rộng】
+Bên phải “Phần mở rộng hay dùng:” có “Tham khảo”. Mở ra là danh sách đầy đủ: chọn theo nhóm ở bên trái, tìm trực tiếp ở phía trên, gõ một phần như psd là lọc được.
+Danh sách chỉ để tham khảo, không phải giá trị mặc định và cũng không tự nhập vào — thấy cái nào hợp thì tự thêm vào hàng phần mở rộng.
