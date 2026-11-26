@@ -1,0 +1,60 @@
+【Was dieses Werkzeug tut】
+Drei Aktionen:
+- Umbenennen: die Erweiterung ändern, ohne die Bestätigung „Die Datei kann danach möglicherweise nicht mehr verwendet werden“
+- Leere Datei anlegen: direkt neben der aktuellen Auswahl
+- Häufige Erweiterungen: eine eigene Reihe, ein Klick überträgt sie in das aktuelle Feld
+Keine Registrierungseinträge, kein Hintergrunddienst. Fenster schließen heißt beenden, Ordner löschen heißt deinstallieren.
+
+【Erster Start】
+1. Im Datei-Explorer eine Datei oder einen Ordner auswählen
+2. Zu diesem Fenster zurückkehren oder mit Alt+/ herbeiholen
+3. Ins Feld klicken, den neuen Namen tippen, Enter drücken
+Was ausgewählt ist, wird bearbeitet. Die Zeile oben im Fenster zeigt das aktuelle Ziel.
+
+【Die zwei Felder】
+- Umbenennen: ändert den Namen der vorhandenen Datei
+- Neu: legt eine leere Datei am Zielort an, der Name kommt von Ihnen
+Der senkrechte Balken links zeigt, welche Zeile gerade gilt. Solange keine angeklickt wurde, erinnert die Titelleiste daran, zuerst eine zu wählen.
+Verliert das Fenster den Fokus, wird der Balken blasser: ein reiner Sichthinweis, das Ziel ist nicht verloren.
+
+【Die senkrechte Linie in der Mitte lässt sich ziehen】
+Links Pfad und die zwei Felder, rechts die drei Schaltflächen, und die dünne Linie dazwischen ist keine Dekoration.
+Der Zeiger darauf wird zum Doppelpfeil, die Linie wird dicker und farbig; beim Ziehen werden beide Seiten gemeinsam breiter oder schmaler.
+Passt eine lange Beschriftung nicht in eine Schaltfläche rechts, nach links ziehen. Das Ziehen endet an der Mindestbreite jeder Seite, das Feld kann also nicht verschwinden.
+Das eingestellte Verhältnis wird gemerkt und ist beim nächsten Öffnen wieder da.
+
+【Häufige Erweiterungen】
+- Klick auf ein Etikett: schreibt ins aktuelle Feld, benennt aber noch nicht um
+- Noch ein Klick: ersetzt das Ende (a.md, dann .cs ergibt a.cs, nicht a.md.cs)
+- Klick auf +: eigene Erweiterung hinzufügen; Rechtsklick auf ein Etikett löscht es
+- Vorbelegt ist nichts, weil niemand weiß, welche Erweiterungen Sie nutzen
+Es gibt genau zwei Wege zum Abschluss: Enter im Feld oder die Schaltfläche rechts.
+
+【Was vor dem Abschluss passiert】
+- Die Auswahl im Explorer wird erneut gelesen, und die Aktion nutzt den Pfad zu diesem Zeitpunkt
+- Ein ungültiger Name (verbotene Zeichen, reservierter Systemname, Leerzeichen oder Punkt am Ende) wird mit Begründung abgelehnt
+- Ein bereits vorhandenes Ziel wird nie überschrieben, sondern ein anderer Name verlangt
+
+【Alt+/ und immer im Vordergrund】
+„Immer im Vordergrund“ angehakt heißt: Fenster bleibt da, Alt+/ jederzeit verfügbar; ausgehakt schaltet beides ab.
+Ist Alt+/ schon von einem anderen Programm belegt, wird das gesagt, statt den Eindruck zu erwecken, der Hotkey funktioniere.
+
+【Erweiterte Einstellungen】
+- Aktualisierungsintervall: wie oft die Auswahl im Explorer geprüft wird. Standard ist „Empfohlen (ausgewogen)“; kleinere Werte reagieren schneller und kosten etwas mehr Strom (in der Praxis nicht spürbar)
+- Design: hell oder dunkel, von Hand gewählt, nicht dem System folgend
+
+【Wo man bei Fehlern nachsieht】
+- Eine einzeilige Meldung erscheint in der Statusleiste unten im Fenster
+- Details stehen im Ordner logs neben RenameWarnFlip.exe, eine Datei pro Tag, 7 Tage lang
+
+【Bekannte Einschränkungen】
+- Nur das erste ausgewählte Element wird bearbeitet; eine Mehrfachauswahl wird gemeldet
+- Bisher nur auf Windows 11 in der 64-Bit-Version an echter Hardware geprüft
+- Keine Einbindung ins Kontextmenü und kein Ersatz für den Explorer
+
+【Warum kein Kontextmenü】
+Weil das Schreiben in die Registrierung oder eine Injektion in den Explorer bräuchte. Dieses Werkzeug rührt an Ihre Dateien – es kann nicht zugleich eine zweite Risikoquelle sein.
+
+【Erweiterungsreferenz】
+Rechts neben „Häufige Erweiterungen:“ steht „Referenz“. Sie öffnet die vollständige Liste: links nach Kategorie stöbern, oben direkt suchen – ein Fragment wie psd genügt zum Filtern.
+Die Liste ist nur eine Referenz: keine Voreinstellung und kein automatischer Import. Was passt, tragen Sie selbst in die Reihe ein.

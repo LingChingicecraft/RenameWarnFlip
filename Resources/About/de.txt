@@ -1,0 +1,7 @@
+Ein kleines portables Werkzeug für Windows. Es liefert direkt aus dem Datei-Explorer eine Datei mit beliebigem Namen und beliebiger Erweiterung.
+
+Das Menü „Neu“ im Explorer ist eine geschlossene Menge: Es erscheinen nur die in der Registrierung eingetragenen Typen. Gebraucht wird aber eine offene Menge – heute .cs, morgen .tex, übermorgen ein Dockerfile ganz ohne Erweiterung. Also bleibt nur der übliche Weg: Textdokument anlegen, umbenennen, .txt löschen. Und dieses Umbenennen kostet jedes Mal eine Bestätigung „Die Datei kann danach möglicherweise nicht mehr verwendet werden“.
+
+Dieses Werkzeug erledigt diesen Schritt: Beim Ändern der Erweiterung erscheint keine Bestätigung, eine leere Datei entsteht neben der Auswahl, und häufig genutzte Erweiterungen lassen sich in einer Reihe ablegen und mit einem Klick anwenden.
+
+Es schreibt nicht in die Registrierung, injiziert nichts in den Explorer, installiert keinen Treiber und hookt keine System-API. Keine Installation: Ordner löschen genügt zum Deinstallieren.
