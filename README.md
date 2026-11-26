@@ -171,6 +171,8 @@ Or open an issue in the repository.
 
 GPL-3.0-or-later. Commercial use is allowed, but distributing it requires providing the source, and anyone who takes it over must keep it open.
 
+The license text itself is in [LICENSE](LICENSE); notes on what it means for you are in [NOTICE.md](NOTICE.md).
+
 The point is not to restrict people, but to make sure this tool can still be picked up after the author stops.
 
 ## Easter egg
@@ -348,6 +350,8 @@ dotnet publish -c Release -r win-arm64 --self-contained true -o ./publish/arm64
 
 GPL-3.0-or-later。允许商业使用，但要求分发时提供源码，继任的修改者也必须继续开源。
 
+协议原文见 [LICENSE](LICENSE)，相关注意事项见 [NOTICE.md](NOTICE.md)。
+
 选它不是为了限制别人，而是为了让这个工具在作者不做了之后仍然可以被接手。
 
 ## 彩蛋
@@ -524,6 +528,8 @@ dotnet publish -c Release -r win-arm64 --self-contained true -o ./publish/arm64
 ## ライセンス
 
 GPL-3.0-or-later。商用利用も可能ですが、配布時にはソースの提供が要り、引き継いだ人も同じくオープンのままにする必要があります。
+
+ライセンス条文は [LICENSE](LICENSE)、注意事項は [NOTICE.md](NOTICE.md) にあります。
 
 人を縛るためではなく、作者が手を離した後もこのツールを誰かが引き継げるようにするためです。
 

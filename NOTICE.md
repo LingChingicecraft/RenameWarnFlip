@@ -1,6 +1,6 @@
-# English
+﻿# English
 
-RenameWarnFlip — Copyright © 2026 LingChingicecraft
+Notes about RenameWarnFlip.
 
 ## 1. This project's own code — GPL-3.0-or-later
 
@@ -35,9 +35,9 @@ In other words: a downstream fork must stay open source. That is a consequence o
 
 ---
 
-# 中文
+# 简体中文
 
-RenameWarnFlip —— 版权所有 © 2026 LingChingicecraft
+RenameWarnFlip 的相关注意事项。
 
 ## 1. 本项目自己的代码 —— GPL-3.0-or-later
 
@@ -74,7 +74,7 @@ RenameWarnFlip 的源代码是自由软件，适用 **GNU 通用公共许可证�
 
 # 日本語
 
-RenameWarnFlip — Copyright © 2026 LingChingicecraft
+RenameWarnFlip に関する注意事項。
 
 ## 1. 本プロジェクト自身のコード —— GPL-3.0-or-later
 
