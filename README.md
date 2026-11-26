@@ -121,7 +121,7 @@ WPF cannot be trimmed on .NET 8, so this is close to the floor.
 
 All twelve are translated in full, error messages and status strings included. Terminology follows each language's official Windows localisation — German `Umbenennen`, Japanese `名前の変更`, Russian `Проводник`, for example.
 
-All three Chinese variants are terminology-checked. 香港繁體 and 台灣繁體 differ from 简体中文 in script and local usage, not in language, so there is no separate word list — the same terms, adjusted per region.
+All three Chinese variants share one set of terms; what changes is the script (simplified or traditional) and a handful of regional words. 香港繁體 is 台灣繁體 with a few words swapped, not a separate job.
 
 The English terminology is Microsoft's own wording, and the prose was written directly: there is no translation layer to get wrong.
 
@@ -294,7 +294,7 @@ WPF 在 .NET 8 不支持裁剪，所以这个体积基本是地板。
 
 十二种语言均为全量翻译，包含全部错误提示与状态文案。术语对齐各语言 Windows 的官方本地化用词——例如德语用 `Umbenennen`、日语用 `名前の変更`、俄语用 `Проводник`。
 
-三种中文都经过术语校对。港繁与台繁的差别在文字与用语习惯，不在语言本身，所以没有另立一套词表，只按地区改字改词。
+三种中文共用一套术语，差别只在字形（简体／繁体）和少数地区用词。港繁就是在台繁的基础上换掉几个词，没有重做一份。
 
 English 的术语就是微软英文原文，正文也是直接撰写的——没有「翻译」这一层，也就没有译错的空间。
 
@@ -467,7 +467,7 @@ WPF は .NET 8 ではトリミングできないので、このサイズはほ�
 
 十二言語とも全文を翻訳しており、エラー メッセージとステータス文言もすべて含みます。用語は各言語の Windows の公式ローカライズに合わせています——たとえばドイツ語なら `Umbenennen`、日本語なら `名前の変更`、ロシア語なら `Проводник` です。
 
-中国語の三種はいずれも用語を確認済みです。香港繁体字と台湾繁体字の違いは文字と地域の言い回しだけで、言語そのものが違うわけではないため、別の用語表は作らず、地域ごとに語を置き換えています。
+中国語の三種は同じ用語表を共有していて、違うのは文字（簡体字／繁体字）と地域によるいくつかの語だけです。香港繁体字は台湾繁体字のいくつかの語を差し替えたもので、別途作り直したものではありません。
 
 英語の用語はマイクロソフトの英語原文そのもので、本文も直接書いています。翻訳という工程がない以上、訳し間違える余地もありません。
 
