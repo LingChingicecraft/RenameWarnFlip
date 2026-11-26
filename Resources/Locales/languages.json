@@ -12,6 +12,9 @@
     { "code": "pt", "name": "Português (Brasil)" },
     { "code": "es", "name": "Español (Latinoamérica)" },
     { "code": "uk", "name": "Українська" },
-    { "code": "tr", "name": "Türkçe" }
+    { "code": "tr", "name": "Türkçe" },
+    { "code": "pl", "name": "Polski" },
+    { "code": "it", "name": "Italiano" },
+    { "code": "id", "name": "Bahasa Indonesia" }
   ]
 }
