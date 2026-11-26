@@ -95,6 +95,11 @@ internal static class RenameService
     /// <summary>
     /// Windows 把纯大小写差异视为「同一个名字」，直接 Move 会报已存在，
     /// 必须经一个临时名中转两步。
+    ///
+    /// 两次比较都必须是 Ordinal 系列，不能用 ToLower/ToUpper 代替：
+    /// 土耳其语区域性下 "I".ToLower() 得到的是 "ı"（无点），".ICO" 会被折成 ".ıco"，
+    /// 于是「只改大小写」会被误判成「改了名字」，走错分支。
+    /// 用户用不用土耳其语界面无关——只要他的 Windows 区域性设成 tr-TR，这段代码就会在 tr-TR 下跑。
     /// </summary>
     private static bool IsCaseOnlyChange(string oldPath, string newPath) =>
         !string.Equals(oldPath, newPath, StringComparison.Ordinal)

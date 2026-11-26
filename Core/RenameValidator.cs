@@ -19,6 +19,11 @@ internal static class RenameValidator
 {
     private const int MaxNameLength = 255;
 
+    /// <summary>
+    /// 系统保留名（CON、PRN、NUL…）。必须用 OrdinalIgnoreCase：
+    /// 保留名判定本身不分大小写，而 Ordinal 比较不受用户区域性影响——
+    /// 若改用 ToLower() 后比较，土耳其语区域性下 "CON" 仍对，但 "INI"、"ICO" 这类会被折错。
+    /// </summary>
     private static readonly HashSet<string> ReservedNames = new(StringComparer.OrdinalIgnoreCase)
     {
         "CON", "PRN", "AUX", "NUL",

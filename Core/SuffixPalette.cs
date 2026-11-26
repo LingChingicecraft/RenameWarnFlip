@@ -1,4 +1,4 @@
-namespace WarnFlip.Core;
+﻿namespace WarnFlip.Core;
 
 /// <summary>
 /// 后缀列表的规范化与去重。纯逻辑，不持有列表本身。
@@ -30,6 +30,9 @@ internal static class SuffixPalette
 
     /// <summary>
     /// 是否已存在同名条目（不区分大小写，避免出现肉眼看不出区别的两项）。
+    ///
+    /// OrdinalIgnoreCase 是硬要求：换成 ToLower() 再比，土耳其语区域性下
+    /// ".ICO" 会折成 ".ıco"，于是 ".ICO" 与 ".ico" 被判成两项不同的后缀。
     /// </summary>
     public static bool Contains(IEnumerable<string> items, string candidate) =>
         items.Any(item => string.Equals(item, candidate, StringComparison.OrdinalIgnoreCase));
