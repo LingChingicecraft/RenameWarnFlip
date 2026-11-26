@@ -27,10 +27,23 @@ namespace WarnFlip.Views;
 /// </summary>
 public partial class SuffixCatalogWindow : Window
 {
+    /// <summary>每批渲染多少条。太大会卡一帧，太小会拖长总时间。</summary>
+    private const int RenderChunkSize = 60;
+
     private readonly IReadOnlyList<CatalogCategory> _categories;
 
     /// <summary>当前显示的条目。筛选变化时才重建；条目状态变化就地更新。</summary>
     private readonly ObservableCollection<CatalogItem> _shown = new();
+
+    /// <summary>待渲染的完整结果。分块追加，避免一次性造出上千个容器。</summary>
+    private List<CatalogItem> _pending = new();
+    private int _pendingIndex;
+
+    /// <summary>每次刷新递增；旧批次看到代号变了就自行放弃，防止快速切换时串台。</summary>
+    private int _renderGeneration;
+
+    /// <summary>单个条目的平均高度，用来估算还没渲染的那部分要占多高。首次布局后测得。</summary>
+    private double _itemHeight;
 
     /// <summary>当前选中的分类 id；null 表示「全部」。</summary>
     private string? _selectedId;
@@ -102,6 +115,10 @@ public partial class SuffixCatalogWindow : Window
 
         foreach (var item in _shown)
             item.Added = existing.Contains(item.Text, StringComparer.OrdinalIgnoreCase);
+
+        // 还没渲染出来的批次也要跟上，否则分块追加时状态是旧的
+        foreach (var item in _pending)
+            item.Added = existing.Contains(item.Text, StringComparer.OrdinalIgnoreCase);
     }
 
     private void BuildCategoryList()
@@ -114,7 +131,10 @@ public partial class SuffixCatalogWindow : Window
         entries.AddRange(_categories.Select(category => new CategoryEntry(category.Id, category.Name)));
 
         CategoryList.ItemsSource = entries;
-        CategoryList.SelectedIndex = 0;
+
+        // 不默认停在「全部」：那是 975 条的最坏情况。先落到第一个真实分类，
+        // 让窗口一出现就是可用的内容，「全部」点一下就有。
+        CategoryList.SelectedIndex = entries.Count > 1 ? 1 : 0;
     }
 
     private void Refresh()
@@ -131,18 +151,83 @@ public partial class SuffixCatalogWindow : Window
 
         var existing = CurrentSuffixes?.Invoke() ?? Array.Empty<string>();
 
-        _shown.Clear();
-
-        foreach (var text in items)
-        {
-            _shown.Add(new CatalogItem(text)
+        _pending = items
+            .Select(text => new CatalogItem(text)
             {
                 Added = existing.Contains(text, StringComparer.OrdinalIgnoreCase),
-            });
+            })
+            .ToList();
+
+        _pendingIndex = 0;
+        _itemHeight = 0;
+        _shown.Clear();
+        FillSpacer.Height = 0;
+
+        // 计数与空状态按「找到多少」显示，不等渲染完——
+        // 分块填充期间数字应该是对的，不能一边填一边变
+        CountText.Text = string.Format(LocalizationService.Get("CatalogResultCount"), _pending.Count);
+        EmptyHint.Visibility = _pending.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+        _renderGeneration++;
+        RenderNextChunk(_renderGeneration);
+    }
+
+    /// <summary>
+    /// 每次只造一批容器，剩下的交给 Background 优先级：
+    /// 界面在批次之间可以处理输入与重绘，不会整窗冻结。
+    /// </summary>
+    private void RenderNextChunk(int generation)
+    {
+        // 不要用 IsLoaded 判断：首次 Refresh 发生在窗口显示之前，那时它还是 false，
+        // 首批渲染会被自己挡掉。取消靠 OnClosed 递增代号。
+        if (generation != _renderGeneration)
+            return;
+
+        var end = Math.Min(_pendingIndex + RenderChunkSize, _pending.Count);
+
+        for (; _pendingIndex < end; _pendingIndex++)
+            _shown.Add(_pending[_pendingIndex]);
+
+        UpdateSpacer();
+
+        if (_pendingIndex < _pending.Count)
+        {
+            Dispatcher.BeginInvoke(
+                System.Windows.Threading.DispatcherPriority.Background,
+                new Action(() => RenderNextChunk(generation)));
+        }
+    }
+
+    /// <summary>
+    /// 用占位块把「还没渲染的部分」的高度先撑起来。
+    /// 这样滚动条总长度在填充过程中基本不变，不会一批一缩。
+    /// </summary>
+    private void UpdateSpacer()
+    {
+        var remaining = _pending.Count - _pendingIndex;
+
+        if (remaining <= 0 || _shown.Count == 0)
+        {
+            FillSpacer.Height = 0;
+            return;
         }
 
-        CountText.Text = string.Format(LocalizationService.Get("CatalogResultCount"), _shown.Count);
-        EmptyHint.Visibility = _shown.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (_itemHeight <= 0)
+        {
+            // 条目还没量过：等这一帧布局完成再取平均高度
+            Dispatcher.BeginInvoke(
+                System.Windows.Threading.DispatcherPriority.Render,
+                new Action(() =>
+                {
+                    if (_shown.Count > 0 && ItemHost.ActualHeight > 0)
+                        _itemHeight = ItemHost.ActualHeight / _shown.Count;
+
+                    UpdateSpacer();
+                }));
+            return;
+        }
+
+        FillSpacer.Height = Math.Max(0, _itemHeight * remaining);
     }
 
     private void Chip_Click(object sender, RoutedEventArgs e)
@@ -180,6 +265,14 @@ public partial class SuffixCatalogWindow : Window
     }
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
+
+    protected override void OnClosed(EventArgs e)
+    {
+        // 关窗后剩余批次自行作废，不再往已销毁的控件里塞条目
+        _renderGeneration++;
+
+        base.OnClosed(e);
+    }
 
     protected override void OnSourceInitialized(EventArgs e)
     {
