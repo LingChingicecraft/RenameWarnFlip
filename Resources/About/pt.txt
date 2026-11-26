@@ -1,0 +1,7 @@
+Uma ferramenta portátil para Windows. Dá a você um arquivo com qualquer nome e extensão, direto do Explorador de Arquivos.
+
+O menu “Novo” do Explorador é um conjunto fechado: só aparecem os tipos registrados no registro do Windows. O que você precisa é de um conjunto aberto — hoje .cs, amanhã .tex, depois de amanhã um Dockerfile sem extensão nenhuma. Então resta um caminho: criar um documento de texto, renomear, apagar o .txt. E cada renomeação custa um aviso “isso pode tornar o arquivo inutilizável”.
+
+Esta ferramenta faz esse passo por você: renomear a extensão não abre confirmação, um arquivo vazio é criado ao lado da seleção, e as extensões frequentes ficam em uma linha, aplicadas com um clique.
+
+Não altera o registro, não se injeta no Explorador, não instala driver e não faz hook em API do sistema. Não precisa instalar: apagar a pasta é a desinstalação.

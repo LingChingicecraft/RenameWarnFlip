@@ -1,0 +1,60 @@
+【O que esta ferramenta faz】
+Três ações:
+- Renomear: trocar a extensão sem o aviso “isso pode tornar o arquivo inutilizável”
+- Criar arquivo vazio: bem ao lado do que está selecionado
+- Extensões frequentes: uma linha sua, um clique aplica a extensão ao campo atual
+Sem escrita no registro, sem serviço em segundo plano. Fechar a janela encerra; apagar a pasta desinstala.
+
+【Primeira vez】
+1. Selecione um arquivo ou uma pasta no Explorador de Arquivos
+2. Volte a esta janela ou pressione Alt+/ para chamá-la
+3. Clique no campo, digite o novo nome, pressione Enter
+O que estiver selecionado é o que será tratado. A linha no topo da janela mostra o alvo atual.
+
+【Os dois campos】
+- Renomear: muda o nome do arquivo existente
+- Novo: cria um arquivo vazio no local de destino, com o nome que você digitar
+A barra vertical à esquerda indica qual linha está ativa. Enquanto nenhuma foi clicada, a barra de título lembra de escolher uma.
+Quando a janela perde o foco, a barra fica mais clara: é só uma pista visual, o alvo não se perdeu.
+
+【A linha vertical do meio pode ser arrastada】
+À esquerda o caminho e os dois campos, à direita os três botões, e a linha fina entre eles não é decoração.
+O cursor vira seta de duas pontas, a linha engrossa e muda de cor; arraste e os dois lados crescem ou encolhem juntos.
+Se um rótulo longo não cabe no botão da direita, arraste para a esquerda. O arrasto para na largura mínima de cada lado, o campo nunca desaparece.
+A proporção escolhida é lembrada e continua valendo na próxima abertura.
+
+【Extensões frequentes】
+- Clique em um rótulo: escreve no campo atual, sem renomear na hora
+- Outro clique: substitui o final (a.md e .cs dá a.cs, não a.md.cs)
+- Clique em +: adiciona a sua própria extensão; clique com o botão direito no rótulo para excluir
+- Nada vem preenchido, porque ninguém sabe quais extensões você usa
+Só existem duas formas de confirmar: Enter no campo ou o botão da direita.
+
+【O que acontece antes de confirmar】
+- A seleção no Explorador é lida de novo, e a ação usa o caminho do momento
+- Nome inválido (caracteres proibidos, nome reservado do sistema, espaço ou ponto no fim) é recusado com o motivo
+- Um alvo existente nunca é sobrescrito: você é convidado a escolher outro nome
+
+【Alt+/ e sempre visível】
+Marcar “Sempre visível” mantém a janela e deixa o Alt+/ disponível a qualquer momento; desmarcar desliga as duas coisas.
+Se o Alt+/ já estiver em uso por outro programa, isso é dito claramente, sem fingir que o atalho funciona.
+
+【Configurações avançadas】
+- Intervalo de atualização: de quanto em quanto tempo a seleção é verificada no Explorador. O padrão é “Recomendado (equilibrado)”; valores menores reagem mais rápido e gastam um pouco mais (na prática você não sente)
+- Tema: claro ou escuro, escolhido à mão, sem seguir o sistema
+
+【Onde olhar quando algo falha】
+- A mensagem de uma linha aparece na barra de status, no rodapé da janela
+- O detalhe fica na pasta logs ao lado do RenameWarnFlip.exe, um arquivo por dia, mantido por 7 dias
+
+【Limitações conhecidas】
+- Só o primeiro item selecionado é tratado; seleção múltipla é avisada
+- Até hoje só foi testado em Windows 11 de 64 bits
+- Sem integração ao menu de contexto e sem substituir o Explorador
+
+【Por que não há menu de contexto】
+Porque isso exigiria escrever no registro ou se injetar no Explorador. Esta ferramenta mexe nos seus arquivos: ela não pode ser também uma segunda fonte de risco.
+
+【Referência de extensões】
+À direita de “Extensões frequentes:” há “Referência”. Ela abre a lista completa: navegue por categoria à esquerda, pesquise no topo — um trecho como psd já filtra.
+A lista é só referência: não é predefinição nem importação automática. Achou algo útil, adicione você mesmo à linha.
