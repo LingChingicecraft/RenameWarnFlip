@@ -1,0 +1,7 @@
+A small portable tool for Windows. It gives you a file with any name and extension you want, straight from File Explorer.
+
+Explorer's New menu is a closed set: only the types registered in the registry show up. What you need is an open set — today .cs, tomorrow .tex, the day after a Dockerfile with no extension at all. That leaves one workaround: create a text document, rename it, delete the .txt. And that rename costs you a "this may make the file unusable" confirmation every single time.
+
+This tool does that one step for you. Renaming an extension comes with no prompt, an empty file can be created next to whatever is selected, and frequently used extensions can be kept in a row and applied with one click.
+
+It does not write to the registry, does not inject into Explorer, installs no driver, and hooks no system API. There is nothing to install: delete the folder and it is gone.
