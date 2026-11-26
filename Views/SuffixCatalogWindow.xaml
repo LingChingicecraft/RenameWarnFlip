@@ -38,14 +38,16 @@
 
         <Grid Grid.Row="1" Margin="0,12,0,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="225" />
-                <ColumnDefinition Width="*" />
+                <!-- 分类栏宽度可拖动。默认 225，夹在 140 与「窗口宽度 - 200」之间，
+                     保证条目区永远留得下 200 px，不会把右侧挤没 -->
+                <ColumnDefinition x:Name="CategoryColumn" Width="225" MinWidth="140" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" MinWidth="200" />
             </Grid.ColumnDefinitions>
 
             <!-- 侧栏：默认 ListBox 用系统蓝，和本应用的主题不一致，所以整块换掉模板 -->
             <ListBox x:Name="CategoryList"
                      Grid.Column="0"
-                     Margin="0,0,12,0"
                      BorderThickness="0"
                      Background="Transparent"
                      Foreground="{DynamicResource TextBrush}"
@@ -90,7 +92,32 @@
                 </ListBox.ItemContainerStyle>
             </ListBox>
 
-            <Grid Grid.Column="1">
+            <Thumb Grid.Column="1"
+                   x:Name="CategorySplitter"
+                   Width="9"
+                   Cursor="SizeWE"
+                   VerticalAlignment="Stretch"
+                   DragDelta="CategorySplitter_DragDelta">
+                <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border Background="Transparent">
+                            <Border x:Name="Line"
+                                    Width="1"
+                                    HorizontalAlignment="Center"
+                                    Background="{DynamicResource SplitterBrush}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Line" Property="Width" Value="2" />
+                                <Setter TargetName="Line" Property="Background"
+                                        Value="{DynamicResource SplitterHoverBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+            <Grid Grid.Column="2">
                 <ScrollViewer AutomationProperties.AutomationId="CatalogScroll"
                               VerticalScrollBarVisibility="Auto"
                               HorizontalScrollBarVisibility="Disabled">

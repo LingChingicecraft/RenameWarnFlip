@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using WarnFlip.Catalog;
@@ -264,6 +265,24 @@ public partial class SuffixCatalogWindow : Window
         Refresh();
     }
 
+    // ============ 分类栏拖动 ============
+
+    /// <summary>分类栏最小宽度；再小分类名就没法看了。</summary>
+    private const double CategoryMinWidth = 140;
+
+    /// <summary>条目区至少留这么宽，否则一拖动就把右侧挤没。</summary>
+    private const double ItemsMinWidth = 200;
+
+    private void CategorySplitter_DragDelta(object sender, DragDeltaEventArgs e)
+    {
+        if (double.IsNaN(CategoryColumn.ActualWidth))
+            return;
+
+        var max = Math.Max(CategoryMinWidth, ActualWidth - ItemsMinWidth - 40);
+        var next = Math.Clamp(CategoryColumn.ActualWidth + e.HorizontalChange, CategoryMinWidth, max);
+
+        CategoryColumn.Width = new GridLength(next);
+    }
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
     protected override void OnClosed(EventArgs e)
