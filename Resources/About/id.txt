@@ -1,0 +1,7 @@
+Alat portabel kecil untuk Windows. Memberi Anda berkas dengan nama dan ekstensi apa pun, langsung dari File Explorer.
+
+Menu “Baru” di File Explorer adalah himpunan tertutup: hanya jenis yang terdaftar di registri yang muncul. Yang Anda butuhkan adalah himpunan terbuka — hari ini .cs, besok .tex, lusa Dockerfile tanpa ekstensi sama sekali. Jadi tersisa satu cara: buat dokumen teks, ganti namanya, hapus .txt. Dan setiap penggantian nama itu menuntut konfirmasi “berkas mungkin tidak dapat digunakan lagi”.
+
+Alat ini melakukan langkah itu untuk Anda: mengganti ekstensi tidak memunculkan konfirmasi, berkas kosong dibuat di sebelah pilihan, dan ekstensi yang sering dipakai tersimpan dalam satu baris dan diterapkan dengan satu klik.
+
+Tidak menulis registri, tidak menyuntik ke File Explorer, tidak memasang driver, dan tidak mencegat API sistem. Tidak perlu memasang: menghapus foldernya berarti menghapus programnya.

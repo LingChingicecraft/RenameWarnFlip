@@ -1,0 +1,60 @@
+【Apa yang dilakukan alat ini】
+Tiga tindakan:
+- Ganti nama: mengganti ekstensi tanpa konfirmasi “berkas mungkin tidak dapat digunakan lagi”
+- Buat berkas kosong: tepat di sebelah item yang dipilih
+- Ekstensi yang sering dipakai: satu baris milik Anda, satu klik memasukkannya ke kolom saat ini
+Tanpa menulis registri, tanpa layanan latar belakang. Menutup jendela berarti keluar; menghapus folder berarti menghapus program.
+
+【Pertama kali】
+1. Pilih berkas atau folder di File Explorer
+2. Kembali ke jendela ini, atau tekan Alt+/ untuk memanggilnya
+3. Klik kolomnya, ketik nama baru, tekan Enter
+Apa pun yang dipilih, itulah yang diproses. Baris di atas jendela menunjukkan target saat ini.
+
+【Dua kolom】
+- Ganti nama: mengubah nama berkas yang sudah ada
+- Baru: membuat berkas kosong di lokasi tujuan, namanya Anda tulis sendiri
+Bar mana yang aktif ditunjukkan garis vertikal di kiri. Selama belum ada yang diklik, bilah judul mengingatkan untuk memilih dulu.
+Saat jendela kehilangan fokus, garis itu memudar: hanya petunjuk visual, targetnya tidak hilang.
+
+【Garis vertikal di tengah bisa diseret】
+Kiri berisi jalur dan dua kolom, kanan tiga tombol, dan garis tipis di antaranya bukan hiasan.
+Kursor di atasnya berubah menjadi panah dua arah, garisnya menebal dan berubah warna; saat diseret, kedua sisi melebar atau menyempit bersama.
+Kalau label panjang tidak muat di tombol kanan, seret ke kiri. Penyeretan berhenti di lebar minimum masing-masing sisi, jadi kolomnya tidak akan lenyap.
+Perbandingan yang Anda atur diingat dan tetap sama saat dibuka lagi.
+
+【Ekstensi yang sering dipakai】
+- Klik label: menulis ke kolom saat ini, belum mengganti nama
+- Klik sekali lagi: mengganti bagian akhir (a.md lalu .cs menghasilkan a.cs, bukan a.md.cs)
+- Klik +: menambah ekstensi sendiri; klik kanan pada label untuk menghapusnya
+- Tidak ada yang diisi di awal, karena tidak ada yang tahu ekstensi apa yang Anda pakai
+Hanya ada dua cara memastikan: Enter di kolom, atau tombol di kanan.
+
+【Apa yang terjadi sebelum dipastikan】
+- Pilihan di File Explorer dibaca ulang, dan tindakan memakai jalur pada saat itu
+- Nama tidak valid (karakter terlarang, nama yang dicadangkan sistem, spasi atau titik di akhir) ditolak dengan alasannya
+- Target yang sudah ada tidak pernah ditimpa: Anda diminta memilih nama lain
+
+【Alt+/ dan selalu di atas】
+Mencoret “Selalu di atas” membuat jendela tetap ada dan Alt+/ bisa dipakai kapan saja; mencopot coretannya mematikan keduanya.
+Kalau Alt+/ sudah dipakai program lain, hal itu dikatakan terus terang, bukan berpura-pura pintasan itu berfungsi.
+
+【Pengaturan lanjutan】
+- Interval penyegaran: seberapa sering pilihan di File Explorer diperiksa. Bawaannya “Disarankan (seimbang)”; makin kecil nilainya, makin cepat reaksinya dan sedikit lebih boros daya (dalam praktik tidak terasa)
+- Tema: terang atau gelap, dipilih manual, tidak mengikuti sistem
+
+【Ke mana melihat kalau ada masalah】
+- Pesan satu baris muncul di bilah status di bawah jendela
+- Rinciannya ada di folder logs di sebelah RenameWarnFlip.exe, satu berkas per hari, disimpan 7 hari
+
+【Batasan yang diketahui】
+- Hanya item pertama yang dipilih yang diproses; pemilihan banyak akan diberitahukan
+- Sejauh ini baru diuji pada Windows 11 64-bit
+- Tidak terpasang di menu klik kanan, dan tidak menggantikan File Explorer
+
+【Mengapa tidak ada menu klik kanan】
+Karena itu berarti menulis ke registri atau menyuntik ke File Explorer. Alat ini menyentuh berkas Anda: ia tidak bisa sekaligus menjadi sumber risiko kedua.
+
+【Referensi ekstensi】
+Di kanan “Ekstensi yang sering dipakai:” ada “Referensi”. Membuka daftar lengkap: telusuri per kategori di kiri, cari di atas — potongan seperti psd sudah menyaring.
+Daftar itu hanya referensi: bukan prasetel dan bukan impor otomatis. Kalau ada yang cocok, tambahkan sendiri ke barisnya.
