@@ -121,16 +121,13 @@ WPF cannot be trimmed on .NET 8, so this is close to the floor.
 
 All twelve are translated in full, error messages and status strings included. Terminology follows each language's official Windows localisation — German `Umbenennen`, Japanese `名前の変更`, Russian `Проводник`, for example.
 
-Where each one stands:
+All three Chinese variants are terminology-checked. 香港繁體 and 台灣繁體 differ from 简体中文 in script and local usage, not in language, so there is no separate word list — the same terms, adjusted per region.
 
-| Language | Status |
-|---|---|
-| 简体中文 · 繁體中文（香港） · 繁體中文（台灣） | native language of the author |
-| English | the terminology is Microsoft's own English, and the prose was written directly — there is no translation layer |
-| 日本語 | reviewed by an advanced learner (JLPT N1 in 2018, several years living in Japan) |
-| Français · Deutsch · Русский · Português · Español · Українська · Türkçe | terminology aligned with Windows, **not yet read through by a native speaker** |
+The English terminology is Microsoft's own wording, and the prose was written directly: there is no translation layer to get wrong.
 
-If one of those seven reads awkwardly, open an issue or edit the JSON under `Resources/Locales/` directly.
+日本語 was reviewed by an advanced learner (JLPT N1 in 2018, several years living in Japan).
+
+The remaining seven — French, German, Russian, Portuguese, Spanish, Ukrainian, Turkish — have their terminology aligned with the official Windows localisation, but **have not been read through by a native speaker yet**. If one of them reads awkwardly, open an issue or edit the JSON under `Resources/Locales/` directly.
 
 The multilingual structure was there from day one, for a practical reason: once UI strings are scattered across windows, retrofitting them costs far more than pulling them out up front. Adding a language = one `xx.json` plus one line in `languages.json`, **no code changes**.
 
@@ -297,16 +294,13 @@ WPF 在 .NET 8 不支持裁剪，所以这个体积基本是地板。
 
 十二种语言均为全量翻译，包含全部错误提示与状态文案。术语对齐各语言 Windows 的官方本地化用词——例如德语用 `Umbenennen`、日语用 `名前の変更`、俄语用 `Проводник`。
 
-每一步都说明白：
+三种中文都经过术语校对。港繁与台繁的差别在文字与用语习惯，不在语言本身，所以没有另立一套词表，只按地区改字改词。
 
-| 语言 | 情况 |
-|---|---|
-| 简体中文 · 繁體中文（香港） · 繁體中文（台灣） | 作者母语 |
-| English | 术语就是微软英文原文，正文为直接撰写——本来就没有「翻译」这一层 |
-| 日本語 | 经一位高级习得者校对（2018 年通过 JLPT N1，在日本生活多年） |
-| Français · Deutsch · Русский · Português · Español · Українська · Türkçe | 术语对齐 Windows 官方本地化，**尚未经母语者通读** |
+English 的术语就是微软英文原文，正文也是直接撰写的——没有「翻译」这一层，也就没有译错的空间。
 
-后七种读着不自然的话，欢迎提 issue，或直接改 `Resources/Locales/` 下的 JSON。
+日本語经一位高级习得者校对（2018 年通过 JLPT N1，在日本生活多年）。
+
+其余七种——法语、德语、俄语、葡语、西语、乌克兰语、土耳其语——术语已对齐 Windows 官方本地化，但**尚未经母语者通读**。读着不自然的话，欢迎提 issue，或直接改 `Resources/Locales/` 下的 JSON。
 
 多语言结构是第一天就搭好的，原因很实际：界面文案一旦散落在各个窗口里，后补的代价远高于一开始就抽出来。加一门语言 = 放一个 `xx.json` + 在 `languages.json` 里加一行，**不需要改代码**。
 
@@ -473,16 +467,13 @@ WPF は .NET 8 ではトリミングできないので、このサイズはほ�
 
 十二言語とも全文を翻訳しており、エラー メッセージとステータス文言もすべて含みます。用語は各言語の Windows の公式ローカライズに合わせています——たとえばドイツ語なら `Umbenennen`、日本語なら `名前の変更`、ロシア語なら `Проводник` です。
 
-それぞれの状況は次のとおりです：
+中国語の三種はいずれも用語を確認済みです。香港繁体字と台湾繁体字の違いは文字と地域の言い回しだけで、言語そのものが違うわけではないため、別の用語表は作らず、地域ごとに語を置き換えています。
 
-| 言語 | 状況 |
-|---|---|
-| 简体中文 · 繁體中文（香港） · 繁體中文（台灣） | 作者の母語 |
-| English | 用語はマイクロソフトの英語原文そのもの。本文も直接書いており、翻訳という工程がありません |
-| 日本語 | 上級学習者による校正済み（2018 年に JLPT N1 合格、日本在住歴あり） |
-| Français · Deutsch · Русский · Português · Español · Українська · Türkçe | Windows の公式ローカライズに合わせた用語を使用。**母語話者による通読校正は未実施** |
+英語の用語はマイクロソフトの英語原文そのもので、本文も直接書いています。翻訳という工程がない以上、訳し間違える余地もありません。
 
-この七言語について不自然な言い回しがあれば、issue を立てるか、`Resources/Locales/` の JSON を直接直してください。
+日本語は上級学習者による校正済みです（2018 年に JLPT N1 合格、日本在住歴あり）。
+
+残りの七言語——フランス語、ドイツ語、ロシア語、ポルトガル語、スペイン語、ウクライナ語、トルコ語——は、用語を Windows の公式ローカライズに合わせてありますが、**母語話者による通読校正はまだ受けていません**。不自然な言い回しがあれば、issue を立てるか、`Resources/Locales/` の JSON を直接直してください。
 
 多言語の仕組みは初日から用意してありました。理由は実際的で、UI の文言が各ウィンドウに散らばってしまうと、後からまとめる費用が最初に切り出す費用よりずっと高くつくからです。言語を増やすのは `xx.json` を一つ置き、`languages.json` に一行足すだけで、**コードの変更は要りません**。
 
