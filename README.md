@@ -177,7 +177,7 @@ The point is not to restrict people, but to make sure this tool can still be pic
 
 Some files in this project were renamed using this project.
 
-Internal document: [RenameWarnFlip 开发规范文档.md](RenameWarnFlip%20开发规范文档.md) (in Chinese) — published as-is; the plans written in it do not represent future direction.
+Internal document: [RenameWarnFlip 开发规范文档.md](RenameWarnFlip%20开发规范文档.md) (in Chinese) — published as-is, and it does not represent future direction. Version numbers and features that were written but never built may not match the program; where the document disagrees with the current release, the current release wins.
 
 # 简体中文
 
@@ -354,7 +354,7 @@ GPL-3.0-or-later。允许商业使用，但要求分发时提供源码，继任�
 
 本项目开发过程中的部分文件采用本项目进行重命名。
 
-内部文件：[RenameWarnFlip 开发规范文档.md](RenameWarnFlip%20开发规范文档.md)——只是公开出来而已，里面写的计划不代表未来的方向。
+内部文件：[RenameWarnFlip 开发规范文档.md](RenameWarnFlip%20开发规范文档.md)——只是公开出来而已，它不代表未来的方向。文档里的版本号、写了却没做的功能，都可能和实际程序对不上；**凡是与现行版本不符的，一律以现行版本为准**。
 
 # 日本語
 
@@ -531,4 +531,4 @@ GPL-3.0-or-later。商用利用も可能ですが、配布時にはソースの�
 
 このプロジェクトの開発中、一部のファイルはこのプロジェクト自身で名前を変更しました。
 
-内部向けの資料：[RenameWarnFlip 开发规范文档.md](RenameWarnFlip%20开发规范文档.md)（中国語）——ただ公開しているだけで、書かれている計画が今後の方針を示すものではありません。
+内部向けの資料：[RenameWarnFlip 开发规范文档.md](RenameWarnFlip%20开发规范文档.md)（中国語）——ただ公開しているだけで、今後の方針を示すものではありません。文書内のバージョン番号や、書かれているが実装されなかった機能は、実際のプログラムと一致しないことがあります。**現行バージョンと食い違う箇所は、すべて現行バージョンを正とします**。
