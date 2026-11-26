@@ -1,0 +1,7 @@
+Małe, przenośne narzędzie dla Windows. Pozwala uzyskać plik o dowolnej nazwie i dowolnym rozszerzeniu prosto z Eksploratora plików.
+
+Menu „Nowy” w Eksploratorze to zbiór zamknięty: pojawiają się tylko typy zarejestrowane w rejestrze. Potrzebny jest zbiór otwarty — dziś .cs, jutro .tex, pojutrze Dockerfile bez żadnego rozszerzenia. Zostaje więc jedno wyjście: utwórz dokument tekstowy, zmień nazwę, usuń .txt. A ta zmiana nazwy za każdym razem wymaga potwierdzenia „plik może stać się bezużyteczny”.
+
+To narzędzie robi ten krok za Ciebie: zmiana rozszerzenia nie otwiera potwierdzenia, pusty plik powstaje obok zaznaczenia, a częste rozszerzenia trzymają się w jednym rzędzie i nakładają jednym kliknięciem.
+
+Nie zapisuje do rejestru, nie wstrzykuje się do Eksploratora, nie instaluje sterowników ani nie przechwytuje API systemowych. Nie trzeba instalować: usunięcie folderu to odinstalowanie.

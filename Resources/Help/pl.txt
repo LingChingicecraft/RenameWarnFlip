@@ -1,0 +1,60 @@
+【Co robi to narzędzie】
+Trzy działania:
+- Zmień nazwę: zmiana rozszerzenia bez potwierdzenia „plik może stać się bezużyteczny”
+- Utwórz pusty plik: tuż obok zaznaczonego elementu
+- Częste rozszerzenia: własny rząd, jedno kliknięcie przenosi je do bieżącego pola
+Bez zapisu w rejestrze, bez usługi w tle. Zamknięcie okna kończy pracę; usunięcie folderu odinstalowuje.
+
+【Pierwsze uruchomienie】
+1. Zaznacz plik lub folder w Eksploratorze plików
+2. Wróć do tego okna albo przywołaj je przez Alt+/
+3. Kliknij w polu, wpisz nową nazwę, naciśnij Enter
+To, co jest zaznaczone, jest przetwarzane. Wiersz u góry okna pokazuje bieżący cel.
+
+【Dwa pola】
+- Zmień nazwę: zmienia nazwę istniejącego pliku
+- Nowy: tworzy pusty plik w miejscu docelowym, nazwę wpisujesz sam
+Który wiersz jest aktywny, pokazuje pionowy pasek po lewej. Dopóki nie kliknięto żadnego, pasek tytułu przypomina, żeby najpierw wybrać.
+Gdy okno traci fokus, pasek blednie: to tylko wskazówka wizualna, cel nie został utracony.
+
+【Pionową linię na środku można przeciągać】
+Po lewej ścieżka i dwa pola, po prawej trzy przyciski, a cienka linia między nimi nie jest ozdobą.
+Kursor nad nią zmienia się w strzałkę dwukierunkową, linia grubieje i zmienia kolor; przy przeciąganiu obie strony rozszerzają się lub zwężają razem.
+Jeśli długi napis nie mieści się w przycisku po prawej, przeciągnij w lewo. Przeciąganie zatrzymuje się na minimalnej szerokości każdej strony, więc pole nie zniknie.
+Wybierane proporcje są zapamiętywane i zostają przy następnym otwarciu.
+
+【Częste rozszerzenia】
+- Kliknięcie etykiety: wpisuje do bieżącego pola, ale nie zmienia nazwy od razu
+- Kolejne kliknięcie: podmienia końcówkę (a.md, potem .cs daje a.cs, a nie a.md.cs)
+- Kliknięcie +: dodaje własne rozszerzenie; kliknięcie prawym przyciskiem na etykiecie usuwa ją
+- Nic nie jest wpisane na start, bo nikt nie wie, jakich rozszerzeń używasz
+Zatwierdzić można tylko na dwa sposoby: Enter w polu albo przycisk po prawej.
+
+【Co dzieje się przed zatwierdzeniem】
+- Zaznaczenie w Eksploratorze jest czytane ponownie, a działanie używa ścieżki z tej chwili
+- Nieprawidłowa nazwa (znaki zabronione, nazwa zastrzeżona przez system, spacja lub kropka na końcu) jest odrzucana wraz z podaniem przyczyny
+- Istniejący cel nigdy nie jest nadpisywany: pojawia się prośba o inną nazwę
+
+【Alt+/ i „Zawsze na wierzchu”】
+Zaznaczenie „Zawsze na wierzchu” oznacza, że okno zostaje, a Alt+/ jest dostępny w każdej chwili; odznaczenie wyłącza jedno i drugie.
+Jeśli Alt+/ jest już zajęty przez inny program, zostanie to powiedziane wprost, bez udawania, że skrót działa.
+
+【Ustawienia zaawansowane】
+- Interwał odświeżania: jak często sprawdzać zaznaczenie w Eksploratorze. Domyślnie „Zalecane (zrównoważone)”; mniejsza wartość reaguje szybciej i zużywa trochę więcej energii (w praktyce tego nie odczujesz)
+- Motyw: jasny lub ciemny, wybierany ręcznie, nie podąża za systemem
+
+【Gdzie zajrzeć, gdy coś nie działa】
+- Komunikat w jednym wierszu pojawia się na pasku stanu na dole okna
+- Szczegóły są w folderze logs obok RenameWarnFlip.exe, po jednym pliku na dzień, przechowywane 7 dni
+
+【Znane ograniczenia】
+- Przetwarzany jest tylko pierwszy zaznaczony element; przy wielokrotnym zaznaczeniu pojawia się informacja
+- Do tej pory sprawdzono tylko na 64-bitowym Windows 11
+- Brak integracji z menu kontekstowym i brak zastępowania Eksploratora
+
+【Dlaczego nie ma menu kontekstowego】
+Bo wymagałoby to zapisu w rejestrze albo wstrzyknięcia do Eksploratora. To narzędzie dotyka Twoich plików, więc nie może być jednocześnie drugim źródłem ryzyka.
+
+【Wykaz rozszerzeń】
+Po prawej stronie „Częste rozszerzenia:” jest „Wykaz”. Otwiera pełną listę: po lewej przeglądanie według kategorii, u góry wyszukiwanie — wystarczy fragment typu psd, żeby zawęzić.
+Lista jest tylko wykazem: to nie ustawienia domyślne ani automatyczny import. Co pasuje, dodaj sam do rzędu.
