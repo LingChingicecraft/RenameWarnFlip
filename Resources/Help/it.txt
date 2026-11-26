@@ -1,0 +1,60 @@
+【Cosa fa questo strumento】
+Tre azioni:
+- Rinomina: cambiare l'estensione senza la conferma «potrebbe rendere il file inutilizzabile»
+- Crea file vuoto: subito accanto all'elemento selezionato
+- Estensioni frequenti: una riga tua, un clic la applica al campo attuale
+Nessuna scrittura nel registro, nessun servizio in background. Chiudere la finestra equivale a uscire; eliminare la cartella equivale a disinstallare.
+
+【Primo avvio】
+1. Seleziona un file o una cartella in Esplora file
+2. Torna a questa finestra, o premi Alt+/ per richiamarla
+3. Clicca nel campo, scrivi il nuovo nome, premi Invio
+Quello che selezioni è quello che viene elaborato. La riga in alto nella finestra mostra il bersaglio attuale.
+
+【I due campi】
+- Rinomina: cambia il nome del file esistente
+- Nuovo: crea un file vuoto nella posizione di destinazione, con il nome che scrivi
+La barra verticale a sinistra indica quale riga è attiva. Finché non hai cliccato nessuna delle due, la barra del titolo ti ricorda di sceglierne una.
+Quando la finestra perde il fuoco, la barra sbiadisce: è solo un indizio visivo, il bersaglio non è perso.
+
+【La linea verticale al centro si può trascinare】
+A sinistra il percorso e i due campi, a destra i tre pulsanti, e la linea sottile in mezzo non è decorazione.
+Il cursore sopra diventa una freccia a due punte, la linea si ispessisce e cambia colore; trascinando, i due lati si allargano o si restringono insieme.
+Se un'etichetta lunga non entra nel pulsante a destra, trascina verso sinistra. Il trascinamento si ferma alla larghezza minima di ciascun lato, quindi il campo non sparisce.
+La proporzione scelta viene ricordata e resta la stessa alla prossima apertura.
+
+【Estensioni frequenti】
+- Clic su un'etichetta: la scrive nel campo attuale, senza rinominare subito
+- Un altro clic: sostituisce la coda (a.md e poi .cs dà a.cs, non a.md.cs)
+- Clic su +: aggiunge un'estensione tua; clic destro sull'etichetta per eliminarla
+- Nulla è precaricato, perché nessuno sa quali estensioni usi
+Ci sono solo due modi per confermare: Invio nel campo oppure il pulsante a destra.
+
+【Cosa succede prima di confermare】
+- La selezione in Esplora file viene riletta, e l'azione usa il percorso di quel momento
+- Un nome non valido (caratteri vietati, nome riservato dal sistema, spazio o punto finale) viene rifiutato con il motivo
+- Una destinazione già esistente non viene mai sovrascritta: ti viene chiesto un altro nome
+
+【Alt+/ e sempre in primo piano】
+Selezionando «Sempre in primo piano» la finestra resta e Alt+/ è disponibile in qualsiasi momento; deselezionando si spengono entrambe le cose.
+Se Alt+/ è già occupato da un altro programma, te lo dice chiaramente, senza fingere che la scorciatoia funzioni.
+
+【Impostazioni avanzate】
+- Intervallo di aggiornamento: ogni quanto viene controllata la selezione in Esplora file. Il valore predefinito è «Consigliato (bilanciato)»; più basso è, più rapida è la reazione e un po' maggiore il consumo (in pratica non si nota)
+- Tema: chiaro o scuro, scelto a mano, non segue il sistema
+
+【Dove guardare quando qualcosa non va】
+- Il messaggio su una riga appare nella barra di stato, in fondo alla finestra
+- Il dettaglio è nella cartella logs accanto a RenameWarnFlip.exe, un file al giorno, conservati 7 giorni
+
+【Limiti noti】
+- Viene elaborato solo il primo elemento selezionato; la selezione multipla viene segnalata
+- Finora è stato provato solo su Windows 11 a 64 bit
+- Nessuna integrazione nel menu contestuale e nessuna sostituzione di Esplora file
+
+【Perché non c'è il menu contestuale】
+Perché servirebbe scrivere nel registro o iniettarsi in Esplora file. Questo strumento tocca i tuoi file: non può essere anche una seconda fonte di rischio.
+
+【Riferimento estensioni】
+A destra di «Estensioni frequenti:» c'è «Riferimento». Apre l'elenco completo: sfoglia per categoria a sinistra, cerca in alto — basta un frammento come psd per filtrare.
+L'elenco è solo un riferimento: non è un valore predefinito né un'importazione automatica. Se qualcosa ti serve, aggiungilo tu alla riga.

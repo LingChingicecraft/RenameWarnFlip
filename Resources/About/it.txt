@@ -1,0 +1,7 @@
+Un piccolo strumento portatile per Windows. Ti dà un file con qualsiasi nome ed estensione, direttamente da Esplora file.
+
+Il menu «Nuovo» di Esplora file è un insieme chiuso: compaiono solo i tipi registrati nel registro di sistema. Quello che serve è un insieme aperto — oggi .cs, domani .tex, dopodomani un Dockerfile senza alcuna estensione. Resta quindi una sola strada: crea un documento di testo, rinominalo, elimina il .txt. E ogni rinomina costa una conferma «potrebbe rendere il file inutilizzabile».
+
+Questo strumento fa quel passo al posto tuo: rinominare l'estensione non apre conferme, un file vuoto viene creato accanto alla selezione, e le estensioni frequenti restano su una riga e si applicano con un clic.
+
+Non scrive nel registro, non si inietta in Esplora file, non installa driver e non intercetta API di sistema. Non serve installare: eliminare la cartella equivale a disinstallare.
