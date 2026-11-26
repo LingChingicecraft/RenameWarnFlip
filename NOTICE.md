@@ -1,4 +1,8 @@
-﻿# English
+﻿# NOTICE
+
+# [English](#English) [简体中文](#简体中文) [日本語](#日本語)
+
+# English
 
 Notes about RenameWarnFlip.
 
