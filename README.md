@@ -106,7 +106,7 @@ Very little of that belongs to this project:
 | Component | Size |
 |---|---|
 | The program itself (`RenameWarnFlip.dll`) | 135 KB |
-| Six language files | 27 KB |
+| Twelve language files | 73 KB |
 | Everything else | the .NET and WPF runtime |
 
 In other words, **99.9% of the 160 MB is runtime, not code**.
@@ -117,11 +117,20 @@ WPF cannot be trimmed on .NET 8, so this is close to the floor.
 
 ## Languages
 
-简体中文 · English · 日本語 · Français · Deutsch · Русский
+简体中文 · 繁體中文（香港） · 繁體中文（台灣） · English · 日本語 · Français · Deutsch · Русский · Português (Brasil) · Español (Latinoamérica) · Українська · Türkçe
 
-All six are translated in full, error messages and status strings included. Terminology follows each language's official Windows localisation — German `Umbenennen`, Japanese `名前の変更`, Russian `Проводник`, for example.
+All twelve are translated in full, error messages and status strings included. Terminology follows each language's official Windows localisation — German `Umbenennen`, Japanese `名前の変更`, Russian `Проводник`, for example.
 
-**One caveat**: none of these translations has been reviewed by a native speaker. If a phrase reads awkwardly, open an issue or edit the JSON under `Resources/Locales/` directly.
+Where each one stands:
+
+| Language | Status |
+|---|---|
+| 简体中文 · 繁體中文（香港） · 繁體中文（台灣） | native language of the author |
+| English | the terminology is Microsoft's own English, and the prose was written directly — there is no translation layer |
+| 日本語 | reviewed by an advanced learner (JLPT N1 in 2018, several years living in Japan) |
+| Français · Deutsch · Русский · Português · Español · Українська · Türkçe | terminology aligned with Windows, **not yet read through by a native speaker** |
+
+If one of those seven reads awkwardly, open an issue or edit the JSON under `Resources/Locales/` directly.
 
 The multilingual structure was there from day one, for a practical reason: once UI strings are scattered across windows, retrofitting them costs far more than pulling them out up front. Adding a language = one `xx.json` plus one line in `languages.json`, **no code changes**.
 
@@ -273,7 +282,7 @@ RenameWarnFlip 是一个解压即用的 Windows 程序，只做三件很小的�
 | 构件 | 大小 |
 |---|---|
 | 程序自身（`RenameWarnFlip.dll`） | 135 KB |
-| 六种语言文件 | 27 KB |
+| 十二种语言文件 | 73 KB |
 | 其余 | .NET 与 WPF 运行时 |
 
 也就是说，**160 MB 里 99.9% 是运行时，不是代码**。
@@ -284,11 +293,20 @@ WPF 在 .NET 8 不支持裁剪，所以这个体积基本是地板。
 
 ## 语言
 
-简体中文 · English · 日本語 · Français · Deutsch · Русский
+简体中文 · 繁體中文（香港） · 繁體中文（台灣） · English · 日本語 · Français · Deutsch · Русский · Português (Brasil) · Español (Latinoamérica) · Українська · Türkçe
 
-六种语言均为全量翻译，包含全部错误提示与状态文案。术语对齐各语言 Windows 的官方本地化用词——例如德语用 `Umbenennen`、日语用 `名前の変更`、俄语用 `Проводник`。
+十二种语言均为全量翻译，包含全部错误提示与状态文案。术语对齐各语言 Windows 的官方本地化用词——例如德语用 `Umbenennen`、日语用 `名前の変更`、俄语用 `Проводник`。
 
-**需要说明的是**：这些翻译未经母语者通读校对。措辞如有不自然之处，欢迎提 issue，或直接改 `Resources/Locales/` 下的 JSON。
+每一步都说明白：
+
+| 语言 | 情况 |
+|---|---|
+| 简体中文 · 繁體中文（香港） · 繁體中文（台灣） | 作者母语 |
+| English | 术语就是微软英文原文，正文为直接撰写——本来就没有「翻译」这一层 |
+| 日本語 | 经一位高级习得者校对（2018 年通过 JLPT N1，在日本生活多年） |
+| Français · Deutsch · Русский · Português · Español · Українська · Türkçe | 术语对齐 Windows 官方本地化，**尚未经母语者通读** |
+
+后七种读着不自然的话，欢迎提 issue，或直接改 `Resources/Locales/` 下的 JSON。
 
 多语言结构是第一天就搭好的，原因很实际：界面文案一旦散落在各个窗口里，后补的代价远高于一开始就抽出来。加一门语言 = 放一个 `xx.json` + 在 `languages.json` 里加一行，**不需要改代码**。
 
@@ -440,7 +458,7 @@ RenameWarnFlip はフォルダーから直接起動できる Windows プログ�
 | 構成要素 | サイズ |
 |---|---|
 | プログラム本体（`RenameWarnFlip.dll`） | 135 KB |
-| 六つの言語ファイル | 27 KB |
+| 十二言語分のファイル | 73 KB |
 | 残り | .NET と WPF のランタイム |
 
 つまり、**160 MB のうち 99.9% はランタイムで、コードではありません**。
@@ -451,11 +469,20 @@ WPF は .NET 8 ではトリミングできないので、このサイズはほ�
 
 ## 言語
 
-简体中文 · English · 日本語 · Français · Deutsch · Русский
+简体中文 · 繁體中文（香港） · 繁體中文（台灣） · English · 日本語 · Français · Deutsch · Русский · Português (Brasil) · Español (Latinoamérica) · Українська · Türkçe
 
-六つとも全文を翻訳しており、エラー メッセージとステータス文言もすべて含みます。用語は各言語の Windows の公式ローカライズに合わせています——たとえばドイツ語なら `Umbenennen`、日本語なら `名前の変更`、ロシア語なら `Проводник` です。
+十二言語とも全文を翻訳しており、エラー メッセージとステータス文言もすべて含みます。用語は各言語の Windows の公式ローカライズに合わせています——たとえばドイツ語なら `Umbenennen`、日本語なら `名前の変更`、ロシア語なら `Проводник` です。
 
-**ひとつお断りしておきます**：これらの翻訳は母語話者による通読校正を受けていません。不自然な言い回しがあれば、issue を立てるか、`Resources/Locales/` の JSON を直接直してください。
+それぞれの状況は次のとおりです：
+
+| 言語 | 状況 |
+|---|---|
+| 简体中文 · 繁體中文（香港） · 繁體中文（台灣） | 作者の母語 |
+| English | 用語はマイクロソフトの英語原文そのもの。本文も直接書いており、翻訳という工程がありません |
+| 日本語 | 上級学習者による校正済み（2018 年に JLPT N1 合格、日本在住歴あり） |
+| Français · Deutsch · Русский · Português · Español · Українська · Türkçe | Windows の公式ローカライズに合わせた用語を使用。**母語話者による通読校正は未実施** |
+
+この七言語について不自然な言い回しがあれば、issue を立てるか、`Resources/Locales/` の JSON を直接直してください。
 
 多言語の仕組みは初日から用意してありました。理由は実際的で、UI の文言が各ウィンドウに散らばってしまうと、後からまとめる費用が最初に切り出す費用よりずっと高くつくからです。言語を増やすのは `xx.json` を一つ置き、`languages.json` に一行足すだけで、**コードの変更は要りません**。
 
