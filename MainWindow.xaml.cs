@@ -35,6 +35,12 @@ public partial class MainWindow : Window
     /// <summary>当前轮询周期（毫秒）。启动时从设置载入，高级设置改动后立即生效。</summary>
     private int _pollIntervalMs = PollTiers.Default;
 
+    /// <summary>动作类状态提示的自动消失计时；轮询状态不受它影响。</summary>
+    private readonly DispatcherTimer _statusClearTimer = new()
+    {
+        Interval = TimeSpan.FromSeconds(6),
+    };
+
     private readonly DispatcherTimer _pollTimer = new()
     {
         Interval = TimeSpan.FromMilliseconds(PollTiers.Default)
@@ -49,10 +55,11 @@ public partial class MainWindow : Window
         SuffixBar.SuffixClicked += OnSuffixClicked;
         SuffixBar.SuffixAdded += (_, _) => { PersistSuffixes(); _catalogWindow?.Reload(); };
         SuffixBar.SuffixRemoved += (_, _) => { PersistSuffixes(); _catalogWindow?.Reload(); };
-        SuffixBar.Notice += (_, message) => SetError(message);
+        SuffixBar.Notice += (_, message) => SetError(message, autoClear: true);
         SuffixBar.CatalogRequested += (_, _) => ShowSuffixCatalog();
 
         _pollTimer.Tick += OnPollTick;
+        _statusClearTimer.Tick += OnStatusClearTick;
 
         // 位置与分栏比例要在窗口显示之前还原，否则会先在中屏闪一下再跳过去
         var settings = SettingsStore.Load();
@@ -376,7 +383,7 @@ public partial class MainWindow : Window
         box.Text = FileNameComposer.Apply(box.Text, suffix);
         box.Focus();
         box.CaretIndex = box.Text.Length;
-        SetInfo(string.Format(LocalizationService.Get("StatusSuffixApplied"), suffix));
+        SetInfo(string.Format(LocalizationService.Get("StatusSuffixApplied"), suffix), autoClear: true);
     }
 
     private void ApplyRowVisual(Border row, TextBlock label, InputTarget target)
@@ -486,7 +493,7 @@ public partial class MainWindow : Window
 
             case SelectionResult.NoSelection:
                 ClearSelection();
-                SetError(LocalizationService.Get("StatusSelectionLost"));
+                SetError(LocalizationService.Get("StatusSelectionLost"), autoClear: true);
                 return false;
 
             default:
@@ -512,7 +519,7 @@ public partial class MainWindow : Window
 
         if (_currentPath is null)
         {
-            SetError(LocalizationService.Get("StatusNeedSelection"));
+            SetError(LocalizationService.Get("StatusNeedSelection"), autoClear: true);
             return;
         }
 
@@ -529,7 +536,7 @@ public partial class MainWindow : Window
             else
                 LogService.Error("Rename", outcome.Message);
 
-            SetError(outcome.Message);
+            SetError(outcome.Message, autoClear: true);
             NameBox.Focus();
             NameBox.SelectAll();
             return;
@@ -537,7 +544,7 @@ public partial class MainWindow : Window
 
         if (!outcome.Changed || outcome.NewPath is null)
         {
-            SetInfo(LocalizationService.Get("RenameUnchanged"));
+            SetInfo(LocalizationService.Get("RenameUnchanged"), autoClear: true);
             NameBox.Focus();
             NameBox.SelectAll();
             return;
@@ -552,7 +559,7 @@ public partial class MainWindow : Window
         NameBox.Text = Path.GetFileName(_currentPath);
         NameBox.Focus();
         NameBox.SelectAll();
-        SetInfo(LocalizationService.Get("StatusRenamed"));
+        SetInfo(LocalizationService.Get("StatusRenamed"), autoClear: true);
     }
 
     // ============ 新建空文件 ============
@@ -572,7 +579,7 @@ public partial class MainWindow : Window
         var validation = RenameValidator.Validate(CreateBox.Text);
         if (!validation.IsValid)
         {
-            SetError(validation.Message);
+            SetError(validation.Message, autoClear: true);
             CreateBox.Focus();
             return;
         }
@@ -583,7 +590,7 @@ public partial class MainWindow : Window
         var targetDir = ResolveCreateDirectory();
         if (targetDir is null)
         {
-            SetError(LocalizationService.Get("StatusNeedCreateDir"));
+            SetError(LocalizationService.Get("StatusNeedCreateDir"), autoClear: true);
             return;
         }
 
@@ -599,7 +606,7 @@ public partial class MainWindow : Window
             LogService.Error("Create", ex);
 
             var error = RenameErrorClassifier.Classify(ex);
-            SetError(RenameMessages.For(error));
+            SetError(RenameMessages.For(error), autoClear: true);
             return;
         }
 
@@ -608,7 +615,7 @@ public partial class MainWindow : Window
         var createdName = CreateBox.Text;
         CreateBox.Text = string.Empty;
         CreateBox.Focus();
-        SetInfo(string.Format(LocalizationService.Get("StatusCreated"), createdName));
+        SetInfo(string.Format(LocalizationService.Get("StatusCreated"), createdName), autoClear: true);
     }
 
     /// <summary>
@@ -779,15 +786,36 @@ public partial class MainWindow : Window
         RightColumn.Width = new GridLength(right / total, GridUnitType.Star);
     }
 
-    private void SetInfo(string text)
+    private void SetInfo(string text, bool autoClear = false)
     {
         StatusText.Text = text;
         StatusText.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
+        ArmStatusClear(autoClear);
     }
 
-    private void SetError(string text)
+    private void SetError(string text, bool autoClear = false)
     {
         StatusText.Text = text;
         StatusText.SetResourceReference(TextBlock.ForegroundProperty, "ErrorTextBrush");
+        ArmStatusClear(autoClear);
+    }
+
+    /// <summary>
+    /// 动作类提示（改名成功、名字非法、后缀重复）只和"刚才那一下"有关，
+    /// 说完就该消失；轮询得到的状态（无选中、多选、热键被占用）是持续状态，
+    /// 常驻才对——它们会随状态变化自己更新。
+    /// </summary>
+    private void ArmStatusClear(bool autoClear)
+    {
+        _statusClearTimer.Stop();
+
+        if (autoClear && !string.IsNullOrEmpty(StatusText.Text))
+            _statusClearTimer.Start();
+    }
+
+    private void OnStatusClearTick(object? sender, EventArgs e)
+    {
+        _statusClearTimer.Stop();
+        StatusText.Text = string.Empty;
     }
 }
