@@ -2,37 +2,9 @@
 
 # [English](#English) [简体中文](#简体中文) [日本語](#日本語)
 
-> **同一个问题，七种语言。**
+> **同一个问题，九种语言，二十六条原话。** 从微软官方问答，到德语论坛里那句 `Wenn sie die Dateinamenerweiterung ändern, blah, blah...` → [COMPLAINTS.md](COMPLAINTS.md)
 >
-> 下面每一条，都是不同语言的用户在公开论坛里问的同一件事：怎么让 Windows 别再弹那个"改扩展名"的警告。**原文照录**（标题即原话），附出处。
-
-**English**
-- "Disable warning when changing the file extension" — [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/3842313/disable-warning-when-changing-the-file-extension)
-- "Changing a file's extension: disabling the \"If you change a file name extension, the file may become unusable...\" warning" — [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/3788615/changing-a-files-extension-disabling-the-if-you-ch)
-- "Windows explorer extension change warning" — [Microsoft Q&A](https://learn.microsoft.com/en-nz/answers/questions/4323160/windows-explorer-extension-change-warning)
-- "disable file name extension warning" — [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/2424527/disable-file-name-extension-warning)
-
-**日本語**
-- 「拡張子を変更する際の警告を出さないようにしたい」 — [Microsoft Q&A](https://learn.microsoft.com/ja-jp/answers/questions/2533002/question-2533002)
-- 「「拡張子を変更すると、ファイルが使えなくなる可能性があります」を表示させないようにしたい」 — [Microsoft Q&A](https://learn.microsoft.com/ja-jp/answers/questions/2688258/question-2688258)
-
-**简体中文**
-- 「后缀名修改弹窗问题」 — [Microsoft Q&A](https://learn.microsoft.com/zh-cn/answers/questions/3717622/question-3717622)
-- 「[经验求助] 如何关闭修改文件后缀名的确认提示」 — [吾爱破解](https://www.52pojie.cn/thread-2048412-1-3.html)
-
-**Deutsch**
-- "Wenn sie die Dateinamenerweiterung ändern, blah, blah..." — [Microsoft Q&A](https://learn.microsoft.com/de-ch/answers/questions/2635125/wenn-sie-die-dateinamenerweiterung-ndern-blah-blah)
-- "Textdokument erstellen!" — [ComputerBase Forum](https://www.computerbase.de/forum/threads/textdokument-erstellen.181886/)
-
-**Français**
-- "Impossible de convertir le bloc note en .html" — [jeuxvideo.com](https://m.jeuxvideo.com/forums/42-47-69786886-1-0-1-0-impossible-de-convertir-le-bloc-note-en-html.htm)
-- "Renommer" — [PC Astuces](https://forum.pcastuces.com/renommer-f1s190867.htm)
-
-**Português**
-- "Como eliminar o diálogo Extensão Aviso de Mudança do Arquivo" — [ptcomputador](http://ptcomputador.com/Software/file-extension-types/129889.html)
-
-**Русский**
-- "[решено] Вы действительно хотите изменить расширение?" — [forum.oszone.net](http://forum.oszone.net/post-1017831.html)
+> 两类抱怨正好对应这个工具的两件事：改扩展名时要确认一次；"新建"菜单里没有你要的格式。
 
 # English
 
