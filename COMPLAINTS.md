@@ -78,6 +78,49 @@
 
 ---
 
+---
+
+## 三、微软这边：没有开关
+
+那个英文长帖是 2009 年开的，页面上挂着 19 条回答。微软自己的 Q&A 还标了一行字：
+
+> **Same question (100+)**
+
+同一个问题，一百多个人开过帖。
+
+微软支持工程师给出的方案，是把扩展名藏起来：
+
+> "The simplest way to fix this issue is to make the file extensions hidden.
+> … Check the option **Hide extensions for known file types**."
+> —— Ken, Microsoft Answers Support Engineer
+
+提问者的回应：
+
+> "How do you manage to come up with that as a solution? This message has been bugging me too, for years even."
+
+而围绕"改注册表就能关掉"的传言，提问者自己在帖子开头加了一段：
+
+> "Changing HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin to '0' **DOES NOT SOLVE THE PROBLEM**.
+> This just disables UAC; Windows will still ask for confirmation when you change a file extension"
+
+另一位用户把两个键都改了，并做了对照：
+
+> "I set both the ConsentPromptBehaviorUser and ConsentPromptBehaviorAdmin to '0' and rebooted the computer.
+> … the changes completely removed the UAC prompts for administrative tasks …,
+> **but it did not remove the confirmation dialogue window when I tried to rename a file extension**."
+
+另一个帖子里，回答开头的第一句更短：
+
+> "Directly, there is no way to do this!"
+
+**出处：**
+
+- [Changing a file's extension: disabling the "If you change a file name extension, the file may become unusable..." warning](https://learn.microsoft.com/en-us/answers/questions/2437521/changing-a-files-extension-disabling-the-if-you-ch)（"Same question (100+)"、工程师回答、两段注册表实测都在这一帖）
+- [Disable warning when changing the file extension](https://learn.microsoft.com/en-us/answers/questions/3842313/disable-warning-when-changing-the-file-extension)
+- [Another thread, 2021: "is there a registry key to get rid of it now?"](https://learn.microsoft.com/en-us/answers/questions/3788615/changing-a-files-extension-disabling-the-if-you-ch)
+
+---
+
 ## 说明
 
 - 以上是**标题级**引用：多数论坛帖的正文无法在不登录的情况下完整取得，标题本身即是提问者自己写的那句话。
