@@ -119,8 +119,79 @@
 - [Disable warning when changing the file extension](https://learn.microsoft.com/en-us/answers/questions/3842313/disable-warning-when-changing-the-file-extension)
 - [Another thread, 2021: "is there a registry key to get rid of it now?"](https://learn.microsoft.com/en-us/answers/questions/3788615/changing-a-files-extension-disabling-the-if-you-ch)
 
+### 同じ話が日本語でも出ている
+
+日本語のスレッド（2015 年）には **同じ質問 (10+)** と出ている。
+
+質問：
+
+> 「エクスプローラーでファイルの拡張子を変更するときに確認ダイアログが表示されますが、
+> 今まで誤操作を除いていいえを押したことはなく、今後も押すことはないので表示しないように出来ませんでしょうか。」
+
+回答の一つは一文だけ：
+
+> 「・その様なことはできないでしょうね。」
+
+質問者が最後に採用したのは、Explorer をやめる案だった：
+
+> 「秀丸ファイラーClassicならできるのですね。
+> オプションの安全操作、確認メッセージから 名前の変更で拡張子変更の警告を表示 をオフにすることで、表示されなくなりました。」
+
+—— [Microsoft Q&A（日本語）](https://learn.microsoft.com/ja-jp/answers/questions/2688258/question-2688258)
+
+### 简体中文的帖子里，答案更直接
+
+2020 年的一个帖子，提问者自称 Windows 开发人员，**相同问题 (10+)**。
+
+> 「我是一名Windows端的开发人员，经常需要修改文件后缀名，但修改时都会遇到下图的警告弹窗。怎么样关闭这个弹窗，如果无法关闭的话就糟糕了。」
+
+被采纳的答案：
+
+> 「这个弹窗暂时没有办法消除，这是为了防止普通用户误操作改不回来。
+> 如果您是专业性比较强的用户，您可以打开 cmd，使用 rename 命令来修改后缀名，这个没有警告」
+
+提问者的回应：
+
+> 「批量改后缀名我自己已可以实现，但是如果单一文件后缀名修改还需要用的cmd了话感觉还是一样的麻烦。」
+
+—— [Microsoft Q&A（简体中文）](https://learn.microsoft.com/zh-cn/answers/questions/3717622/question-3717622)
+
 ---
 
+## 四、别人最后都怎么绕开的
+
+把上面这些帖子读完，能用的办法就那么几种。每一种都有一个代价，而且代价都落在同一处：**它不让你在资源管理器里就地做完。**
+
+| 办法 | 代价 | 出处 |
+|---|---|---|
+| 把扩展名藏起来 | 警告没消失，只是你看不见扩展名了，改的时候更容易出错 | 微软支持工程师的回答 |
+| 改 `ConsentPromptBehavior*` | **只关掉了 UAC**，弹窗还在（两人实测） | 英文长帖 |
+| 改用第三方文件管理器 | 要换掉资源管理器本身 | 日文帖（秀丸ファイラー） |
+| 改用命令行 `rename` | 单个文件反而更麻烦 | 简体中文帖 |
+| 用 AutoHotkey 之类的脚本新建文件 | 要装脚本运行时，还要自己写 | [AutoHotkey 论坛](https://www.autohotkey.com/board/topic/62288-how-to-create-a-new-file-in-active-window/) |
+| 往注册表里加"新建"项 | 每加一种格式就改一次注册表 | [NinjaOne](https://www.ninjaone.com/blog/add-or-remove-default-new-context-menu-items-in-windows/) |
+
+这些办法里，没有一条是"在资源管理器里就地完成，并且不碰系统"的。
+
+---
+
+## 五、为什么"新建"菜单不是"新建任意文件"
+
+「新建」列出的不是"你能想到的任何格式"，而是**注册表里登记过的类型**。
+
+O'Reilly 的《Windows XP Annoyances》里对该项的说明是：
+
+> "Defines whether the file type will appear on Explorer's New menu"
+
+要让它出现，得先注册；要注册，就得写注册表。所以"新建一个 `.md`"和"新建一个 `.bbl`"是两件事：前者碰巧有人注册过，后者没人注册，菜单里就没有。
+
+这也是那个英文帖子标题的由来：
+
+> "How do I make a new file with my own extension in windows 11"
+
+—— [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/4047293/how-do-i-make-a-new-file-with-my-own-extension-in)
+
+---
 ## 说明
 
 - 以上是**标题级**引用：多数论坛帖的正文无法在不登录的情况下完整取得，标题本身即是提问者自己写的那句话。
