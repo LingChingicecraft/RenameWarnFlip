@@ -36,7 +36,7 @@ Es gibt genau zwei Wege zum Abschluss: Enter im Feld oder die Schaltfläche rech
 - Ein bereits vorhandenes Ziel wird nie überschrieben, sondern ein anderer Name verlangt
 
 【Alt+/ und immer im Vordergrund】
-„Immer im Vordergrund“ angehakt heißt: Fenster bleibt da, Alt+/ jederzeit verfügbar; ausgehakt schaltet beides ab.
+„Immer im Vordergrund“ angehakt heißt: Fenster bleibt da, Alt+/ jederzeit verfügbar; ausgehakt schaltet beides ab. Ist das Fenster sichtbar, schickt Alt+/ es in die Taskleiste zurück; aus der Taskleiste holt derselbe Tastendruck es wieder hervor.
 Ist Alt+/ schon von einem anderen Programm belegt, wird das gesagt, statt den Eindruck zu erwecken, der Hotkey funktioniere.
 
 【Erweiterte Einstellungen】

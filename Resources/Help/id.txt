@@ -36,7 +36,7 @@ Hanya ada dua cara memastikan: Enter di kolom, atau tombol di kanan.
 - Target yang sudah ada tidak pernah ditimpa: Anda diminta memilih nama lain
 
 【Alt+/ dan selalu di atas】
-Mencoret “Selalu di atas” membuat jendela tetap ada dan Alt+/ bisa dipakai kapan saja; mencopot coretannya mematikan keduanya.
+Mencoret “Selalu di atas” membuat jendela tetap ada dan Alt+/ bisa dipakai kapan saja; mencopot coretannya mematikan keduanya. Saat jendela tampil, Alt+/ menyimpannya ke taskbar; tekan lagi untuk memanggilnya kembali.
 Kalau Alt+/ sudah dipakai program lain, hal itu dikatakan terus terang, bukan berpura-pura pintasan itu berfungsi.
 
 【Pengaturan lanjutan】

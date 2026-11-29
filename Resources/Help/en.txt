@@ -36,7 +36,7 @@ There are exactly two ways to commit: press Enter in an input, or click the butt
 - An existing target is never overwritten; you are asked for another name
 
 [ Alt+/ and always on top ]
-Checking "Always on top" keeps the window around and makes Alt+/ available at any time; unchecking turns both off.
+Checking "Always on top" keeps the window around and makes Alt+/ available at any time; unchecking turns both off. With the window on screen, Alt+/ sends it back to the taskbar; press it again from there and the window returns.
 If another program already holds Alt+/, you are told so, and the hotkey is not pretended to work.
 
 [ Advanced settings ]

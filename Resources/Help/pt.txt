@@ -36,7 +36,7 @@ Só existem duas formas de confirmar: Enter no campo ou o botão da direita.
 - Um alvo existente nunca é sobrescrito: você é convidado a escolher outro nome
 
 【Alt+/ e sempre visível】
-Marcar “Sempre visível” mantém a janela e deixa o Alt+/ disponível a qualquer momento; desmarcar desliga as duas coisas.
+Marcar “Sempre visível” mantém a janela e deixa o Alt+/ disponível a qualquer momento; desmarcar desliga as duas coisas. Com a janela na tela, Alt+/ manda para a barra de tarefas; pressione de novo para trazê-la de volta.
 Se o Alt+/ já estiver em uso por outro programa, isso é dito claramente, sem fingir que o atalho funciona.
 
 【Configurações avançadas】

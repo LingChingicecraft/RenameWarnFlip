@@ -36,7 +36,7 @@ Ci sono solo due modi per confermare: Invio nel campo oppure il pulsante a destr
 - Una destinazione già esistente non viene mai sovrascritta: ti viene chiesto un altro nome
 
 【Alt+/ e sempre in primo piano】
-Selezionando «Sempre in primo piano» la finestra resta e Alt+/ è disponibile in qualsiasi momento; deselezionando si spengono entrambe le cose.
+Selezionando «Sempre in primo piano» la finestra resta e Alt+/ è disponibile in qualsiasi momento; deselezionando si spengono entrambe le cose. Con la finestra sullo schermo, Alt+/ la manda nella barra delle applicazioni; premi di nuovo per farla tornare.
 Se Alt+/ è già occupato da un altro programma, te lo dice chiaramente, senza fingere che la scorciatoia funzioni.
 
 【Impostazioni avanzate】

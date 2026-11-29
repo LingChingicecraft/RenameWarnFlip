@@ -36,7 +36,7 @@ Zatwierdzić można tylko na dwa sposoby: Enter w polu albo przycisk po prawej.
 - Istniejący cel nigdy nie jest nadpisywany: pojawia się prośba o inną nazwę
 
 【Alt+/ i „Zawsze na wierzchu”】
-Zaznaczenie „Zawsze na wierzchu” oznacza, że okno zostaje, a Alt+/ jest dostępny w każdej chwili; odznaczenie wyłącza jedno i drugie.
+Zaznaczenie „Zawsze na wierzchu” oznacza, że okno zostaje, a Alt+/ jest dostępny w każdej chwili; odznaczenie wyłącza jedno i drugie. Gdy okno jest widoczne, Alt+/ chowa je do paska zadań; naciśnij ponownie, aby wróciło.
 Jeśli Alt+/ jest już zajęty przez inny program, zostanie to powiedziane wprost, bez udawania, że skrót działa.
 
 【Ustawienia zaawansowane】

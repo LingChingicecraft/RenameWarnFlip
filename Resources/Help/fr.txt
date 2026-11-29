@@ -36,7 +36,7 @@ Il n'y a que deux façons de valider : Entrée dans un champ, ou le bouton de dr
 - Une cible existante n'est jamais écrasée : un autre nom vous est demandé
 
 【Alt+/ et toujours au premier plan】
-Cocher « Toujours au premier plan » garde la fenêtre et rend Alt+/ disponible à tout moment ; décocher coupe les deux.
+Cocher « Toujours au premier plan » garde la fenêtre et rend Alt+/ disponible à tout moment ; décocher coupe les deux. Quand la fenêtre est affichée, Alt+/ la renvoie dans la barre des tâches ; appuyez à nouveau pour la faire revenir.
 Si Alt+/ est déjà pris par un autre programme, c'est dit clairement, sans faire semblant que le raccourci fonctionne.
 
 【Paramètres avancés】

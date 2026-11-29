@@ -36,7 +36,7 @@ Onaylamanın yalnızca iki yolu var: alanda Enter ya da sağdaki düğme.
 - Var olan hedefin üzerine hiçbir zaman yazılmaz, başka bir ad istenir
 
 【Alt+/ ve her zaman üstte】
-“Her zaman üstte” işaretliyse pencere kalır ve Alt+/ her an kullanılabilir; işaret kaldırılırsa ikisi birden kapanır.
+“Her zaman üstte” işaretliyse pencere kalır ve Alt+/ her an kullanılabilir; işaret kaldırılırsa ikisi birden kapanır. Pencere ekrandayken Alt+/ onu görev çubuğuna indirir; oradan tekrar basınca geri gelir.
 Alt+/ başka bir program tarafından kullanılıyorsa bu açıkça söylenir, kısayol çalışıyormuş gibi davranılmaz.
 
 【Gelişmiş ayarlar】

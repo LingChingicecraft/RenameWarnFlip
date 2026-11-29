@@ -36,7 +36,7 @@ Chỉ có hai cách xác nhận thật sự: nhấn Enter trong ô nhập, hoặ
 - Nếu mục tiêu đã tồn tại, công cụ không ghi đè mà yêu cầu bạn chọn tên khác
 
 【Alt+/ và luôn ở trên cùng】
-Bật “Luôn ở trên cùng” tức là cửa sổ thường trú và Alt+/ luôn dùng được; tắt đi thì cả hai cùng tắt.
+Bật “Luôn ở trên cùng” tức là cửa sổ thường trú và Alt+/ luôn dùng được; tắt đi thì cả hai cùng tắt. Khi cửa sổ đang hiện, Alt+/ thu nó xuống thanh tác vụ; nhấn lại để gọi nó trở về.
 Nếu Alt+/ đã bị chương trình khác chiếm, công cụ sẽ báo cho bạn, không giả vờ là phím tắt vẫn dùng được.
 
 【Cài đặt nâng cao】

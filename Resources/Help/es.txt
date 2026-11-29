@@ -36,7 +36,7 @@ Solo hay dos formas de confirmar: Entrar en el campo o el botón de la derecha.
 - Un destino que ya existe nunca se sobrescribe: se le pide otro nombre
 
 【Alt+/ y siempre visible】
-Marcar «Siempre visible» mantiene la ventana y deja Alt+/ disponible en cualquier momento; desmarcar apaga ambas cosas.
+Marcar «Siempre visible» mantiene la ventana y deja Alt+/ disponible en cualquier momento; desmarcar apaga ambas cosas. Con la ventana a la vista, Alt+/ la manda a la barra de tareas; vuelva a pulsar desde ahí para recuperarla.
 Si otro programa ya usa Alt+/, se le avisa con claridad, sin fingir que el atajo funciona.
 
 【Configuración avanzada】

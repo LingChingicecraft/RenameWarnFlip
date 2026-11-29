@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -33,6 +33,9 @@ public partial class MainWindow : Window
     private bool _isWindowActive = true;
     private bool _suppressTopmostToggle;
     private readonly HotkeyManager _hotkey;
+
+    /// <summary>热键压回去之前的状态：最小化再呼出时要回到原样，不能把最大化过的窗口退成普通大小。</summary>
+    private WindowState _stateBeforeMinimize = WindowState.Normal;
 
     /// <summary>当前轮询周期（毫秒）。启动时从设置载入，高级设置改动后立即生效。</summary>
     private int _pollIntervalMs = PollTiers.Default;
@@ -683,8 +686,18 @@ public partial class MainWindow : Window
 
     private void OnHotkeyPressed()
     {
-        if (WindowState == WindowState.Minimized)
-            WindowState = WindowState.Normal;
+        // 同一个键既是「叫出来」也是「压回去」：已经在屏幕上就最小化，
+        // 最小化了就恢复。恢复时回到最小化之前的状态。
+        if (WindowState != WindowState.Minimized)
+        {
+            _stateBeforeMinimize = WindowState;
+            WindowState = WindowState.Minimized;
+            return;
+        }
+
+        WindowState = _stateBeforeMinimize == WindowState.Maximized
+            ? WindowState.Maximized
+            : WindowState.Normal;
 
         Activate();
         RefreshSelection(announce: true);
